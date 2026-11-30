@@ -1,369 +1,269 @@
 import { mdiAccount } from "@adaptive-ds/mdi/mdiAccount.js"
-import { mdiAlert } from "@adaptive-ds/mdi/mdiAlert.js"
-import { mdiArrowDown } from "@adaptive-ds/mdi/mdiArrowDown.js"
-import { mdiArrowLeft } from "@adaptive-ds/mdi/mdiArrowLeft.js"
-import { mdiArrowRight } from "@adaptive-ds/mdi/mdiArrowRight.js"
-import { mdiArrowUp } from "@adaptive-ds/mdi/mdiArrowUp.js"
-import { mdiArrowUpCircle } from "@adaptive-ds/mdi/mdiArrowUpCircle.js"
-import { mdiBookmark } from "@adaptive-ds/mdi/mdiBookmark.js"
-import { mdiBookmarkOutline } from "@adaptive-ds/mdi/mdiBookmarkOutline.js"
-import { mdiCart } from "@adaptive-ds/mdi/mdiCart.js"
-import { mdiCheckCircle } from "@adaptive-ds/mdi/mdiCheckCircle.js"
-import { mdiChevronDoubleRight } from "@adaptive-ds/mdi/mdiChevronDoubleRight.js"
-import { mdiChevronDown } from "@adaptive-ds/mdi/mdiChevronDown.js"
-import { mdiChevronLeft } from "@adaptive-ds/mdi/mdiChevronLeft.js"
-import { mdiChevronRight } from "@adaptive-ds/mdi/mdiChevronRight.js"
-import { mdiChevronUp } from "@adaptive-ds/mdi/mdiChevronUp.js"
-import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
-import { mdiCloseCircle } from "@adaptive-ds/mdi/mdiCloseCircle.js"
-import { mdiEmail } from "@adaptive-ds/mdi/mdiEmail.js"
-import { mdiHeartOutline } from "@adaptive-ds/mdi/mdiHeartOutline.js"
-import { mdiFullscreen } from "@adaptive-ds/mdi/mdiFullscreen.js"
-import { mdiFullscreenExit } from "@adaptive-ds/mdi/mdiFullscreenExit.js"
-import { mdiPause } from "@adaptive-ds/mdi/mdiPause.js"
-import { mdiPlay } from "@adaptive-ds/mdi/mdiPlay.js"
-import { mdiStop } from "@adaptive-ds/mdi/mdiStop.js"
-import { mdiVolumeHigh } from "@adaptive-ds/mdi/mdiVolumeHigh.js"
-import { mdiVolumeOff } from "@adaptive-ds/mdi/mdiVolumeOff.js"
-import { mdiInformation } from "@adaptive-ds/mdi/mdiInformation.js"
-import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
-import { mdiMapMarker } from "@adaptive-ds/mdi/mdiMapMarker.js"
-import { mdiMenu } from "@adaptive-ds/mdi/mdiMenu.js"
-import { mdiPhone } from "@adaptive-ds/mdi/mdiPhone.js"
-import { mdiStarOutline } from "@adaptive-ds/mdi/mdiStarOutline.js"
-import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
-import { mdiWeatherSunny } from "@adaptive-ds/mdi/mdiWeatherSunny.js"
-import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
-import { type Element as JSXElement, For } from "solid-js"
-import { Details } from "#ui/interactive/details/Details.jsx"
-import { Input } from "#ui/input/input/Input.jsx"
 import { mdiCog } from "@adaptive-ds/mdi/mdiCog.js"
+import { mdiContentCopy } from "@adaptive-ds/mdi/mdiContentCopy.js"
 import { mdiHeart } from "@adaptive-ds/mdi/mdiHeart.js"
 import { mdiHome } from "@adaptive-ds/mdi/mdiHome.js"
+import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
 import { mdiStar } from "@adaptive-ds/mdi/mdiStar.js"
-import { SvgIconYouTube } from "#ui/static/icon/IconYouTube.jsx"
-import { SvgIconLinkedIn } from "#ui/static/icon/IconLinkedIn.jsx"
-import { SvgIconX } from "#ui/static/icon/IconX.jsx"
-import { SvgIconInstagram } from "#ui/static/icon/IconInstagram.jsx"
-import { SvgIconTikTok } from "#ui/static/icon/IconTikTok.jsx"
-import { SvgIconFacebook } from "#ui/static/icon/IconFacebook.jsx"
-import { SvgIconGitHub } from "#ui/static/icon/IconGitHub.jsx"
-import { SvgIconFirefox } from "#ui/static/icon/IconFirefox.jsx"
-import { SvgIconWhatsApp } from "#ui/static/icon/IconWhatsApp.jsx"
-import { SvgIconDiscord } from "#ui/static/icon/IconDiscord.jsx"
-import { SvgIconReddit } from "#ui/static/icon/IconReddit.jsx"
-import { SvgIconTelegram } from "#ui/static/icon/IconTelegram.jsx"
-import { SvgIconPinterest } from "#ui/static/icon/IconPinterest.jsx"
+import { type Element as JSXElement, For, Show } from "solid-js"
+import { demoIconsStateCreate } from "#src/demos/static/icons/demoIconsStateCreate.js"
+import { iconDemoItemImportLine } from "#src/demos/static/icons/iconDemoItemImportLine.js"
+import type { IconDemoItem } from "#src/demos/static/icons/IconDemoItem.js"
+import type { IconDemoSection } from "#src/demos/static/icons/IconDemoSection.js"
+import { Input } from "#ui/input/input/Input.jsx"
+import { CodeBlock } from "#ui/static/code/CodeBlock.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { SvgIconGoogle as IconGoogle } from "#ui/static/icon/IconGoogle.jsx"
 import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
-import { SvgIconVisa } from "#ui/static/icon/IconVisa.jsx"
-import { SvgIconMastercard } from "#ui/static/icon/IconMastercard.jsx"
-import { SvgIconMaestro } from "#ui/static/icon/IconMaestro.jsx"
-import { SvgIconAmericanExpress } from "#ui/static/icon/IconAmericanExpress.jsx"
-import { SvgIconDiscover } from "#ui/static/icon/IconDiscover.jsx"
-import { SvgIconSofort } from "#ui/static/icon/IconSofort.jsx"
-import { SvgIconSepa } from "#ui/static/icon/IconSepa.jsx"
-import { SvgIconBancontact } from "#ui/static/icon/IconBancontact.jsx"
+
+type DemoIconsState = ReturnType<typeof demoIconsStateCreate>
 
 export function DemoIcons() {
+  const state = demoIconsStateCreate()
   return (
-    <div class="p-4">
-      <h1 class="text-3xl font-bold mb-6">Icons Demo</h1>
-      <div class="space-y-2">
-        <IconMdiDemo />
-        <SocialMediaIconsDemo />
-        <UiIconsDemo />
-        <IconSidebarDemo />
-        <IconsWithTitlesDemo />
-        <IconsWithCustomClassesDemo />
-      </div>
+    <div class="p-4 max-w-6xl mx-auto">
+      <header class="mb-4 space-y-2">
+        <h1 class="text-3xl font-bold">Icons</h1>
+        <p class="text-muted-foreground">
+          Alle verfügbaren Icons mit Verwendungsbeispielen. Klick auf ein Icon kopiert den passenden Import.
+        </p>
+      </header>
+      <IconSearchBar state={state} />
+      <Show when={!state.isSearching()}>
+        <IconTableOfContents state={state} />
+        <UsageSection />
+      </Show>
+      <Show
+        when={state.sections().length > 0}
+        fallback={
+          <p class="py-12 text-center text-muted-foreground">Keine Icons für „{state.query.get().trim()}“ gefunden.</p>
+        }
+      >
+        <For each={state.sections()}>{(section) => <CatalogSection section={section} state={state} />}</For>
+      </Show>
     </div>
   )
 }
 
-function IconMdiDemo() {
+function IconSearchBar(p: { state: DemoIconsState }) {
   return (
-    <IconSection title="Icon Component">
-      <div class="flex gap-4">
-        <Icon path={mdiHome} />
-        <Icon path={mdiHeart} />
-        <Icon path={mdiStar} />
-        <Icon path={mdiCog} />
-      </div>
-    </IconSection>
-  )
-}
-
-function SocialMediaIconsDemo() {
-  return (
-    <IconSection title="Medien Icons">
-      <div class="flex flex-wrap gap-6">
-        <div class="flex flex-col items-center gap-2">
-          <IconGoogle class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Google</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconYouTube class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">YouTube</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconLinkedIn class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">LinkedIn</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconX class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">X (Twitter)</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconInstagram class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Instagram</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconTikTok class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">TikTok</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconFacebook class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Facebook</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconGitHub class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">GitHub</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconFirefox class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Firefox</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconWhatsApp class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">WhatsApp</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconDiscord class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Discord</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconReddit class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Reddit</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconTelegram class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Telegram</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <SvgIconPinterest class="size-8 mr-0" />
-          <span class="text-sm text-muted-foreground">Pinterest</span>
-        </div>
-      </div>
-    </IconSection>
-  )
-}
-
-function UiIconsDemo() {
-  return (
-    <>
-      <IconCategory
-        title="E-Commerce"
-        items={[
-          { label: "Warenkorb", path: mdiCart },
-          { label: "Merkliste", path: mdiHeart },
-          { label: "Merkliste leer", path: mdiHeartOutline },
-          { label: "Bewertung", path: mdiStar },
-          { label: "Bewertung leer", path: mdiStarOutline },
-          { label: "Lesezeichen", path: mdiBookmark },
-          { label: "Lesezeichen leer", path: mdiBookmarkOutline },
-        ]}
-      />
-      <PaymentIconsDemo />
-      <IconCategory
-        title="Einstellungen"
-        items={[
-          { label: "Zahnrad", path: mdiCog },
-          { label: "Sprache", path: mdiWeb },
-          { label: "Hell", path: mdiWeatherSunny },
-          { label: "Dunkel", path: mdiWeatherNight },
-        ]}
-      />
-      <IconCategory
-        title="Statusmeldungen"
-        items={[
-          { label: "Erfolg", path: mdiCheckCircle, class: "text-green-600 dark:text-green-400" },
-          { label: "Warnung", path: mdiAlert, class: "text-amber-600 dark:text-amber-400" },
-          { label: "Hinweis", path: mdiInformation, class: "text-blue-600 dark:text-blue-400" },
-          { label: "Fehler", path: mdiCloseCircle, class: "text-red-600 dark:text-red-400" },
-        ]}
-      />
-      <IconCategory
-        title="Kommunikation"
-        items={[
-          { label: "Telefon", path: mdiPhone },
-          { label: "E-Mail", path: mdiEmail },
-          { label: "Standort", path: mdiMapMarker },
-        ]}
-      />
-      <IconCategory
-        title="Mediensteuerung"
-        items={[
-          { label: "Play", path: mdiPlay },
-          { label: "Pause", path: mdiPause },
-          { label: "Stopp", path: mdiStop },
-          { label: "Stumm", path: mdiVolumeOff },
-          { label: "Laut", path: mdiVolumeHigh },
-          { label: "Vollbild", path: mdiFullscreen },
-          { label: "Vollbild beenden", path: mdiFullscreenExit },
-        ]}
-      />
-      <IconCategory title="Suche" items={[{ label: "Suche", path: mdiMagnify }]}>
-        <div class="relative mt-4 max-w-xs">
+    <div
+      class="sticky z-30 -mx-4 mb-6 bg-background/90 px-4 py-3 backdrop-blur"
+      style={{ top: `${p.state.stickyTop()}px` }}
+    >
+      <div class="relative flex items-center gap-3">
+        <div class="relative w-full max-w-md">
           <Icon
             path={mdiMagnify}
             class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
-          <Input type="search" aria-label="Suche" placeholder="Suche" class="pl-10" />
+          <Input
+            type="search"
+            aria-label="Icons durchsuchen"
+            placeholder="Icons durchsuchen, z. B. „pfeil“ oder „mdiCart“"
+            class="pl-10"
+            value={p.state.query.get()}
+            onInput={(event) => p.state.setQuery(event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape") return
+              event.preventDefault()
+              p.state.clearQuery()
+            }}
+          />
         </div>
-      </IconCategory>
-      <IconCategory
-        title="Pfeile & Chevrons"
-        items={[
-          { label: "Chevron runter", path: mdiChevronDown },
-          { label: "Chevron hoch", path: mdiChevronUp },
-          { label: "Chevron links", path: mdiChevronLeft },
-          { label: "Chevron rechts", path: mdiChevronRight },
-          { label: "Pfeil runter", path: mdiArrowDown },
-          { label: "Pfeil hoch", path: mdiArrowUp },
-          { label: "Pfeil links", path: mdiArrowLeft },
-          { label: "Pfeil rechts", path: mdiArrowRight },
-          { label: "Nach oben", path: mdiArrowUpCircle },
-          { label: "Doppel-Chevron rechts", path: mdiChevronDoubleRight },
-        ]}
-      />
-      <IconCategory
-        title="Navigation"
-        items={[
-          { label: "Hamburger-Menü", path: mdiMenu },
-          { label: "Schließen", path: mdiClose },
-        ]}
-      />
-    </>
-  )
-}
-
-function PaymentIconsDemo() {
-  return (
-    <IconSection title="Zahlungsmethoden">
-      <div class="flex flex-wrap gap-6">
-        <PaymentIcon label="Visa">
-          <SvgIconVisa class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="Mastercard">
-          <SvgIconMastercard class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="Maestro">
-          <SvgIconMaestro class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="American Express">
-          <SvgIconAmericanExpress class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="Discover">
-          <SvgIconDiscover class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="Sofort" fullBleed>
-          <SvgIconSofort class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="SEPA">
-          <SvgIconSepa class="w-full h-full" />
-        </PaymentIcon>
-        <PaymentIcon label="Bancontact">
-          <SvgIconBancontact class="w-full h-full" />
-        </PaymentIcon>
+        <Show when={p.state.isSearching()}>
+          <span class="shrink-0 text-sm text-muted-foreground" aria-live="polite">
+            {p.state.resultCount()} Treffer
+          </span>
+        </Show>
       </div>
-    </IconSection>
-  )
-}
-
-function PaymentIcon(p: { label: string; children: JSXElement; fullBleed?: boolean }) {
-  return (
-    <div class="flex flex-col items-center gap-2">
-      <div
-        class={`flex h-12 w-[72px] items-center justify-center overflow-hidden rounded-md border border-neutral-300 bg-white dark:border-neutral-500 ${p.fullBleed ? "p-0" : "p-1"}`}
-      >
-        {p.children}
-      </div>
-      <span class="text-sm text-muted-foreground">{p.label}</span>
     </div>
   )
 }
 
-function IconCategory(p: {
-  title: string
-  items: { label: string; path: string; class?: string }[]
-  children?: JSXElement
-}) {
+function IconTableOfContents(p: { state: DemoIconsState }) {
   return (
-    <IconSection title={p.title}>
-      <div class="flex flex-wrap gap-6">
-        <For each={p.items}>
-          {(item) => (
-            <div class="flex flex-col items-center gap-2">
-              <Icon path={item.path} class={`size-8 ${item.class ?? ""}`} />
-              <span class="text-sm text-muted-foreground">{item.label}</span>
+    <nav aria-label="Inhalt" class="mb-10 grid gap-4 text-sm sm:grid-cols-3">
+      <TocColumn title="Verwendung" links={[{ id: "usage", title: "Beispiele & API" }]} state={p.state} />
+      <For each={p.state.allSections}>
+        {(section) => (
+          <TocColumn
+            title={section.title}
+            links={section.groups.map((group) => ({ id: `${section.id}-${group.id}`, title: group.title }))}
+            state={p.state}
+          />
+        )}
+      </For>
+    </nav>
+  )
+}
+
+function TocColumn(p: { title: string; links: { id: string; title: string }[]; state: DemoIconsState }) {
+  return (
+    <div>
+      <p class="mb-1 font-semibold">{p.title}</p>
+      <ul class="space-y-0.5">
+        <For each={p.links}>
+          {(link) => (
+            <li>
+              <a
+                href={`#${link.id}`}
+                class="text-muted-foreground hover:text-foreground hover:underline"
+                onClick={(event) => p.state.scrollToAnchor(event, link.id)}
+              >
+                {link.title}
+              </a>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}
+
+function UsageSection() {
+  return (
+    <section id="usage" class="mb-12 scroll-mt-40">
+      <SectionHeading
+        title="Verwendung"
+        description="So werden Icons eingebunden, skaliert, eingefärbt und beschriftet."
+      />
+      <div class="grid gap-4 md:grid-cols-2">
+        <UsageCard
+          title="Grundlagen"
+          code={`import { Icon } from "@adaptive-ds/solid-ui/static/icon/Icon"
+import { mdiHome } from "@adaptive-ds/mdi/mdiHome.js"
+
+<Icon path={mdiHome} />`}
+        >
+          <Icon path={mdiHome} />
+          <Icon path={mdiHeart} />
+          <Icon path={mdiStar} />
+          <Icon path={mdiCog} />
+        </UsageCard>
+        <UsageCard
+          title="Größe & Farbe"
+          note="Standard ist size-6; Farbe kommt über currentColor aus der Textfarbe."
+          code={`<Icon path={mdiHeart} class="size-8 text-red-500" />`}
+        >
+          <Icon path={mdiHeart} class="size-4 text-red-500" />
+          <Icon path={mdiHeart} class="size-6 text-red-500" />
+          <Icon path={mdiStar} class="size-8 text-yellow-500" />
+          <Icon path={mdiCog} class="size-10 text-blue-500" />
+        </UsageCard>
+        <UsageCard
+          title="Barrierefreiheit"
+          note="Ohne title ist das Icon aria-hidden (dekorativ). Mit title wird es von Screenreadern vorgelesen."
+          code={`<Icon path={mdiAccount} title="Benutzerkonto" />`}
+        >
+          <Icon path={mdiHome} title="Startseite" />
+          <Icon path={mdiAccount} title="Benutzerkonto" />
+          <Icon path={mdiCog} title="Einstellungen" />
+        </UsageCard>
+        <UsageCard
+          title="Icon im Eingabefeld"
+          code={`<div class="relative">
+  <Icon path={mdiMagnify} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" />
+  <Input type="search" class="pl-10" />
+</div>`}
+        >
+          <div class="relative w-full max-w-xs">
+            <Icon
+              path={mdiMagnify}
+              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input type="search" aria-label="Suche (Beispiel)" placeholder="Suche" class="pl-10" />
+          </div>
+        </UsageCard>
+        <UsageCard
+          title="Eigene SVG-Icons"
+          note="SvgIcon*-Komponenten nehmen class entgegen. Einfarbige wie SvgIconSidebar übernehmen die Textfarbe."
+          code={`<SvgIconSidebar class="size-8 text-blue-500" chevronClass="rotate-180" />`}
+        >
+          <SvgIconSidebar />
+          <SvgIconSidebar class="size-8" />
+          <SvgIconSidebar class="size-10 text-blue-500" chevronClass="rotate-180" />
+        </UsageCard>
+      </div>
+    </section>
+  )
+}
+
+function UsageCard(p: { title: string; note?: string; code: string; children: JSXElement }) {
+  return (
+    <div class="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+      <h3 class="text-lg font-semibold">{p.title}</h3>
+      <div class="flex min-h-12 flex-wrap items-center gap-4">{p.children}</div>
+      <Show when={p.note}>
+        <p class="text-sm text-muted-foreground">{p.note}</p>
+      </Show>
+      <CodeBlock data={p.code} class="mt-auto text-xs" />
+    </div>
+  )
+}
+
+function CatalogSection(p: { section: IconDemoSection; state: DemoIconsState }) {
+  return (
+    <section id={p.section.id} class="mb-12 scroll-mt-40">
+      <SectionHeading title={p.section.title} description={p.section.description} />
+      <div class="space-y-8">
+        <For each={p.section.groups}>
+          {(group) => (
+            <div id={`${p.section.id}-${group.id}`} class="scroll-mt-40">
+              <h3 class="mb-3 text-lg font-semibold">
+                {group.title} <span class="text-sm font-normal text-muted-foreground">({group.items.length})</span>
+              </h3>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
+                <For each={group.items}>{(item) => <IconTile item={item} state={p.state} />}</For>
+              </div>
             </div>
           )}
         </For>
       </div>
-      {p.children}
-    </IconSection>
+    </section>
   )
 }
 
-function IconSection(p: { title: string; children: JSXElement }) {
+function SectionHeading(p: { title: string; description: string }) {
   return (
-    <Details
-      class="dark:border-neutral-700"
-      summaryClass="flex-row p-3 text-left dark:[&>svg]:text-neutral-400"
-      summaryEl={<h2 class="text-2xl font-bold">{p.title}</h2>}
+    <div class="mb-4 border-b border-border pb-2">
+      <h2 class="text-2xl font-bold">{p.title}</h2>
+      <p class="text-sm text-muted-foreground">{p.description}</p>
+    </div>
+  )
+}
+
+function IconTile(p: { item: IconDemoItem; state: DemoIconsState }) {
+  return (
+    <button
+      type="button"
+      title={`Import kopieren:\n${iconDemoItemImportLine(p.item)}`}
+      aria-label={`${p.item.label} (${p.item.name}) – Import kopieren`}
+      class="group relative flex flex-col items-center gap-2 rounded-lg border border-border bg-card px-2 py-4 text-center transition-colors hover:border-foreground/30 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring cursor-pointer"
+      onClick={() => p.state.copyImport(p.item)}
     >
-      <div class="px-3 pb-4">{p.children}</div>
-    </Details>
+      <Icon
+        path={mdiContentCopy}
+        class="absolute right-1.5 top-1.5 size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+      />
+      <div class="flex h-12 items-center justify-center">
+        <IconGlyph item={p.item} />
+      </div>
+      <span class="text-sm leading-tight">{p.item.label}</span>
+      <code class="max-w-full truncate font-mono text-xs text-muted-foreground">{p.item.name}</code>
+    </button>
   )
 }
 
-function IconSidebarDemo() {
+function IconGlyph(p: { item: IconDemoItem }) {
+  const item = p.item
+  if (item.kind === "mdi") return <Icon path={item.path} class={`size-8 ${item.class ?? ""}`} />
+  const Svg = item.component
+  if (item.tile !== "payment") return <Svg class="size-8 mr-0" />
   return (
-    <IconSection title="Sidebar Icon">
-      <div class="flex items-center gap-4">
-        <SvgIconSidebar />
-        <SvgIconSidebar class="size-8" />
-        <SvgIconSidebar class="size-10 text-blue-500" />
-        <span class="text-sm text-muted-foreground">Transparent, inherits text color</span>
-      </div>
-    </IconSection>
-  )
-}
-
-function IconsWithTitlesDemo() {
-  return (
-    <IconSection title="Icons with Titles (Accessible)">
-      <div class="flex gap-4">
-        <Icon path={mdiHome} title="Home" />
-        <Icon path={mdiAccount} title="User Account" />
-        <Icon path={mdiCog} title="Settings" />
-      </div>
-      <p class="text-sm text-muted-foreground mt-2">Icons with titles are accessible to screen readers.</p>
-    </IconSection>
-  )
-}
-
-function IconsWithCustomClassesDemo() {
-  return (
-    <IconSection title="Icons with Custom Classes">
-      <div class="flex gap-4">
-        <Icon path={mdiHeart} class="text-red-500 w-8 h-8" />
-        <Icon path={mdiStar} class="text-yellow-500 w-6 h-6" />
-        <Icon path={mdiCog} class="text-blue-500 w-10 h-10" />
-      </div>
-      <p class="text-sm text-muted-foreground mt-2">Icons can be styled with custom colors and sizes.</p>
-    </IconSection>
+    <div
+      class={`flex h-12 w-[72px] items-center justify-center overflow-hidden rounded-md border border-neutral-300 bg-white dark:border-neutral-500 ${item.fullBleed ? "p-0" : "p-1"}`}
+    >
+      <Svg class="w-full h-full" />
+    </div>
   )
 }
