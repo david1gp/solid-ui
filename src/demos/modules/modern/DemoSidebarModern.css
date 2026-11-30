@@ -150,6 +150,63 @@
   color: color-mix(in oklab, var(--modern-accent) 45%, #fff);
 }
 
+/* ---------- Modern look: rail flyout docked to its tile ---------- */
+/* The open rail tile becomes a tab of the flyout: same glass surface and border, open towards
+   the flyout. The flyout (offset 0) squares its docking corner and hides its left border along
+   the tile, so tile and flyout read as one shape. Colors mirror modernPopoverSurfaceClass. */
+
+.modern-sidebar-entry[data-flyout-open] {
+  --modern-flyout-surface: rgb(255 255 255 / 0.95);
+  color: #0a0a0a;
+  background-color: var(--modern-flyout-surface);
+  border-color: #e5e5e5;
+  border-right-color: transparent;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dark .modern-sidebar-entry[data-flyout-open] {
+  --modern-flyout-surface: rgb(18 21 43 / 0.95);
+  color: #fff;
+  /* Re-set: the dark [data-active] rule outranks the light rule above. */
+  background-color: var(--modern-flyout-surface);
+  border-color: rgb(255 255 255 / 0.1);
+  border-right-color: transparent;
+}
+
+.modern-flyout-attached[data-placement^="right"] {
+  transform-origin: left;
+}
+
+.modern-flyout-attached[data-dock~="top"] {
+  border-top-left-radius: 0;
+  transform-origin: top left;
+}
+
+.modern-flyout-attached[data-dock~="bottom"] {
+  border-bottom-left-radius: 0;
+  transform-origin: bottom left;
+}
+
+/* Hides the flyout's 1px left border along the tile; `top` is set by modernFlyoutDockCreate.
+   30px = 32px tile minus its top and bottom border. */
+.modern-flyout-seam {
+  position: absolute;
+  left: -1px;
+  width: 1px;
+  height: 30px;
+  pointer-events: none;
+  background-color: rgb(255 255 255);
+}
+
+.dark .modern-flyout-seam {
+  background-color: rgb(18 21 43);
+}
+
+.modern-flyout-attached:not([data-dock]) > .modern-flyout-seam {
+  display: none;
+}
+
 /* ---------- Modern look: panel edge ---------- */
 
 .modern-sidebar-panel {

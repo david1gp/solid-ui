@@ -20,6 +20,7 @@ import {
 import { ModernSidebarAvatar } from "#src/demos/modules/modern/ModernSidebarAvatar.jsx"
 import type { ModernSidebarNavGroup } from "#src/demos/modules/modern/ModernSidebarNavGroup.js"
 import type { ModernSidebarNavItem } from "#src/demos/modules/modern/ModernSidebarNavItem.js"
+import { modernFlyoutDockCreate } from "#src/demos/modules/modern/modernFlyoutDockCreate.js"
 import { modernFlyoutStateCreate } from "#src/demos/modules/modern/modernFlyoutStateCreate.js"
 import { modernGlassSurfaceClass } from "#src/demos/modules/modern/modernGlassSurfaceClass.js"
 import { modernPopoverSurfaceClass } from "#src/demos/modules/modern/modernPopoverSurfaceClass.js"
@@ -744,6 +745,7 @@ function GroupItems(p: {
 function RailGroupButton(p: { group: ModernSidebarNavGroup; accentColor?: string }) {
   const flyout = modernFlyoutStateCreate()
   const [trigger, setTrigger] = createSignal<HTMLElement>()
+  const dock = modernFlyoutDockCreate(trigger)
   const hasActive = () => p.group.items.some((i) => i.isActive)
   const icon = () => p.group.icon ?? p.group.items[0]?.icon ?? (p.group.addItem ? mdiPlus : undefined)
   return (
@@ -755,7 +757,8 @@ function RailGroupButton(p: { group: ModernSidebarNavGroup; accentColor?: string
         if (event.target instanceof Element && event.target.closest("[data-sidebar-item-menu]")) event.preventDefault()
       }}
       placement={"right-start"}
-      floatingOptions={{ offset: 8, flip: true, shift: { padding: 8 } }}
+      // offset 0: the flyout docks onto the open tile (see .modern-flyout-attached), forming one shape.
+      floatingOptions={{ offset: 0, flip: true, shift: { padding: 8 } }}
     >
       <Popover.Trigger
         ref={setTrigger}
@@ -763,11 +766,8 @@ function RailGroupButton(p: { group: ModernSidebarNavGroup; accentColor?: string
         title={p.group.label}
         aria-label={p.group.label}
         data-active={hasActive() ? "" : undefined}
-        class={classArr(
-          modernSidebarNavButtonClass,
-          "w-full",
-          !hasActive() && flyout.open() && "bg-violet-500/5 dark:bg-white/[0.06]",
-        )}
+        data-flyout-open={flyout.open() ? "" : undefined}
+        class={classArr(modernSidebarNavButtonClass, "w-full")}
       >
         <Show when={icon()}>
           {(path) => <Icon path={path()} class={"modern-sidebar-entry-icon size-4 shrink-0"} />}
@@ -775,28 +775,33 @@ function RailGroupButton(p: { group: ModernSidebarNavGroup; accentColor?: string
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          ref={dock.attach}
           style={accentStyle(p.accentColor)}
           class={classArr(
-            "z-50 flex flex-col gap-0.5 min-w-44 max-w-64 max-h-[70vh] overflow-y-auto px-2.5 py-1.5", // layout
+            "modern-flyout-attached z-50 relative min-w-44 max-w-64", // layout
             modernPopoverSurfaceClass,
             flyout.contentClass(),
           )}
         >
-          <Popover.Label
-            class={
-              "px-2 pt-1 pb-1 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-slate-300/75 whitespace-nowrap"
-            }
-          >
-            {p.group.label}
-          </Popover.Label>
-          <GroupItems
-            group={p.group}
-            accentColor={p.accentColor}
-            showLabels={true}
-            onSelect={() => flyout.setOpen(false)}
-            onEditStart={() => flyout.setOpen(true)}
-            onEmptyFocus={() => trigger()?.closest<HTMLElement>("nav")?.focus()}
-          />
+          {/* Covers the flyout's left border along the tile; outside the scroller so it is not clipped. */}
+          <span aria-hidden="true" class={"modern-flyout-seam"} />
+          <div class={"flex flex-col gap-0.5 max-h-[70vh] overflow-y-auto px-2.5 py-1.5"}>
+            <Popover.Label
+              class={
+                "px-2 pt-1 pb-1 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-slate-300/75 whitespace-nowrap"
+              }
+            >
+              {p.group.label}
+            </Popover.Label>
+            <GroupItems
+              group={p.group}
+              accentColor={p.accentColor}
+              showLabels={true}
+              onSelect={() => flyout.setOpen(false)}
+              onEditStart={() => flyout.setOpen(true)}
+              onEmptyFocus={() => trigger()?.closest<HTMLElement>("nav")?.focus()}
+            />
+          </div>
         </Popover.Content>
       </Popover.Portal>
     </Popover>
