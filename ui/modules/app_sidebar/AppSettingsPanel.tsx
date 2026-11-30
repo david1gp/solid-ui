@@ -112,10 +112,10 @@ function TileSection(p: { section: AppSidebarUserMenuSection }) {
     setSelected(i)
     o.onClick?.()
   }
-  // Sections whose options all carry a color render as one inline row of round swatches.
+  // Sections whose options all carry a color render as a row of round swatches below the label.
   const isSwatches = () => p.section.options.length > 0 && p.section.options.every((o) => o.color)
   return (
-    <div class={classArr("flex gap-3", isSwatches() ? "items-center justify-between flex-wrap" : "flex-col")}>
+    <div class={"flex flex-col gap-3"}>
       <div class={"flex items-center gap-3 text-sm font-medium"}>
         <Show when={sectionIcon()}>
           {(icon) => <Icon path={icon()} class={"size-5 text-neutral-500 dark:text-neutral-400"} />}
@@ -126,7 +126,7 @@ function TileSection(p: { section: AppSidebarUserMenuSection }) {
         <span class={"-mt-1 text-xs text-red-600 dark:text-red-400"}>{p.section.hint}</span>
       </Show>
       <Show when={isSwatches()}>
-        <div class={"flex items-center gap-1.5"}>
+        <div class={"flex flex-wrap items-center gap-2"}>
           <For each={p.section.options}>
             {(o, i) => <Swatch option={o} selected={selected() === i()} onClick={() => select(o, i())} />}
           </For>
