@@ -4,7 +4,10 @@ import { cmsProductEditStateCreate } from "../src/demos/modules/cms/views/conten
 import { cmsProducts } from "../src/demos/modules/cms/views/content-types/products/cmsProducts.js"
 
 test("product FAQ entries can be edited, reordered, validated and removed", () => {
-  const { state, dispose } = createRoot((dispose) => ({ state: cmsProductEditStateCreate(cmsProducts.get()[0]!), dispose }))
+  const { state, dispose } = createRoot((dispose) => ({
+    state: cmsProductEditStateCreate(cmsProducts.get()[0]!),
+    dispose,
+  }))
   const initialLength = state.faq().length
   state.faqAdd()
   flush()
