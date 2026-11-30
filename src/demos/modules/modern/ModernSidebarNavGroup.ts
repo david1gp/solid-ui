@@ -2,11 +2,13 @@ import type { ModernSidebarNavItem } from "#src/demos/modules/modern/ModernSideb
 
 /** A labelled group of ModernSidebar navigation entries. */
 export interface ModernSidebarNavGroup {
+  /** Stable identity, e.g. for renamable groups; falls back to label when omitted. */
+  id?: string
   label: string
   items: ModernSidebarNavItem[]
   /** Enable item reordering. Indices refer to the current items array. */
   onReorder?: (fromIndex: number, toIndex: number) => void
-  /** Optional action displayed after the group's items. */
+  /** Optional action displayed after the group's items; also offered in the header menu. */
   addItem?: { label: string; icon?: string; onAdd: () => void }
   /** Draw a thin divider line above the group. */
   separator?: boolean
@@ -19,4 +21,15 @@ export interface ModernSidebarNavGroup {
    * flyout with the items. Defaults to the first item's icon.
    */
   icon?: string
+  /** Enables inline renaming of the header via F2 or its options menu; called with the trimmed, non-empty label. */
+  onRename?: (label: string) => void
+  /** Enables deleting the group via its options menu or the Delete key on the header. */
+  onDelete?: () => void
+  /** Adds "Insert category below" to the header's options menu. */
+  onInsertAfter?: () => void
+  /**
+   * Start with the header in rename mode when first rendered, e.g. right after creating the group.
+   * Cancelling (Escape) or confirming an empty name then calls onDelete.
+   */
+  autoEdit?: boolean
 }

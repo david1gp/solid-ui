@@ -36,7 +36,11 @@ import { toastDismiss } from "#ui/interactive/toast/toastDismiss.js"
 import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
-import { demoSidebarModernGroupsCreate } from "./modern/demoSidebarModernGroupsCreate.js"
+import {
+  type DemoSidebarModernCategory,
+  type DemoSidebarModernProject,
+  demoSidebarModernGroupsCreate,
+} from "./modern/demoSidebarModernGroupsCreate.js"
 import { demoSidebarModernMobileCollapseCreate } from "./modern/demoSidebarModernMobileCollapseCreate.js"
 import "./modern/DemoSidebarModern.css"
 
@@ -189,7 +193,12 @@ export function DemoSidebarModern() {
   const initials = () => `${firstName.get().charAt(0)}${lastName.get().charAt(0)}`.toUpperCase()
   const settingsPage = createSignalObject<SettingsPageId>("profile")
   const settingsPageLabel = () => settingsPages.find((page) => page.id === settingsPage.get())?.label
-  const projects = createSignalObject([1, 2, 3, 4, 5].map((n) => ({ id: `project-${n}`, label: `Projekt ${n}` })))
+  const projects = createSignalObject<DemoSidebarModernProject[]>(
+    [1, 2, 3, 4, 5].map((n) => ({ id: `project-${n}`, label: `Projekt ${n}`, categoryId: "projects" })),
+  )
+  const categories = createSignalObject<DemoSidebarModernCategory[]>([{ id: "projects", label: "Projekte" }])
+  const newCategoryId = createSignalObject<string | undefined>(undefined)
+  let nextCategory = 1
   const newProjectId = createSignalObject<string | undefined>(undefined)
   const projectById = (id: string) => projects.get().find((project) => project.id === id)
   const renameProject = (id: string, label: string) =>
@@ -259,14 +268,7 @@ export function DemoSidebarModern() {
     },
   ]
   const [active, setActive] = createSignal("Projekte")
-  const deleteProject = (id: string) => {
-    const current = projects.get()
-    const index = current.findIndex((project) => project.id === id)
-    const project = current[index]
-    if (!project) return
-    const wasActive = !settingsOpen.get() && active() === id
-    projects.set(current.filter((item) => item.id !== id))
-    if (wasActive) setActive((current[index + 1] ?? current[index - 1])?.id ?? entries[0]!.label)
+  const undoToast = (title: string, undo: () => void) => {
     // The toast content is created in an event handler, so give it an owner and dispose it with the toast.
     let disposeToast = () => {}
     const undoButton = createRoot((dispose) => {
@@ -276,13 +278,7 @@ export function DemoSidebarModern() {
           type={"button"}
           class={"underline font-medium cursor-pointer"}
           onClick={() => {
-            const restored = [...projects.get()]
-            restored.splice(Math.min(index, restored.length), 0, project)
-            projects.set(restored)
-            if (wasActive) {
-              setActive(id)
-              settingsOpen.set(false)
-            }
+            undo()
             toastDismiss(toastId)
           }}
         >
@@ -290,8 +286,62 @@ export function DemoSidebarModern() {
         </button>
       )
     })
-    const toastId = toastAdd({ title: `Projekt „${project.label}“ gelöscht`, duration: 6000, children: undoButton })
+    const toastId = toastAdd({ title, duration: 6000, children: undoButton })
     setTimeout(disposeToast, 7000)
+  }
+  const deleteProject = (id: string) => {
+    const current = projects.get()
+    const index = current.findIndex((project) => project.id === id)
+    const project = current[index]
+    if (!project) return
+    const wasActive = !settingsOpen.get() && active() === id
+    projects.set(current.filter((item) => item.id !== id))
+    if (wasActive) setActive((current[index + 1] ?? current[index - 1])?.id ?? entries[0]!.label)
+    undoToast(`Projekt „${project.label}“ gelöscht`, () => {
+      const restored = [...projects.get()]
+      restored.splice(Math.min(index, restored.length), 0, project)
+      projects.set(restored)
+      if (wasActive) {
+        setActive(id)
+        settingsOpen.set(false)
+      }
+    })
+  }
+  const addCategory = (afterId?: string) => {
+    const category = { id: `category-${nextCategory++}`, label: "Neue Kategorie" }
+    const current = categories.get()
+    const index = afterId ? current.findIndex((c) => c.id === afterId) + 1 : current.length
+    newCategoryId.set(category.id)
+    categories.set([...current.slice(0, index), category, ...current.slice(index)])
+    // autoEdit is only read when mounting the header.
+    queueMicrotask(() => newCategoryId.set(undefined))
+  }
+  const renameCategory = (id: string, label: string) =>
+    categories.set(categories.get().map((category) => (category.id === id ? { ...category, label } : category)))
+  const deleteCategory = (id: string) => {
+    const currentCategories = categories.get()
+    const categoryIndex = currentCategories.findIndex((category) => category.id === id)
+    const category = currentCategories[categoryIndex]
+    if (!category) return
+    const currentProjects = projects.get()
+    const removed = currentProjects.filter((project) => project.categoryId === id)
+    const wasActive = !settingsOpen.get() && removed.some((project) => project.id === active())
+    const previousActive = active()
+    categories.set(currentCategories.filter((c) => c.id !== id))
+    projects.set(currentProjects.filter((project) => project.categoryId !== id))
+    if (wasActive) setActive(entries[0]!.label)
+    // A just-created, still unnamed category disappears silently; anything else can be restored.
+    if (newCategoryId.get() === id || (removed.length === 0 && category.label === "Neue Kategorie")) return
+    undoToast(`Kategorie „${category.label}“ gelöscht`, () => {
+      const restoredCategories = [...categories.get()]
+      restoredCategories.splice(Math.min(categoryIndex, restoredCategories.length), 0, category)
+      categories.set(restoredCategories)
+      projects.set([...projects.get(), ...removed])
+      if (wasActive) {
+        setActive(previousActive)
+        settingsOpen.set(false)
+      }
+    })
   }
   const groups = demoSidebarModernGroupsCreate({
     entries,
@@ -306,6 +356,11 @@ export function DemoSidebarModern() {
     newProjectId,
     renameProject,
     deleteProject,
+    categories,
+    newCategoryId,
+    addCategory,
+    renameCategory,
+    deleteCategory,
   })
   return (
     <div
@@ -343,7 +398,8 @@ export function DemoSidebarModern() {
               Atlas<span class={"text-[var(--modern-sidebar-accent)]"}>.</span>
             </>
           }
-          groups={groups}
+          groups={groups()}
+          addGroup={{ label: "Neue Kategorie", onAdd: () => addCategory() }}
           accentColor={accentColor.get()}
           userName={fullName()}
           userInitials={initials()}
