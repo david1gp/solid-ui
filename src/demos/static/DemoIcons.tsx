@@ -285,7 +285,7 @@ function PaymentIconsDemo() {
 function PaymentIcon(p: { label: string; children: JSXElement }) {
   return (
     <div class="flex flex-col items-center gap-2">
-      <div class="flex h-10 w-16 items-center justify-center rounded-md border border-neutral-300 bg-white p-1 dark:border-neutral-500">
+      <div class="flex h-12 w-[72px] items-center justify-center rounded-md border border-neutral-300 bg-white p-1 dark:border-neutral-500">
         {p.children}
       </div>
       <span class="text-sm text-muted-foreground">{p.label}</span>
