@@ -66,8 +66,7 @@ export function KalenderTaskDialog(props: { state: State }) {
           />
           <span
             aria-hidden="true"
-            class="relative h-5 w-9 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-(--kalender-accent) peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_oklab,var(--kalender-accent)_50%,transparent)] dark:bg-neutral-600 dark:peer-checked:bg-(--kalender-accent)"
-            style={{ "--kalender-accent": form.accentColor() }}
+            class="relative h-5 w-9 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-violet-600 peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/50 dark:bg-neutral-600 dark:peer-checked:bg-violet-600"
           />
         </label>
         <Show when={!form.allDay()}>
