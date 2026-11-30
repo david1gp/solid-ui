@@ -1,20 +1,13 @@
-import { mdiAccount } from "@adaptive-ds/mdi/mdiAccount.js"
 import { mdiChevronRight } from "@adaptive-ds/mdi/mdiChevronRight.js"
-import { mdiCog } from "@adaptive-ds/mdi/mdiCog.js"
 import { mdiContentCopy } from "@adaptive-ds/mdi/mdiContentCopy.js"
-import { mdiHeart } from "@adaptive-ds/mdi/mdiHeart.js"
-import { mdiHome } from "@adaptive-ds/mdi/mdiHome.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
-import { mdiStar } from "@adaptive-ds/mdi/mdiStar.js"
-import { type Element as JSXElement, For, Show } from "solid-js"
+import { For, type Element as JSXElement, Show } from "solid-js"
 import { demoIconsStateCreate } from "#src/demos/static/icons/demoIconsStateCreate.js"
-import { iconDemoItemImportLine } from "#src/demos/static/icons/iconDemoItemImportLine.js"
 import type { IconDemoItem } from "#src/demos/static/icons/IconDemoItem.js"
 import type { IconDemoSection } from "#src/demos/static/icons/IconDemoSection.js"
+import { iconDemoItemImportLine } from "#src/demos/static/icons/iconDemoItemImportLine.js"
 import { Input } from "#ui/input/input/Input.jsx"
-import { CodeBlock } from "#ui/static/code/CodeBlock.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
-import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 
 type DemoIconsState = ReturnType<typeof demoIconsStateCreate>
 
@@ -25,14 +18,10 @@ export function DemoIcons() {
       <header class="mb-4 space-y-2">
         <h1 class="text-3xl font-bold">Icons</h1>
         <p class="text-muted-foreground">
-          Alle verfügbaren Icons mit Verwendungsbeispielen. Gruppe aufklappen oder suchen; Klick auf ein Icon kopiert
-          den passenden Import.
+          Alle verfügbaren Icons. Gruppe aufklappen oder suchen; Klick auf ein Icon kopiert den passenden Import.
         </p>
       </header>
       <IconSearchBar state={state} />
-      <Show when={!state.isSearching()}>
-        <UsageSection state={state} />
-      </Show>
       <Show
         when={state.sections().length > 0}
         fallback={
@@ -88,89 +77,6 @@ function IconSearchBar(p: { state: DemoIconsState }) {
           </span>
         </Show>
       </div>
-    </div>
-  )
-}
-
-function UsageSection(p: { state: DemoIconsState }) {
-  return (
-    <section class="mb-10">
-      <SectionHeading
-        title="Verwendung"
-        description="So werden Icons eingebunden, skaliert, eingefärbt und beschriftet."
-      />
-      <Panel id="usage" title="Beispiele & Code" count={5} state={p.state}>
-        <div class="grid gap-4 md:grid-cols-2">
-          <UsageCard
-            title="Grundlagen"
-            code={`import { Icon } from "@adaptive-ds/solid-ui/static/icon/Icon"
-import { mdiHome } from "@adaptive-ds/mdi/mdiHome.js"
-
-<Icon path={mdiHome} />`}
-          >
-            <Icon path={mdiHome} />
-            <Icon path={mdiHeart} />
-            <Icon path={mdiStar} />
-            <Icon path={mdiCog} />
-          </UsageCard>
-          <UsageCard
-            title="Größe & Farbe"
-            note="Standard ist size-6; Farbe kommt über currentColor aus der Textfarbe."
-            code={`<Icon path={mdiHeart} class="size-8 text-red-500" />`}
-          >
-            <Icon path={mdiHeart} class="size-4 text-red-500" />
-            <Icon path={mdiHeart} class="size-6 text-red-500" />
-            <Icon path={mdiStar} class="size-8 text-yellow-500" />
-            <Icon path={mdiCog} class="size-10 text-blue-500" />
-          </UsageCard>
-          <UsageCard
-            title="Barrierefreiheit"
-            note="Ohne title ist das Icon aria-hidden (dekorativ). Mit title wird es von Screenreadern vorgelesen."
-            code={`<Icon path={mdiAccount} title="Benutzerkonto" />`}
-          >
-            <Icon path={mdiHome} title="Startseite" />
-            <Icon path={mdiAccount} title="Benutzerkonto" />
-            <Icon path={mdiCog} title="Einstellungen" />
-          </UsageCard>
-          <UsageCard
-            title="Icon im Eingabefeld"
-            code={`<div class="relative">
-  <Icon path={mdiMagnify} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" />
-  <Input type="search" class="pl-10" />
-</div>`}
-          >
-            <div class="relative w-full max-w-xs">
-              <Icon
-                path={mdiMagnify}
-                class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input type="search" aria-label="Suche (Beispiel)" placeholder="Suche" class="pl-10" />
-            </div>
-          </UsageCard>
-          <UsageCard
-            title="Eigene SVG-Icons"
-            note="SvgIcon*-Komponenten nehmen class entgegen. Einfarbige wie SvgIconSidebar übernehmen die Textfarbe."
-            code={`<SvgIconSidebar class="size-8 text-blue-500" chevronClass="rotate-180" />`}
-          >
-            <SvgIconSidebar />
-            <SvgIconSidebar class="size-8" />
-            <SvgIconSidebar class="size-10 text-blue-500" chevronClass="rotate-180" />
-          </UsageCard>
-        </div>
-      </Panel>
-    </section>
-  )
-}
-
-function UsageCard(p: { title: string; note?: string; code: string; children: JSXElement }) {
-  return (
-    <div class="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
-      <h3 class="text-lg font-semibold">{p.title}</h3>
-      <div class="flex min-h-12 flex-wrap items-center gap-4">{p.children}</div>
-      <Show when={p.note}>
-        <p class="text-sm text-muted-foreground">{p.note}</p>
-      </Show>
-      <CodeBlock data={p.code} class="mt-auto text-xs" />
     </div>
   )
 }

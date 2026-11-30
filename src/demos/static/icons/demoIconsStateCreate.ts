@@ -1,7 +1,7 @@
 import { createMemo, onCleanup, onSettled } from "solid-js"
 import * as v from "valibot"
-import { iconDemoItemImportLine } from "#src/demos/static/icons/iconDemoItemImportLine.js"
 import type { IconDemoItem } from "#src/demos/static/icons/IconDemoItem.js"
+import { iconDemoItemImportLine } from "#src/demos/static/icons/iconDemoItemImportLine.js"
 import { iconDemoSections } from "#src/demos/static/icons/iconDemoSections.js"
 import { iconDemoSectionsFilter } from "#src/demos/static/icons/iconDemoSectionsFilter.js"
 import { toastAdd } from "#ui/interactive/toast/toastAdd.js"
@@ -69,7 +69,7 @@ export function demoIconsStateCreate() {
   }
 
   // Collapsible panels start closed; a search opens every panel that has matches.
-  const allPanelIds = ["usage", ...iconDemoSections.flatMap((s) => s.groups.map((g) => `${s.id}-${g.id}`))]
+  const allPanelIds = [...iconDemoSections.flatMap((s) => s.groups.map((g) => `${s.id}-${g.id}`))]
   const openIds = createSignalObject<string[]>([])
   const isOpen = (id: string) => isSearching() || openIds.get().includes(id)
   const panelToggled = (id: string, open: boolean) => {
