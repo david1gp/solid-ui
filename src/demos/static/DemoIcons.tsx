@@ -26,7 +26,6 @@ export function DemoIcons() {
       <h1 class="text-3xl font-bold mb-6">Icons Demo</h1>
       <div class="space-y-8">
         <IconMdiDemo />
-        <IconGoogleDemo />
         <SocialMediaIconsDemo />
         <IconSidebarDemo />
         <IconsWithTitlesDemo />
@@ -50,23 +49,15 @@ function IconMdiDemo() {
   )
 }
 
-function IconGoogleDemo() {
-  return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">Google Icon</h2>
-      <div class="flex gap-4">
-        <IconGoogle />
-        <span class="text-sm text-muted-foreground">Google logo icon</span>
-      </div>
-    </div>
-  )
-}
-
 function SocialMediaIconsDemo() {
   return (
     <div>
-      <h2 class="text-2xl font-bold mb-4">Social Media Icons</h2>
+      <h2 class="text-2xl font-bold mb-4">Medien Icons</h2>
       <div class="flex flex-wrap gap-6">
+        <div class="flex flex-col items-center gap-2">
+          <IconGoogle class="size-8 mr-0" />
+          <span class="text-sm text-muted-foreground">Google</span>
+        </div>
         <div class="flex flex-col items-center gap-2">
           <SvgIconYouTube class="size-8 mr-0" />
           <span class="text-sm text-muted-foreground">YouTube</span>
