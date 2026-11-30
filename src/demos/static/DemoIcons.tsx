@@ -243,7 +243,7 @@ function IconSection(p: { title: string; children: JSXElement }) {
   return (
     <Details
       class="dark:border-neutral-700"
-      summaryClass="flex-row p-3 text-left"
+      summaryClass="flex-row p-3 text-left dark:[&>svg]:text-neutral-400"
       summaryEl={<h2 class="text-2xl font-bold">{p.title}</h2>}
     >
       <div class="px-3 pb-4">{p.children}</div>
