@@ -248,6 +248,7 @@ export function DemoRegisterCi() {
                       title={state.texts().continueWith(provider)}
                     >
                       <RegisterCiSocialIcon provider={provider} />
+                      {provider}
                     </button>
                   )}
                 </For>

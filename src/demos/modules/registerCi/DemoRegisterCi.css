@@ -503,14 +503,18 @@
 
   .rc-socials {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
     gap: 8px;
   }
 
   .rc-social {
     height: 38px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-semibold);
     border: 1px solid var(--rc-input-border);
     border-radius: var(--rc-radius);
     background: var(--rc-input-bg);
