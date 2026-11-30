@@ -16,11 +16,6 @@ export function DemoRegisterCi() {
         <div class="rc-window">
           <section class="rc-pane" aria-labelledby="rcAuthTitle">
             <div class="rc-topbar">
-              <div class="rc-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
               {/* biome-ignore lint/a11y/useSemanticElements: The segmented toggle is specified as an ARIA group. */}
               <div class="rc-lang" role="group" aria-label={state.texts().language}>
                 <For each={["de", "en"] as const}>

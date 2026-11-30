@@ -12,9 +12,6 @@
     --rc-text: #16181b;
     --rc-text-muted: #5d636b;
     --rc-text-dim: #737981;
-    --rc-dot-1: rgba(20, 22, 25, 0.38);
-    --rc-dot-2: rgba(20, 22, 25, 0.22);
-    --rc-dot-3: rgba(20, 22, 25, 0.12);
     --rc-chip-bg: rgba(20, 22, 25, 0.04);
     --rc-chip-active: #ffffff;
     --rc-chip-active-shadow: 0 1px 3px rgba(20, 22, 25, 0.12);
@@ -117,29 +114,8 @@
   .rc-topbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     min-height: 28px;
-  }
-
-  .rc-dots {
-    display: flex;
-    gap: 6px;
-    padding-left: 4px;
-  }
-
-  .rc-dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--rc-dot-1);
-  }
-
-  .rc-dots span:nth-child(2) {
-    background: var(--rc-dot-2);
-  }
-
-  .rc-dots span:nth-child(3) {
-    background: var(--rc-dot-3);
   }
 
   .rc-lang {
@@ -781,9 +757,6 @@
   --rc-text: #e9ebee;
   --rc-text-muted: #9aa0a8;
   --rc-text-dim: #7f858e;
-  --rc-dot-1: rgba(255, 255, 255, 0.4);
-  --rc-dot-2: rgba(255, 255, 255, 0.22);
-  --rc-dot-3: rgba(255, 255, 255, 0.12);
   --rc-chip-bg: rgba(0, 0, 0, 0.18);
   --rc-chip-active: rgba(255, 255, 255, 0.1);
   --rc-chip-active-shadow: none;
