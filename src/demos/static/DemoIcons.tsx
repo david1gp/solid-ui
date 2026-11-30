@@ -25,7 +25,8 @@ import { mdiStarOutline } from "@adaptive-ds/mdi/mdiStarOutline.js"
 import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWeatherSunny } from "@adaptive-ds/mdi/mdiWeatherSunny.js"
 import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
-import { For } from "solid-js"
+import { type Element as JSXElement, For } from "solid-js"
+import { Details } from "#ui/interactive/details/Details.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { mdiCog } from "@adaptive-ds/mdi/mdiCog.js"
 import { mdiHeart } from "@adaptive-ds/mdi/mdiHeart.js"
@@ -52,7 +53,7 @@ export function DemoIcons() {
   return (
     <div class="p-4">
       <h1 class="text-3xl font-bold mb-6">Icons Demo</h1>
-      <div class="space-y-8">
+      <div class="space-y-2">
         <IconMdiDemo />
         <SocialMediaIconsDemo />
         <UiIconsDemo />
@@ -66,22 +67,20 @@ export function DemoIcons() {
 
 function IconMdiDemo() {
   return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">Icon Component</h2>
+    <IconSection title="Icon Component">
       <div class="flex gap-4">
         <Icon path={mdiHome} />
         <Icon path={mdiHeart} />
         <Icon path={mdiStar} />
         <Icon path={mdiCog} />
       </div>
-    </div>
+    </IconSection>
   )
 }
 
 function SocialMediaIconsDemo() {
   return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">Medien Icons</h2>
+    <IconSection title="Medien Icons">
       <div class="flex flex-wrap gap-6">
         <div class="flex flex-col items-center gap-2">
           <IconGoogle class="size-8 mr-0" />
@@ -140,7 +139,7 @@ function SocialMediaIconsDemo() {
           <span class="text-sm text-muted-foreground">Pinterest</span>
         </div>
       </div>
-    </div>
+    </IconSection>
   )
 }
 
@@ -183,8 +182,7 @@ function UiIconsDemo() {
           { label: "Standort", path: mdiMapMarker },
         ]}
       />
-      <div>
-        <IconCategory title="Suche" items={[{ label: "Suche", path: mdiMagnify }]} />
+      <IconCategory title="Suche" items={[{ label: "Suche", path: mdiMagnify }]}>
         <div class="relative mt-4 max-w-xs">
           <Icon
             path={mdiMagnify}
@@ -192,7 +190,7 @@ function UiIconsDemo() {
           />
           <Input type="search" aria-label="Suche" placeholder="Suche" class="pl-10" />
         </div>
-      </div>
+      </IconCategory>
       <IconCategory
         title="Pfeile & Chevrons"
         items={[
@@ -219,10 +217,13 @@ function UiIconsDemo() {
   )
 }
 
-function IconCategory(p: { title: string; items: { label: string; path: string; class?: string }[] }) {
+function IconCategory(p: {
+  title: string
+  items: { label: string; path: string; class?: string }[]
+  children?: JSXElement
+}) {
   return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">{p.title}</h2>
+    <IconSection title={p.title}>
       <div class="flex flex-wrap gap-6">
         <For each={p.items}>
           {(item) => (
@@ -233,48 +234,58 @@ function IconCategory(p: { title: string; items: { label: string; path: string; 
           )}
         </For>
       </div>
-    </div>
+      {p.children}
+    </IconSection>
+  )
+}
+
+function IconSection(p: { title: string; children: JSXElement }) {
+  return (
+    <Details
+      class="dark:border-neutral-700"
+      summaryClass="flex-row p-3 text-left"
+      summaryEl={<h2 class="text-2xl font-bold">{p.title}</h2>}
+    >
+      <div class="px-3 pb-4">{p.children}</div>
+    </Details>
   )
 }
 
 function IconSidebarDemo() {
   return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">Sidebar Icon</h2>
+    <IconSection title="Sidebar Icon">
       <div class="flex items-center gap-4">
         <SvgIconSidebar />
         <SvgIconSidebar class="size-8" />
         <SvgIconSidebar class="size-10 text-blue-500" />
         <span class="text-sm text-muted-foreground">Transparent, inherits text color</span>
       </div>
-    </div>
+    </IconSection>
   )
 }
 
 function IconsWithTitlesDemo() {
   return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">Icons with Titles (Accessible)</h2>
+    <IconSection title="Icons with Titles (Accessible)">
       <div class="flex gap-4">
         <Icon path={mdiHome} title="Home" />
         <Icon path={mdiAccount} title="User Account" />
         <Icon path={mdiCog} title="Settings" />
       </div>
       <p class="text-sm text-muted-foreground mt-2">Icons with titles are accessible to screen readers.</p>
-    </div>
+    </IconSection>
   )
 }
 
 function IconsWithCustomClassesDemo() {
   return (
-    <div>
-      <h2 class="text-2xl font-bold mb-4">Icons with Custom Classes</h2>
+    <IconSection title="Icons with Custom Classes">
       <div class="flex gap-4">
         <Icon path={mdiHeart} class="text-red-500 w-8 h-8" />
         <Icon path={mdiStar} class="text-yellow-500 w-6 h-6" />
         <Icon path={mdiCog} class="text-blue-500 w-10 h-10" />
       </div>
       <p class="text-sm text-muted-foreground mt-2">Icons can be styled with custom colors and sizes.</p>
-    </div>
+    </IconSection>
   )
 }
