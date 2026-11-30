@@ -268,7 +268,7 @@ function PaymentIconsDemo() {
         <PaymentIcon label="Discover">
           <SvgIconDiscover class="w-full h-full" />
         </PaymentIcon>
-        <PaymentIcon label="Sofort">
+        <PaymentIcon label="Sofort" fullBleed>
           <SvgIconSofort class="w-full h-full" />
         </PaymentIcon>
         <PaymentIcon label="SEPA">
@@ -282,10 +282,12 @@ function PaymentIconsDemo() {
   )
 }
 
-function PaymentIcon(p: { label: string; children: JSXElement }) {
+function PaymentIcon(p: { label: string; children: JSXElement; fullBleed?: boolean }) {
   return (
     <div class="flex flex-col items-center gap-2">
-      <div class="flex h-12 w-[72px] items-center justify-center rounded-md border border-neutral-300 bg-white p-1 dark:border-neutral-500">
+      <div
+        class={`flex h-12 w-[72px] items-center justify-center overflow-hidden rounded-md border border-neutral-300 bg-white dark:border-neutral-500 ${p.fullBleed ? "p-0" : "p-1"}`}
+      >
         {p.children}
       </div>
       <span class="text-sm text-muted-foreground">{p.label}</span>
