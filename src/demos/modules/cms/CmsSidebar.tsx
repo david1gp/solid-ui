@@ -1,5 +1,4 @@
 import { mdiChevronDown } from "@adaptive-ds/mdi/mdiChevronDown.js"
-import { mdiChevronLeft } from "@adaptive-ds/mdi/mdiChevronLeft.js"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import { mdiDotsHorizontal } from "@adaptive-ds/mdi/mdiDotsHorizontal.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
@@ -26,6 +25,7 @@ import { cmsSidebarFilterGroups } from "#src/demos/modules/cms/cmsSidebarFilterG
 import { cmsSidebarNavButtonClass } from "#src/demos/modules/cms/cmsSidebarNavButtonClass.js"
 import { ttt } from "#ui/i18n/ttt.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
+import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
@@ -111,9 +111,9 @@ export function CmsSidebar(p: CmsSidebarProps) {
             "hover:bg-black/5 dark:hover:bg-white/10", // hover
           )}
         >
-          <Icon
-            path={mdiChevronLeft}
-            class={classArr("size-5 transition-transform", motion, !isOpen() && "rotate-180")}
+          <SvgIconSidebar
+            class="size-5"
+            chevronClass={classArr("transition-transform", motion, !isOpen() && "rotate-180")}
           />
         </button>
       </div>

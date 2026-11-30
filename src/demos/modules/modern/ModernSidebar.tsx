@@ -1,5 +1,4 @@
 import { mdiChevronDown } from "@adaptive-ds/mdi/mdiChevronDown.js"
-import { mdiChevronLeft } from "@adaptive-ds/mdi/mdiChevronLeft.js"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import { mdiDotsHorizontal } from "@adaptive-ds/mdi/mdiDotsHorizontal.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
@@ -28,6 +27,7 @@ import { modernSidebarFilterGroups } from "#src/demos/modules/modern/modernSideb
 import { modernSidebarNavButtonClass } from "#src/demos/modules/modern/modernSidebarNavButtonClass.js"
 import { ttt } from "#ui/i18n/ttt.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
+import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
@@ -129,9 +129,9 @@ export function ModernSidebar(p: ModernSidebarProps) {
             "hover:bg-violet-500/5 dark:hover:bg-white/[0.06]", // hover
           )}
         >
-          <Icon
-            path={mdiChevronLeft}
-            class={classArr("size-5 transition-transform", motion, !isOpen() && "rotate-180")}
+          <SvgIconSidebar
+            class="size-5"
+            chevronClass={classArr("transition-transform", motion, !isOpen() && "rotate-180")}
           />
         </button>
       </div>
