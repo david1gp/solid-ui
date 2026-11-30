@@ -69,23 +69,18 @@ export function demoIconsStateCreate() {
   }
 
   // Collapsible panels start closed; a search opens every panel that has matches.
-  const allPanelIds = [...iconDemoSections.flatMap((s) => s.groups.map((g) => `${s.id}-${g.id}`))]
   const openIds = createSignalObject<string[]>([])
   const isOpen = (id: string) => isSearching() || openIds.get().includes(id)
   const panelToggled = (id: string, open: boolean) => {
     if (isSearching() || open === openIds.get().includes(id)) return
     openIds.set(open ? [...openIds.get(), id] : openIds.get().filter((x) => x !== id))
   }
-  const allOpen = () => allPanelIds.every((id) => openIds.get().includes(id))
-  const toggleAll = () => openIds.set(allOpen() ? [] : allPanelIds)
 
   return {
     query,
     stickyTop: stickyTop.get,
     isOpen,
     panelToggled,
-    allOpen,
-    toggleAll,
     setQuery,
     clearQuery: () => setQuery(""),
     sections,

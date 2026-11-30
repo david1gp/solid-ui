@@ -15,11 +15,8 @@ export function DemoIcons() {
   const state = demoIconsStateCreate()
   return (
     <div class="w-full p-4 max-w-6xl mx-auto">
-      <header class="mb-4 space-y-2">
+      <header class="mb-4">
         <h1 class="text-3xl font-bold">Icons</h1>
-        <p class="text-muted-foreground">
-          Alle verfügbaren Icons. Gruppe aufklappen oder suchen; Klick auf ein Icon kopiert den passenden Import.
-        </p>
       </header>
       <IconSearchBar state={state} />
       <Show
@@ -60,18 +57,7 @@ function IconSearchBar(p: { state: DemoIconsState }) {
             }}
           />
         </div>
-        <Show
-          when={p.state.isSearching()}
-          fallback={
-            <button
-              type="button"
-              class="ml-auto shrink-0 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-              onClick={p.state.toggleAll}
-            >
-              {p.state.allOpen() ? "Alle zuklappen" : "Alle aufklappen"}
-            </button>
-          }
-        >
+        <Show when={p.state.isSearching()}>
           <span class="shrink-0 text-sm text-muted-foreground" aria-live="polite">
             {p.state.resultCount()} Treffer
           </span>
@@ -106,7 +92,7 @@ function CatalogSection(p: { section: IconDemoSection; state: DemoIconsState }) 
   )
 }
 
-/** Collapsible panel; closed by default, opened by the user, "alle aufklappen" or an active search. */
+/** Collapsible panel; closed by default, opened by the user or an active search. */
 function Panel(p: {
   id: string
   title: string
