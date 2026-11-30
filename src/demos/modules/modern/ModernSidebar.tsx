@@ -193,7 +193,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
               <Collapsible open={isOpen() || group().items.length > 0 || !!group().addItem}>
                 <div class={"flex flex-col gap-0.5 pb-4"}>
                   <Show when={group().separator}>
-                    <hr class={"mx-2 -mt-1 mb-3 border-t border-neutral-200/80 dark:border-white/[0.08]"} />
+                    <hr class={"mx-2 -mt-1 mb-3 border-t border-neutral-800/40 dark:border-slate-200/45"} />
                   </Show>
                   <Collapsible open={isOpen()}>
                     <Show
