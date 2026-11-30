@@ -151,6 +151,7 @@
   }
 
   .rc-body {
+    container-type: inline-size;
     width: min(316px, 100%);
     margin: auto;
     padding: 40px 0 28px;
@@ -503,7 +504,7 @@
 
   .rc-socials {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
 
@@ -512,9 +513,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    font-size: var(--text-label);
+    min-width: 0;
+    padding-inline: 8px;
+    gap: 6px;
+    font-size: 13px;
     font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
     border: 1px solid var(--rc-input-border);
     border-radius: var(--rc-radius);
     background: var(--rc-input-bg);
@@ -522,6 +526,12 @@
     transition:
       border-color var(--rc-transition),
       background var(--rc-transition);
+  }
+
+  @container (max-width: 294px) {
+    .rc-socials {
+      grid-template-columns: 1fr;
+    }
   }
 
   .rc-social:hover {
