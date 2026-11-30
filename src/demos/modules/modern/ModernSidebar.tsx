@@ -766,8 +766,9 @@ function RailGroupButton(p: { group: ModernSidebarNavGroup; accentColor?: string
         title={p.group.label}
         aria-label={p.group.label}
         data-active={hasActive() ? "" : undefined}
-        data-flyout-open={flyout.open() ? "" : undefined}
-        class={classArr(modernSidebarNavButtonClass, "w-full")}
+        // Not while closing: the tile fades back in sync with the flyout's exit animation.
+        data-flyout-open={flyout.open() && !flyout.closing() ? "" : undefined}
+        class={classArr(modernSidebarNavButtonClass, "modern-rail-tile w-full")}
       >
         <Show when={icon()}>
           {(path) => <Icon path={path()} class={"modern-sidebar-entry-icon size-4 shrink-0"} />}
