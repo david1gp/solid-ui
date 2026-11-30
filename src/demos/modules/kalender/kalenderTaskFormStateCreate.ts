@@ -84,6 +84,7 @@ export function kalenderTaskFormStateCreate() {
       error.set("")
     },
     autoColor: () => kalenderColorResolve(title.get(), "Automatisch"),
+    accentColor: () => kalenderColorResolve(title.get(), colorKey.get()).color,
     title: title.get,
     titleChange: (value: string) => {
       title.set(value)
