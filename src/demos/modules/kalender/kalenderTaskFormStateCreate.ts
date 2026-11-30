@@ -1,6 +1,8 @@
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { kalenderColors } from "./kalenderColors.js"
 import { kalenderColorResolve } from "./kalenderColorResolve.js"
+import { kalenderDateKeySchema } from "./kalenderDateKeySchema.js"
+import * as v from "valibot"
 import { kalenderEmailIs } from "./kalenderEmailIs.js"
 import { kalenderPeople } from "./kalenderPeople.js"
 import type { KalenderTask } from "./KalenderTask.js"
@@ -13,6 +15,8 @@ const suggestionLimit = 6
 /** Form state for the "Neuer Termin" / "Termin bearbeiten" dialog. */
 export function kalenderTaskFormStateCreate() {
   const title = createSignalObject("")
+  /** Local date as `YYYY-MM-DD`. */
+  const date = createSignalObject("")
   const colorKey = createSignalObject("Automatisch")
   const allDay = createSignalObject(false)
   const start = createSignalObject("09:00")
@@ -56,15 +60,19 @@ export function kalenderTaskFormStateCreate() {
     if (person) return personAdd(person)
     if (personQuery.get().trim()) error.set("Person nicht gefunden – bitte aus der Liste wählen oder E-Mail eingeben.")
   }
-  const fill = (values: {
-    title: string
-    allDay: boolean
-    start: string
-    end: string
-    people: string[]
-    colorManual?: boolean
-    name?: string
-  }) => {
+  const fill = (
+    dateKey: string,
+    values: {
+      title: string
+      allDay: boolean
+      start: string
+      end: string
+      people: string[]
+      colorManual?: boolean
+      name?: string
+    },
+  ) => {
+    date.set(dateKey)
     title.set(values.title)
     colorKey.set(values.colorManual ? (values.name ?? "Automatisch") : "Automatisch")
     allDay.set(values.allDay)
@@ -88,6 +96,11 @@ export function kalenderTaskFormStateCreate() {
     title: title.get,
     titleChange: (value: string) => {
       title.set(value)
+      error.set("")
+    },
+    date: date.get,
+    dateChange: (value: string) => {
+      date.set(value)
       error.set("")
     },
     allDay: allDay.get,
@@ -159,10 +172,10 @@ export function kalenderTaskFormStateCreate() {
       return kalenderEmailIs(query) && !memberFind(query) && !people.get().includes(query) ? query : undefined
     },
     error: error.get,
-    /** Empty form for a new appointment starting at `startTime`. */
-    reset: (startTime: string) => {
+    /** Empty form for a new appointment on `dateKey` starting at `startTime`. */
+    reset: (dateKey: string, startTime: string) => {
       const minutes = kalenderTimeMinutes(startTime)
-      fill({
+      fill(dateKey, {
         title: "",
         allDay: false,
         start: startTime,
@@ -170,12 +183,18 @@ export function kalenderTaskFormStateCreate() {
         people: [],
       })
     },
-    load: (task: KalenderTask) => fill(task),
+    load: (dateKey: string, task: KalenderTask) => fill(dateKey, task),
     /** Returns the validated input, or undefined after setting a German error message. */
     validate: () => {
       const trimmed = title.get().trim()
       if (!trimmed) {
         error.set("Bitte einen Titel eingeben.")
+        return undefined
+      }
+      const parsedDate = v.safeParse(kalenderDateKeySchema, date.get())
+      const [year, month, day] = date.get().split("-").map(Number) as [number, number, number]
+      if (!parsedDate.success || new Date(year, month - 1, day).getDate() !== day) {
+        error.set("Bitte ein gültiges Datum wählen.")
         return undefined
       }
       if (colorKey.get() !== "Automatisch" && !kalenderColors.some((color) => color.name === colorKey.get())) {
@@ -204,6 +223,7 @@ export function kalenderTaskFormStateCreate() {
       const allPeople =
         pendingPerson && !people.get().includes(pendingPerson) ? [...people.get(), pendingPerson] : people.get()
       return {
+        date: date.get(),
         title: trimmed,
         allDay: allDay.get(),
         start: start.get(),

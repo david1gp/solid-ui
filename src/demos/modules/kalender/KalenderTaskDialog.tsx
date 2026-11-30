@@ -20,7 +20,7 @@ export function KalenderTaskDialog(props: { state: State }) {
   return (
     <CorvuDialog
       title={props.state.isEditing() ? "Termin bearbeiten" : "Neuer Termin"}
-      description={props.state.dialog() ? props.state.dateLabel(props.state.dialog()!.day) : undefined}
+      description={props.state.dialog() ? props.state.keyLabel(form.date()) || undefined : undefined}
       open={props.state.dialog() !== undefined}
       onOpenChange={props.state.dialogOpenChange}
       class="hidden"
@@ -44,6 +44,16 @@ export function KalenderTaskDialog(props: { state: State }) {
             <For each={kalenderTitles}>{(title) => <option value={title} />}</For>
           </datalist>
         </label>
+        <label class="block space-y-1 text-sm">
+          <span class="font-medium">Datum</span>
+          <input
+            class={`${fieldClass} dark:scheme-dark`}
+            type="date"
+            required
+            value={form.date()}
+            onInput={(event) => form.dateChange(event.currentTarget.value)}
+          />
+        </label>
         <label class="flex cursor-pointer items-center justify-between gap-3 text-sm">
           <span class="font-medium">Ganztägig</span>
           <input
@@ -56,7 +66,7 @@ export function KalenderTaskDialog(props: { state: State }) {
           />
           <span
             aria-hidden="true"
-            class="relative h-5 w-9 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-(--kalender-accent) peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_oklab,var(--kalender-accent)_50%,transparent)] dark:bg-neutral-600"
+            class="relative h-5 w-9 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-(--kalender-accent) peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-[color-mix(in_oklab,var(--kalender-accent)_50%,transparent)] dark:bg-neutral-600 dark:peer-checked:bg-(--kalender-accent)"
             style={{ "--kalender-accent": form.accentColor() }}
           />
         </label>

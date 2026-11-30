@@ -9,7 +9,7 @@ function keyDown(key: string) {
 
 test("appointment form requires a title", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.titleChange("   ")
   flush()
   expect(form.validate()).toBeUndefined()
@@ -19,7 +19,7 @@ test("appointment form requires a title", () => {
 
 test("appointment form rejects an end time before the start", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.titleChange("Workshop")
   form.endChange("08:30")
   flush()
@@ -30,7 +30,7 @@ test("appointment form rejects an end time before the start", () => {
 
 test("moving the start keeps the duration", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.endChange("10:30")
   flush()
   form.startChange("14:00")
@@ -41,7 +41,7 @@ test("moving the start keeps the duration", () => {
 
 test("editing an incomplete start preserves the previous duration once normalized", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.endChange("10:30")
   flush()
   form.startChange("1530")
@@ -53,7 +53,7 @@ test("editing an incomplete start preserves the previous duration once normalize
 
 test("appointment form rejects times outside quarter-hour steps", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.titleChange("Workshop")
   form.endChange("10:10")
   flush()
@@ -62,7 +62,7 @@ test("appointment form rejects times outside quarter-hour steps", () => {
 
 test("all-day appointments skip the time check", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.titleChange("Geburtstag")
   form.endChange("08:00")
   form.allDayChange(true)
@@ -72,7 +72,7 @@ test("all-day appointments skip the time check", () => {
 
 test("people search adds a suggested team member with Enter", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.personQueryChange("mia")
   flush()
   expect(form.suggestions().map((person) => person.name)).toEqual(["Mia Fischer"])
@@ -84,7 +84,7 @@ test("people search adds a suggested team member with Enter", () => {
 
 test("people search adds external people by e-mail and rejects unknown names", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.titleChange("Kundentermin")
   form.personQueryChange("kunde@firma.de")
   flush()
@@ -102,6 +102,7 @@ test("people search adds external people by e-mail and rejects unknown names", (
 test("editing loads an existing appointment into the form", () => {
   const form = kalenderTaskFormStateCreate()
   form.load(
+    "2026-11-26",
     kalenderTaskCreate({
       id: "2026-11-26-g0",
       title: "Teammeeting",
@@ -113,6 +114,7 @@ test("editing loads an existing appointment into the form", () => {
   )
   flush()
   expect(form.validate()).toEqual({
+    date: "2026-11-26",
     title: "Teammeeting",
     allDay: false,
     start: "10:00",
@@ -124,7 +126,7 @@ test("editing loads an existing appointment into the form", () => {
 
 test("form validates color keys and loads manual colors", () => {
   const form = kalenderTaskFormStateCreate()
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   form.titleChange("Teammeeting")
   form.colorChange("invalid")
   flush()
@@ -134,12 +136,29 @@ test("form validates color keys and loads manual colors", () => {
   form.colorChange("Orange")
   flush()
   const input = form.validate()!
-  form.load(kalenderTaskCreate({ ...input, id: "1" }))
+  form.load(input.date, kalenderTaskCreate({ ...input, id: "1" }))
   form.titleChange("Präsentation")
   flush()
   expect(form.colorKey()).toBe("Orange")
   expect(form.autoColor().name).toBe("Lila")
-  form.reset("09:00")
+  form.reset("2026-11-30", "09:00")
   flush()
   expect(form.colorKey()).toBe("Automatisch")
+})
+
+test("appointment form changes and validates the date", () => {
+  const form = kalenderTaskFormStateCreate()
+  form.reset("2026-11-30", "09:00")
+  form.titleChange("Workshop")
+  form.dateChange("2026-12-03")
+  flush()
+  expect(form.validate()).toMatchObject({ date: "2026-12-03", title: "Workshop" })
+  form.dateChange("2026-02-30")
+  flush()
+  expect(form.validate()).toBeUndefined()
+  flush()
+  expect(form.error()).toBe("Bitte ein gültiges Datum wählen.")
+  form.dateChange("")
+  flush()
+  expect(form.validate()).toBeUndefined()
 })

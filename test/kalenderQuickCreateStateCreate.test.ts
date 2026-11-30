@@ -9,7 +9,7 @@ test("quick create shares the full dialog form and its validation", () => {
   const quick = kalenderQuickCreateStateCreate({ form } as ReturnType<typeof kalenderStateCreate>)
   expect(quick.form).toBe(form)
 
-  quick.form.reset("09:00")
+  quick.form.reset("2026-11-30", "09:00")
   quick.form.titleChange("  ")
   flush()
   expect(quick.form.validate()).toBeUndefined()

@@ -88,19 +88,33 @@ export function kalenderStateCreate() {
     const date = dayDate(day)
     return date ? kalenderDateKey(date.getFullYear(), date.getMonth(), date.getDate()) : ""
   }
-  const dayTasks = (day: number) => {
-    const date = dayDate(day)
-    return date
-      ? (overrides.get()[dayKey(day)] ??
-          events().get(`${date.getFullYear()}-${date.getMonth()}`)?.[date.getDate() - 1] ??
-          [])
-      : []
+  /** Appointments for a `YYYY-MM-DD` key: session changes first, else the generated ones. */
+  const keyTasks = (key: string) => {
+    const override = overrides.get()[key]
+    if (override) return override
+    const target = dateKeyParse(key)
+    if (!target) return []
+    const [year, monthIndex, day] = target
+    const generated = events().get(`${year}-${monthIndex}`) ?? kalenderEventsCreate(year, monthIndex)
+    return generated[day - 1] ?? []
   }
+  const dayTasks = (day: number) => (dayDate(day) ? keyTasks(dayKey(day)) : [])
   /** Next half hour for today, otherwise 09:00. */
   const defaultStart = (day: number) => {
     const now = today.get()
     const date = dayDate(day)
     return now && date && date.toDateString() === now.toDateString() ? startAfter(now) : "09:00"
+  }
+
+  /** "Montag, 30. November" for a `YYYY-MM-DD` key, empty for an invalid key. */
+  const keyLabel = (key: string) => {
+    const target = dateKeyParse(key)
+    if (!target) return ""
+    return new Date(target[0], target[1], target[2]).toLocaleDateString("de-DE", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    })
   }
 
   const toastShow = (message: string, undo: Overrides) => {
@@ -122,14 +136,14 @@ export function kalenderStateCreate() {
   }
   const createOpen = (day: number, start?: string) => {
     quickDay.set(undefined)
-    form.reset(start ?? defaultStart(day))
+    form.reset(dayKey(day), start ?? defaultStart(day))
     openDay.set(undefined)
     dialog.set({ mode: "create", day })
     dialogParamWrite({ mode: "create", value: dayKey(day) })
   }
   const quickOpen = (day: number) => {
     if (window.matchMedia("(max-width: 639px)").matches) return createOpen(day)
-    form.reset(defaultStart(day))
+    form.reset(dayKey(day), defaultStart(day))
     openDay.set(undefined)
     quickDay.set(day)
   }
@@ -137,14 +151,17 @@ export function kalenderStateCreate() {
     quickDay.set(undefined)
     const task = dayTasks(day).find((entry) => entry.id === id)
     if (!task) return
-    form.load(task)
+    form.load(dayKey(day), task)
     openDay.set(undefined)
     dialog.set({ mode: "edit", day, id })
     dialogParamWrite({ mode: "edit", value: id })
   }
-  const dayTasksSet = (day: number, tasks: KalenderTask[], message: string) => {
+  /** Replaces the appointments of one or more days (by `YYYY-MM-DD` key) in one undoable step. */
+  const keyTasksSet = (changes: Record<string, KalenderTask[]>, message: string) => {
     const previous = overrides.get()
-    overrides.set({ ...previous, [dayKey(day)]: kalenderTasksSort(tasks) })
+    const next = { ...previous }
+    for (const [key, tasks] of Object.entries(changes)) next[key] = kalenderTasksSort(tasks)
+    overrides.set(next)
     toastShow(message, previous)
   }
 
@@ -164,13 +181,13 @@ export function kalenderStateCreate() {
     cursor.set(new Date(year, monthIndex, day))
     if (!editId) {
       const isToday = year === now.getFullYear() && monthIndex === now.getMonth() && day === now.getDate()
-      form.reset(isToday ? startAfter(now) : "09:00")
+      form.reset(kalenderDateKey(year, monthIndex, day), isToday ? startAfter(now) : "09:00")
       dialog.set({ mode: "create", day })
       return
     }
     const task = kalenderEventsCreate(year, monthIndex)[day - 1]?.find((entry) => entry.id === editId)
     if (!task) return dialogParamWrite(undefined)
-    form.load(task)
+    form.load(kalenderDateKey(year, monthIndex, day), task)
     dialog.set({ mode: "edit", day, id: editId })
   })
 
@@ -324,20 +341,36 @@ export function kalenderStateCreate() {
       if (!current) return
       const input = form.validate()
       if (!input) return
-      const tasks = dayTasks(current.day)
+      const sourceKey = dayKey(current.day)
+      const targetKey = input.date
+      const moved = targetKey !== sourceKey
+      const onDate = moved ? ` am ${keyLabel(targetKey)}` : ""
       if (current.mode === "create") {
         idCounter += 1
-        const task = kalenderTaskCreate({ ...input, id: `${dayKey(current.day)}-n${idCounter}` })
-        dayTasksSet(current.day, [...tasks, task], `„${task.title}“ erstellt`)
+        const task = kalenderTaskCreate({ ...input, id: `${targetKey}-n${idCounter}` })
+        keyTasksSet({ [targetKey]: [...keyTasks(targetKey), task] }, `„${task.title}“${onDate} erstellt`)
         quickDay.set(undefined)
         if (dialog.get()) dialogClose()
         return
       }
-      const task = kalenderTaskCreate({ ...input, id: current.id })
-      dayTasksSet(
-        current.day,
-        tasks.map((entry) => (entry.id === current.id ? task : entry)),
-        `„${task.title}“ gespeichert`,
+      const sourceTasks = keyTasks(sourceKey)
+      if (!moved) {
+        const task = kalenderTaskCreate({ ...input, id: current.id })
+        keyTasksSet(
+          { [sourceKey]: sourceTasks.map((entry) => (entry.id === current.id ? task : entry)) },
+          `„${task.title}“ gespeichert`,
+        )
+        return dialogClose()
+      }
+      // Ids start with their date key, so a moved appointment gets a new id for its new day.
+      idCounter += 1
+      const task = kalenderTaskCreate({ ...input, id: `${targetKey}-n${idCounter}` })
+      keyTasksSet(
+        {
+          [sourceKey]: sourceTasks.filter((entry) => entry.id !== current.id),
+          [targetKey]: [...keyTasks(targetKey), task],
+        },
+        `„${task.title}“ auf ${keyLabel(targetKey)} verschoben`,
       )
       dialogClose()
     },
@@ -346,13 +379,13 @@ export function kalenderStateCreate() {
       if (current?.mode !== "edit") return
       const tasks = dayTasks(current.day)
       const task = tasks.find((entry) => entry.id === current.id)
-      dayTasksSet(
-        current.day,
-        tasks.filter((entry) => entry.id !== current.id),
+      keyTasksSet(
+        { [dayKey(current.day)]: tasks.filter((entry) => entry.id !== current.id) },
         `„${task?.title ?? "Termin"}“ gelöscht`,
       )
       dialogClose()
     },
+    keyLabel,
     toast: () => toast.get()?.message,
     toastUndo: () => {
       const current = toast.get()
