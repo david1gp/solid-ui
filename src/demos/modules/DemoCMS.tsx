@@ -262,7 +262,7 @@ export function DemoCMS() {
         get leading() {
           return (
             <span aria-hidden="true" class={"font-semibold leading-none"} style={{ "font-size": `${f.preview}px` }}>
-              A
+              Aa
             </span>
           )
         },

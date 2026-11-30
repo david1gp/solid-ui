@@ -53,7 +53,7 @@ export function CmsSettingsPanel(p: CmsSettingsPanelProps) {
       </Show>
 
       <Show when={p.sections?.length}>
-        <Card class={"flex flex-col gap-4"}>
+        <Card class={"flex flex-col gap-6"}>
           <For each={p.sections}>
             {(section) => (
               <Show when={section.drawer} fallback={<TileSection section={section} />}>
@@ -111,6 +111,8 @@ function TileSection(p: { section: CmsSidebarUserMenuSection }) {
   }
   // Sections whose options all carry a color render as a row of round swatches below the label.
   const isSwatches = () => p.section.options.length > 0 && p.section.options.every((o) => o.color)
+  // Window mockup tiles; all other sections render as a compact segmented control.
+  const isPreviews = () => p.section.options.some((o) => o.preview)
   return (
     <div class={"flex flex-col gap-3"}>
       <div class={"flex items-center gap-3 text-sm font-medium"}>
@@ -123,16 +125,24 @@ function TileSection(p: { section: CmsSidebarUserMenuSection }) {
         <span class={"-mt-1 text-xs text-red-600 dark:text-red-400"}>{p.section.hint}</span>
       </Show>
       <Show when={isSwatches()}>
-        <div class={"flex flex-wrap items-center gap-2"}>
+        <div class={"flex flex-wrap items-center gap-3"}>
           <For each={p.section.options}>
             {(o, i) => <Swatch option={o} selected={selected() === i()} onClick={() => select(o, i())} />}
           </For>
         </div>
       </Show>
-      <Show when={!isSwatches()}>
+      <Show when={isPreviews()}>
         <div class={"grid grid-flow-col auto-cols-fr gap-2"}>
           <For each={p.section.options}>
             {(o, i) => <Tile option={o} selected={selected() === i()} onClick={() => select(o, i())} />}
+          </For>
+        </div>
+      </Show>
+      <Show when={!isSwatches() && !isPreviews()}>
+        {/* Container query: in narrow drawers the segments stack icon over label instead of truncating. */}
+        <div class={"@container grid grid-flow-col auto-cols-fr gap-1 p-1 rounded-xl bg-black/5 dark:bg-white/5"}>
+          <For each={p.section.options}>
+            {(o, i) => <Segment option={o} selected={selected() === i()} onClick={() => select(o, i())} />}
           </For>
         </div>
       </Show>
@@ -161,7 +171,8 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
         aria-expanded={open() ? "true" : "false"}
         onClick={() => setOpen(!open())}
         class={classArr(
-          "flex items-center gap-3 -mx-2 px-2 h-10 rounded-xl cursor-pointer text-sm font-medium text-left", // layout
+          // -my-2.5 cancels the h-10 hit area's extra height so the section gap matches the others.
+          "flex items-center gap-3 -mx-2 -my-2.5 px-2 h-10 rounded-xl cursor-pointer text-sm font-medium text-left", // layout
           "hover:bg-black/5 dark:hover:bg-white/5", // hover
         )}
       >
@@ -179,13 +190,13 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
         />
       </button>
       <Show when={p.section.hint}>
-        <span class={"-mt-2 text-xs text-red-600 dark:text-red-400"}>{p.section.hint}</span>
+        <span class={"mt-0.5 text-xs text-red-600 dark:text-red-400"}>{p.section.hint}</span>
       </Show>
       <div
         aria-hidden={open() ? "false" : "true"}
         inert={!open()}
         class={classArr(
-          "grid grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0 aria-hidden:-mt-2", // layout
+          "grid grid-rows-[1fr] mt-2.5 opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0 aria-hidden:-mt-2", // layout
           "transition-[grid-template-rows,opacity,margin] duration-200 motion-reduce:transition-none", // animation
         )}
       >
@@ -219,7 +230,7 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
   )
 }
 
-/** Round color swatch; the selected one gets a ring and a white center dot. */
+/** Round color swatch; the selected one gets an outline ring with a transparent gap and a check mark. */
 function Swatch(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick: () => void }) {
   return (
     <button
@@ -228,23 +239,23 @@ function Swatch(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClic
       aria-label={p.option.label}
       title={p.option.label}
       onClick={() => p.onClick()}
-      style={{ "background-color": p.option.color, "--tw-ring-color": p.option.color }}
+      style={{ "background-color": p.option.color, "outline-color": p.option.color }}
       class={classArr(
-        "flex items-center justify-center size-[22px] rounded-full cursor-pointer", // layout
-        "ring-offset-1 ring-offset-neutral-50 dark:ring-offset-[#292A2D] transition-shadow", // ring
+        "flex items-center justify-center size-8 rounded-full cursor-pointer text-white", // layout
+        "outline-solid outline-offset-2 transition-[outline-width] duration-150 motion-reduce:transition-none", // ring
         // No opacity/filter on hover: it promotes a compositing layer and makes the surrounding text re-rasterize (visible jump).
-        p.selected ? "ring-2" : "hover:ring-2",
+        p.selected ? "outline-2" : "outline-0 hover:outline-2",
       )}
     >
       <Show when={p.selected}>
-        <span class={"size-2 rounded-full bg-white"} />
+        <Icon path={mdiCheck} class={"size-5 drop-shadow-[0_1px_1px_rgb(0_0_0/0.35)]"} />
       </Show>
     </button>
   )
 }
 
+/** Window mockup tile with its label below; capped in height so the previews do not dominate the panel. */
 function Tile(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick: () => void }) {
-  const icon = () => p.option.icon
   return (
     <button
       type={"button"}
@@ -254,45 +265,53 @@ function Tile(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick:
     >
       <span
         class={classArr(
-          "flex items-center justify-center w-full rounded-xl p-1 transition-colors", // layout
-          p.option.preview ? "aspect-[4/3]" : "h-14 gap-2", // size
+          "flex items-center justify-center w-full aspect-[4/3] max-h-28 rounded-xl p-1 transition-colors", // layout
           "border-2", // frame
           p.selected
             ? "border-neutral-900 bg-white dark:border-white/80 dark:bg-white/10 shadow-sm"
             : "border-transparent bg-white/60 dark:bg-white/5 group-hover:border-neutral-300 dark:group-hover:border-white/20",
         )}
       >
-        <Show
-          when={p.option.preview}
-          fallback={
-            <>
-              <Show
-                when={p.option.leading}
-                fallback={
-                  <Show when={p.option.flag}>
-                    <span aria-hidden="true">{p.option.flag}</span>
-                  </Show>
-                }
-              >
-                {p.option.leading}
-              </Show>
-              <Show when={icon()}>{(path) => <Icon path={path()} class={"size-5"} />}</Show>
-              <span>{p.option.label}</span>
-            </>
-          }
-        >
-          {(preview) => <WindowPreview variant={preview()} />}
-        </Show>
+        <Show when={p.option.preview}>{(preview) => <WindowPreview variant={preview()} />}</Show>
       </span>
-      <Show when={p.option.preview}>
-        <span
-          class={classArr(
-            p.selected ? "text-neutral-950 dark:text-neutral-50" : "text-neutral-500 dark:text-neutral-400",
-          )}
-        >
-          {p.option.label}
-        </span>
+      <span
+        class={classArr(
+          p.selected ? "text-neutral-950 dark:text-neutral-50" : "text-neutral-500 dark:text-neutral-400",
+        )}
+      >
+        {p.option.label}
+      </span>
+    </button>
+  )
+}
+
+/** One choice of a segmented control, e.g. font size "Aa Klein | Aa Normal | Aa Groß". */
+function Segment(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick: () => void }) {
+  const icon = () => p.option.icon
+  return (
+    <button
+      type={"button"}
+      aria-pressed={p.selected ? "true" : "false"}
+      onClick={() => p.onClick()}
+      class={classArr(
+        "flex flex-col @xs:flex-row items-center justify-center gap-1 @xs:gap-2 min-w-0 py-1.5 @xs:py-0 @xs:h-9 px-1 @xs:px-2 rounded-lg cursor-pointer text-sm transition-colors", // layout
+        p.selected
+          ? "font-semibold bg-white text-neutral-950 shadow-sm dark:bg-white/15 dark:text-white"
+          : "font-medium text-neutral-600 hover:bg-black/5 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/5 dark:hover:text-white",
+      )}
+    >
+      <Show
+        when={p.option.leading}
+        fallback={
+          <Show when={p.option.flag}>
+            <span aria-hidden="true">{p.option.flag}</span>
+          </Show>
+        }
+      >
+        {p.option.leading}
       </Show>
+      <Show when={icon()}>{(path) => <Icon path={path()} class={"size-4 shrink-0"} />}</Show>
+      <span class={"max-w-full truncate"}>{p.option.label}</span>
     </button>
   )
 }
