@@ -5,6 +5,8 @@ import { mdiArrowLeft } from "@adaptive-ds/mdi/mdiArrowLeft.js"
 import { mdiArrowRight } from "@adaptive-ds/mdi/mdiArrowRight.js"
 import { mdiArrowUp } from "@adaptive-ds/mdi/mdiArrowUp.js"
 import { mdiArrowUpCircle } from "@adaptive-ds/mdi/mdiArrowUpCircle.js"
+import { mdiBookmark } from "@adaptive-ds/mdi/mdiBookmark.js"
+import { mdiBookmarkOutline } from "@adaptive-ds/mdi/mdiBookmarkOutline.js"
 import { mdiCart } from "@adaptive-ds/mdi/mdiCart.js"
 import { mdiCheckCircle } from "@adaptive-ds/mdi/mdiCheckCircle.js"
 import { mdiChevronDoubleRight } from "@adaptive-ds/mdi/mdiChevronDoubleRight.js"
@@ -16,6 +18,13 @@ import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import { mdiCloseCircle } from "@adaptive-ds/mdi/mdiCloseCircle.js"
 import { mdiEmail } from "@adaptive-ds/mdi/mdiEmail.js"
 import { mdiHeartOutline } from "@adaptive-ds/mdi/mdiHeartOutline.js"
+import { mdiFullscreen } from "@adaptive-ds/mdi/mdiFullscreen.js"
+import { mdiFullscreenExit } from "@adaptive-ds/mdi/mdiFullscreenExit.js"
+import { mdiPause } from "@adaptive-ds/mdi/mdiPause.js"
+import { mdiPlay } from "@adaptive-ds/mdi/mdiPlay.js"
+import { mdiStop } from "@adaptive-ds/mdi/mdiStop.js"
+import { mdiVolumeHigh } from "@adaptive-ds/mdi/mdiVolumeHigh.js"
+import { mdiVolumeOff } from "@adaptive-ds/mdi/mdiVolumeOff.js"
 import { mdiInformation } from "@adaptive-ds/mdi/mdiInformation.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
 import { mdiMapMarker } from "@adaptive-ds/mdi/mdiMapMarker.js"
@@ -48,6 +57,14 @@ import { SvgIconPinterest } from "#ui/static/icon/IconPinterest.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { SvgIconGoogle as IconGoogle } from "#ui/static/icon/IconGoogle.jsx"
 import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
+import { SvgIconVisa } from "#ui/static/icon/IconVisa.jsx"
+import { SvgIconMastercard } from "#ui/static/icon/IconMastercard.jsx"
+import { SvgIconMaestro } from "#ui/static/icon/IconMaestro.jsx"
+import { SvgIconAmericanExpress } from "#ui/static/icon/IconAmericanExpress.jsx"
+import { SvgIconDiscover } from "#ui/static/icon/IconDiscover.jsx"
+import { SvgIconSofort } from "#ui/static/icon/IconSofort.jsx"
+import { SvgIconSepa } from "#ui/static/icon/IconSepa.jsx"
+import { SvgIconBancontact } from "#ui/static/icon/IconBancontact.jsx"
 
 export function DemoIcons() {
   return (
@@ -154,8 +171,11 @@ function UiIconsDemo() {
           { label: "Merkliste leer", path: mdiHeartOutline },
           { label: "Bewertung", path: mdiStar },
           { label: "Bewertung leer", path: mdiStarOutline },
+          { label: "Lesezeichen", path: mdiBookmark },
+          { label: "Lesezeichen leer", path: mdiBookmarkOutline },
         ]}
       />
+      <PaymentIconsDemo />
       <IconCategory
         title="Einstellungen"
         items={[
@@ -180,6 +200,18 @@ function UiIconsDemo() {
           { label: "Telefon", path: mdiPhone },
           { label: "E-Mail", path: mdiEmail },
           { label: "Standort", path: mdiMapMarker },
+        ]}
+      />
+      <IconCategory
+        title="Mediensteuerung"
+        items={[
+          { label: "Play", path: mdiPlay },
+          { label: "Pause", path: mdiPause },
+          { label: "Stopp", path: mdiStop },
+          { label: "Stumm", path: mdiVolumeOff },
+          { label: "Laut", path: mdiVolumeHigh },
+          { label: "Vollbild", path: mdiFullscreen },
+          { label: "Vollbild beenden", path: mdiFullscreenExit },
         ]}
       />
       <IconCategory title="Suche" items={[{ label: "Suche", path: mdiMagnify }]}>
@@ -214,6 +246,50 @@ function UiIconsDemo() {
         ]}
       />
     </>
+  )
+}
+
+function PaymentIconsDemo() {
+  return (
+    <IconSection title="Zahlungsmethoden">
+      <div class="flex flex-wrap gap-6">
+        <PaymentIcon label="Visa">
+          <SvgIconVisa class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="Mastercard">
+          <SvgIconMastercard class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="Maestro">
+          <SvgIconMaestro class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="American Express">
+          <SvgIconAmericanExpress class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="Discover">
+          <SvgIconDiscover class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="Sofort">
+          <SvgIconSofort class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="SEPA">
+          <SvgIconSepa class="w-full h-full" />
+        </PaymentIcon>
+        <PaymentIcon label="Bancontact">
+          <SvgIconBancontact class="w-full h-full" />
+        </PaymentIcon>
+      </div>
+    </IconSection>
+  )
+}
+
+function PaymentIcon(p: { label: string; children: JSXElement }) {
+  return (
+    <div class="flex flex-col items-center gap-2">
+      <div class="flex h-10 w-16 items-center justify-center rounded-md border border-neutral-300 bg-white p-1 dark:border-neutral-500">
+        {p.children}
+      </div>
+      <span class="text-sm text-muted-foreground">{p.label}</span>
+    </div>
   )
 }
 
