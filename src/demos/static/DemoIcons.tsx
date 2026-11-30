@@ -1,4 +1,32 @@
 import { mdiAccount } from "@adaptive-ds/mdi/mdiAccount.js"
+import { mdiAlert } from "@adaptive-ds/mdi/mdiAlert.js"
+import { mdiArrowDown } from "@adaptive-ds/mdi/mdiArrowDown.js"
+import { mdiArrowLeft } from "@adaptive-ds/mdi/mdiArrowLeft.js"
+import { mdiArrowRight } from "@adaptive-ds/mdi/mdiArrowRight.js"
+import { mdiArrowUp } from "@adaptive-ds/mdi/mdiArrowUp.js"
+import { mdiArrowUpCircle } from "@adaptive-ds/mdi/mdiArrowUpCircle.js"
+import { mdiCart } from "@adaptive-ds/mdi/mdiCart.js"
+import { mdiCheckCircle } from "@adaptive-ds/mdi/mdiCheckCircle.js"
+import { mdiChevronDoubleRight } from "@adaptive-ds/mdi/mdiChevronDoubleRight.js"
+import { mdiChevronDown } from "@adaptive-ds/mdi/mdiChevronDown.js"
+import { mdiChevronLeft } from "@adaptive-ds/mdi/mdiChevronLeft.js"
+import { mdiChevronRight } from "@adaptive-ds/mdi/mdiChevronRight.js"
+import { mdiChevronUp } from "@adaptive-ds/mdi/mdiChevronUp.js"
+import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
+import { mdiCloseCircle } from "@adaptive-ds/mdi/mdiCloseCircle.js"
+import { mdiEmail } from "@adaptive-ds/mdi/mdiEmail.js"
+import { mdiHeartOutline } from "@adaptive-ds/mdi/mdiHeartOutline.js"
+import { mdiInformation } from "@adaptive-ds/mdi/mdiInformation.js"
+import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
+import { mdiMapMarker } from "@adaptive-ds/mdi/mdiMapMarker.js"
+import { mdiMenu } from "@adaptive-ds/mdi/mdiMenu.js"
+import { mdiPhone } from "@adaptive-ds/mdi/mdiPhone.js"
+import { mdiStarOutline } from "@adaptive-ds/mdi/mdiStarOutline.js"
+import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
+import { mdiWeatherSunny } from "@adaptive-ds/mdi/mdiWeatherSunny.js"
+import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
+import { For } from "solid-js"
+import { Input } from "#ui/input/input/Input.jsx"
 import { mdiCog } from "@adaptive-ds/mdi/mdiCog.js"
 import { mdiHeart } from "@adaptive-ds/mdi/mdiHeart.js"
 import { mdiHome } from "@adaptive-ds/mdi/mdiHome.js"
@@ -27,6 +55,7 @@ export function DemoIcons() {
       <div class="space-y-8">
         <IconMdiDemo />
         <SocialMediaIconsDemo />
+        <UiIconsDemo />
         <IconSidebarDemo />
         <IconsWithTitlesDemo />
         <IconsWithCustomClassesDemo />
@@ -110,6 +139,99 @@ function SocialMediaIconsDemo() {
           <SvgIconPinterest class="size-8 mr-0" />
           <span class="text-sm text-muted-foreground">Pinterest</span>
         </div>
+      </div>
+    </div>
+  )
+}
+
+function UiIconsDemo() {
+  return (
+    <>
+      <IconCategory
+        title="E-Commerce"
+        items={[
+          { label: "Warenkorb", path: mdiCart },
+          { label: "Merkliste", path: mdiHeart },
+          { label: "Merkliste leer", path: mdiHeartOutline },
+          { label: "Bewertung", path: mdiStar },
+          { label: "Bewertung leer", path: mdiStarOutline },
+        ]}
+      />
+      <IconCategory
+        title="Einstellungen"
+        items={[
+          { label: "Zahnrad", path: mdiCog },
+          { label: "Sprache", path: mdiWeb },
+          { label: "Hell", path: mdiWeatherSunny },
+          { label: "Dunkel", path: mdiWeatherNight },
+        ]}
+      />
+      <IconCategory
+        title="Statusmeldungen"
+        items={[
+          { label: "Erfolg", path: mdiCheckCircle, class: "text-green-600 dark:text-green-400" },
+          { label: "Warnung", path: mdiAlert, class: "text-amber-600 dark:text-amber-400" },
+          { label: "Hinweis", path: mdiInformation, class: "text-blue-600 dark:text-blue-400" },
+          { label: "Fehler", path: mdiCloseCircle, class: "text-red-600 dark:text-red-400" },
+        ]}
+      />
+      <IconCategory
+        title="Kommunikation"
+        items={[
+          { label: "Telefon", path: mdiPhone },
+          { label: "E-Mail", path: mdiEmail },
+          { label: "Standort", path: mdiMapMarker },
+        ]}
+      />
+      <div>
+        <IconCategory title="Suche" items={[{ label: "Suche", path: mdiMagnify }]} />
+        <div class="relative mt-4 max-w-xs">
+          <Icon
+            path={mdiMagnify}
+            class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input type="search" aria-label="Suche" placeholder="Suche" class="pl-10" />
+        </div>
+      </div>
+      <IconCategory
+        title="Pfeile & Chevrons"
+        items={[
+          { label: "Chevron runter", path: mdiChevronDown },
+          { label: "Chevron hoch", path: mdiChevronUp },
+          { label: "Chevron links", path: mdiChevronLeft },
+          { label: "Chevron rechts", path: mdiChevronRight },
+          { label: "Pfeil runter", path: mdiArrowDown },
+          { label: "Pfeil hoch", path: mdiArrowUp },
+          { label: "Pfeil links", path: mdiArrowLeft },
+          { label: "Pfeil rechts", path: mdiArrowRight },
+          { label: "Nach oben", path: mdiArrowUpCircle },
+          { label: "Doppel-Chevron rechts", path: mdiChevronDoubleRight },
+        ]}
+      />
+      <IconCategory
+        title="Navigation"
+        items={[
+          { label: "Hamburger-Menü", path: mdiMenu },
+          { label: "Schließen", path: mdiClose },
+        ]}
+      />
+    </>
+  )
+}
+
+function IconCategory(p: { title: string; items: { label: string; path: string; class?: string }[] }) {
+  return (
+    <div>
+      <h2 class="text-2xl font-bold mb-4">{p.title}</h2>
+      <div class="flex flex-wrap gap-6">
+        <For each={p.items}>
+          {(item) => (
+            <div class="flex flex-col items-center gap-2">
+              <Icon path={item.path} class={`size-8 ${item.class ?? ""}`} />
+              <span class="text-sm text-muted-foreground">{item.label}</span>
+            </div>
+          )}
+        </For>
       </div>
     </div>
   )
