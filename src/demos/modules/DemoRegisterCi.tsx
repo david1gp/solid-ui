@@ -253,18 +253,17 @@ export function DemoRegisterCi() {
                   )}
                 </For>
               </div>
+              <p class="rc-switch">
+                {state.mode() === "register" ? state.texts().hasAccount : state.texts().noAccount}{" "}
+                <button
+                  class="rc-switch-button"
+                  type="button"
+                  onClick={() => state.changeMode(state.mode() === "login" ? "register" : "login")}
+                >
+                  {state.mode() === "register" ? state.texts().signIn : state.texts().signUp}
+                </button>
+              </p>
             </div>
-
-            <p class="rc-switch">
-              {state.mode() === "register" ? state.texts().hasAccount : state.texts().noAccount}{" "}
-              <button
-                class="rc-switch-button"
-                type="button"
-                onClick={() => state.changeMode(state.mode() === "login" ? "register" : "login")}
-              >
-                {state.mode() === "register" ? state.texts().signIn : state.texts().signUp}
-              </button>
-            </p>
           </section>
 
           <RegisterCiArtwork label={state.texts().artworkLabel} />
