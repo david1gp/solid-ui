@@ -21,6 +21,7 @@ import { AppSidebarAccentBar } from "#ui/modules/app_sidebar/AppSidebarAccentBar
 import { AppSidebarAvatar } from "#ui/modules/app_sidebar/AppSidebarAvatar.jsx"
 import type { AppSidebarNavGroup } from "#ui/modules/app_sidebar/AppSidebarNavGroup.js"
 import type { AppSidebarNavItem } from "#ui/modules/app_sidebar/AppSidebarNavItem.js"
+import { appFlyoutDockCreate } from "#ui/modules/app_sidebar/appFlyoutDockCreate.js"
 import { appSidebarFilterGroups } from "#ui/modules/app_sidebar/appSidebarFilterGroups.js"
 import { appSidebarNavButtonClass } from "#ui/modules/app_sidebar/appSidebarNavButtonClass.js"
 import { createFlyoutState } from "#ui/modules/app_sidebar/createFlyoutState.js"
@@ -49,7 +50,15 @@ export interface AppSidebarProps extends MayHaveClass {
   searchable?: boolean
   /** Placeholder of the search field; defaults to "Search". */
   searchPlaceholder?: string
+  /** Dashed "+ New category" row after the last group (a "+" tile in the icon rail). */
+  addGroup?: { label?: string; onAdd: () => void }
 }
+
+const groupKey = (group: AppSidebarNavGroup) => group.id ?? group.label
+
+/** Surface of the sidebar's menus and flyouts. */
+const menuSurfaceClass =
+  "rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]"
 
 // Shared timing so width, fades and height collapses move as one.
 const motion = "duration-500 ease-in-out motion-reduce:transition-none"
@@ -108,6 +117,7 @@ export function AppSidebar(p: AppSidebarProps) {
           aria-expanded={isOpen() ? "true" : "false"}
           class={classArr(
             "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer", // layout
+            "text-neutral-950 dark:text-neutral-50", // text, matches nav entries
             "hover:bg-black/5 dark:hover:bg-white/10", // hover
           )}
         >
@@ -155,10 +165,10 @@ export function AppSidebar(p: AppSidebarProps) {
         <Show when={isSearching() && groups().length === 0}>
           <p class={"px-2 py-1 text-sm text-muted-foreground whitespace-nowrap"}>{ttt("No results")}</p>
         </Show>
-        <For each={groups()} keyed={(group) => group.label}>
+        <For each={groups()} keyed={groupKey}>
           {(group) => {
-            const drawerOpen = () => isSearching() || (drawerState()[group().label] ?? group().defaultOpen ?? false)
-            const setDrawerOpen = (open: boolean) => setDrawerState((s) => ({ ...s, [group().label]: open }))
+            const drawerOpen = () => isSearching() || (drawerState()[groupKey(group())] ?? group().defaultOpen ?? false)
+            const setDrawerOpen = (open: boolean) => setDrawerState((s) => ({ ...s, [groupKey(group())]: open }))
             // The rail mirrors the drawer: a closed drawer collapses to one group icon with a flyout.
             const itemsVisible = () => !group().collapsible || drawerOpen()
             // Do not build entries and their popovers behind a drawer that has never opened.
@@ -172,34 +182,17 @@ export function AppSidebar(p: AppSidebarProps) {
             return (
               <Collapsible open={isOpen() || group().items.length > 0 || !!group().addItem}>
                 <div class={"flex flex-col gap-0.5 pb-4"}>
+                  <Show when={group().separator}>
+                    <hr class={"mx-2 -mt-1 mb-3 border-t border-neutral-950/25 dark:border-neutral-50/30"} />
+                  </Show>
                   <Collapsible open={isOpen()}>
-                    <Show
-                      when={group().collapsible}
-                      fallback={<h3 class={classArr(labelClass, fade())}>{group().label}</h3>}
-                    >
-                      <h3 class={fade()}>
-                        <button
-                          type={"button"}
-                          onClick={() => setDrawerOpen(!drawerOpen())}
-                          aria-expanded={drawerOpen() ? "true" : "false"}
-                          class={classArr(
-                            labelClass,
-                            "flex items-center gap-1 w-full rounded-md cursor-pointer text-left", // layout
-                            "hover:text-neutral-950 dark:hover:text-neutral-50", // hover
-                          )}
-                        >
-                          <span class={"truncate"}>{group().label}</span>
-                          <Icon
-                            path={mdiChevronDown}
-                            class={classArr(
-                              // Uppercase label has no descenders, so its visual center sits slightly above the line box center.
-                              "size-4 shrink-0 -translate-y-[0.5px] transition-transform duration-200 motion-reduce:transition-none",
-                              !drawerOpen() && "-rotate-90",
-                            )}
-                          />
-                        </button>
-                      </h3>
-                    </Show>
+                    <GroupHeader
+                      group={group()}
+                      labelClass={labelClass}
+                      fade={fade()}
+                      drawerOpen={drawerOpen()}
+                      setDrawerOpen={setDrawerOpen}
+                    />
                   </Collapsible>
                   <Show when={group().collapsible}>
                     <Collapsible open={railGroupVisible()}>
@@ -223,6 +216,43 @@ export function AppSidebar(p: AppSidebarProps) {
             )
           }}
         </For>
+        <Show when={!isSearching() && p.addGroup}>
+          {(add) => (
+            <>
+              <Collapsible open={isOpen()}>
+                <button
+                  type={"button"}
+                  data-nav-add-group={""}
+                  onClick={() => add().onAdd()}
+                  class={classArr(
+                    "flex items-center gap-1.5 w-full h-8 px-2 rounded-md cursor-pointer text-left", // layout
+                    "text-xs font-semibold whitespace-nowrap", // text, matches group headers
+                    "border border-dashed border-neutral-950/20 text-muted-foreground dark:border-neutral-50/20", // look
+                    "hover:border-neutral-950/40 hover:text-neutral-950 hover:bg-black/5 dark:hover:border-neutral-50/40 dark:hover:text-neutral-50 dark:hover:bg-white/10", // hover
+                    fade(),
+                  )}
+                >
+                  <Icon path={mdiPlus} class={"size-4 shrink-0"} />
+                  <span class={"truncate"}>{add().label ?? ttt("New category")}</span>
+                </button>
+              </Collapsible>
+              <Collapsible open={!isOpen()}>
+                <button
+                  type={"button"}
+                  onClick={() => {
+                    p.collapsed.set(false)
+                    add().onAdd()
+                  }}
+                  title={add().label ?? ttt("New category")}
+                  aria-label={add().label ?? ttt("New category")}
+                  class={classArr(appSidebarNavButtonClass, "w-full text-neutral-500 dark:text-neutral-400")}
+                >
+                  <Icon path={mdiPlus} class={"size-4 shrink-0"} />
+                </button>
+              </Collapsible>
+            </>
+          )}
+        </Show>
       </nav>
 
       <Show when={p.userName || p.userInitials || p.userAvatar || p.userImageUrl}>
@@ -277,6 +307,251 @@ export function AppSidebar(p: AppSidebarProps) {
         </div>
       </Show>
     </aside>
+  )
+}
+
+/**
+ * Group label: plain heading, or a drawer toggle when collapsible. Groups with handlers get an options menu
+ * (hover "⋯", right-click) and inline renaming (F2); a freshly added group starts in rename mode.
+ */
+function GroupHeader(p: {
+  group: AppSidebarNavGroup
+  labelClass: string
+  fade: string
+  accentColor?: string
+  drawerOpen: boolean
+  setDrawerOpen: (open: boolean) => void
+}) {
+  const canRename = createMemo(() => !!p.group.onRename)
+  const hasMenu = createMemo(() => !!(p.group.onRename || p.group.onDelete || p.group.onInsertAfter || p.group.addItem))
+  // A group created with autoEdit is discarded again when its first naming is cancelled or left empty.
+  let isNew = untrack(() => !!p.group.autoEdit && canRename())
+  const [editing, setEditing] = createSignal(isNew)
+  let toggle: HTMLButtonElement | undefined
+  let trigger: HTMLButtonElement | undefined
+  let menuContent: HTMLDivElement | undefined
+  const menu = createFlyoutState()
+  const menuToken = Symbol()
+  const setMenuOpen = (open: boolean) => {
+    if (open) setOpenItemMenu(menuToken)
+    menu.setOpen(open)
+  }
+  createEffect(openItemMenu, (token) => {
+    if (token !== menuToken && untrack(menu.open)) menu.setOpen(false)
+  })
+  createEffect(menu.open, (open) => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return
+      event.preventDefault()
+      menu.setOpen(false)
+      trigger?.focus()
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => document.removeEventListener("keydown", onKeyDown)
+  })
+  const focusFirstMenuItem = () =>
+    requestAnimationFrame(() =>
+      menuContent?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus(),
+    )
+  const runFromMenu = (action: () => void) => {
+    menu.setOpen(false)
+    action()
+  }
+  const finish = (value: string | undefined) => {
+    if (!editing()) return
+    setEditing(false)
+    const label = value?.trim()
+    const wasNew = isNew
+    isNew = false
+    if (!label) {
+      if (wasNew) p.group.onDelete?.()
+      return
+    }
+    if (label !== p.group.label) p.group.onRename?.(label)
+    queueMicrotask(() => toggle?.focus())
+  }
+  const headerKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "F2" && canRename()) {
+      event.preventDefault()
+      setEditing(true)
+    } else if ((event.key === "Delete" || event.key === "Backspace") && p.group.onDelete) {
+      event.preventDefault()
+      p.group.onDelete()
+    }
+  }
+  const labelContent = () => (
+    <>
+      <span class={"truncate"}>{p.group.label}</span>
+      <Show when={p.group.collapsible}>
+        <Icon
+          path={mdiChevronDown}
+          class={classArr(
+            "size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+            !p.drawerOpen && "-rotate-90",
+          )}
+        />
+      </Show>
+    </>
+  )
+  return (
+    <Show
+      when={editing()}
+      fallback={
+        <h3
+          class={classArr("relative group/header", p.fade)}
+          onContextMenu={(event) => {
+            if (!hasMenu()) return
+            event.preventDefault()
+            setMenuOpen(true)
+            focusFirstMenuItem()
+          }}
+        >
+          <Show
+            when={p.group.collapsible || hasMenu()}
+            fallback={<span class={classArr(p.labelClass, "block")}>{p.group.label}</span>}
+          >
+            <button
+              ref={toggle}
+              type={"button"}
+              onClick={() => p.group.collapsible && p.setDrawerOpen(!p.drawerOpen)}
+              onKeyDown={headerKeyDown}
+              aria-expanded={p.group.collapsible ? (p.drawerOpen ? "true" : "false") : undefined}
+              aria-keyshortcuts={
+                [canRename() && "F2", p.group.onDelete && "Delete"].filter(Boolean).join(" ") || undefined
+              }
+              class={classArr(
+                p.labelClass,
+                "flex items-center gap-1 w-full rounded-md text-left", // layout
+                p.group.collapsible && "cursor-pointer hover:text-neutral-950 dark:hover:text-neutral-50", // hover
+                hasMenu() && "pr-7",
+              )}
+            >
+              {labelContent()}
+            </button>
+          </Show>
+          <Show when={hasMenu()}>
+            <Popover
+              open={menu.open()}
+              onOpenChange={setMenuOpen}
+              restoreFocus={false}
+              placement={"bottom-end"}
+              floatingOptions={{ offset: 4, flip: true, shift: { padding: 8 } }}
+            >
+              <Popover.Trigger
+                ref={trigger}
+                type={"button"}
+                onClick={(event) => {
+                  menu.onTriggerClick(event)
+                  if (!menu.open()) focusFirstMenuItem()
+                }}
+                aria-label={`${ttt("Options for")} ${p.group.label}`}
+                aria-haspopup={"menu"}
+                class={classArr(
+                  // Same 20px box as the label line (16px text + pb-1), so the dots sit on the text's center line.
+                  "absolute right-1 -top-0.5 size-5 flex items-center justify-center rounded-md cursor-pointer", // layout
+                  "text-muted-foreground hover:text-neutral-950 dark:hover:text-neutral-50 hover:bg-black/10 dark:hover:bg-white/15", // look
+                  "focus-visible:opacity-100 group-hover/header:opacity-100 group-has-[:focus-visible]/header:opacity-100 [@media(hover:none)]:opacity-100", // reveal
+                  menu.open() ? "opacity-100" : "opacity-0",
+                )}
+              >
+                <Icon path={mdiDotsHorizontal} class={"size-4"} />
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Content
+                  ref={menuContent}
+                  role={"menu"}
+                  data-sidebar-item-menu={""}
+                  aria-label={`${ttt("Options for")} ${p.group.label}`}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.preventDefault()
+                      event.stopPropagation()
+                      menu.setOpen(false)
+                      trigger?.focus()
+                      return
+                    }
+                    menuArrowKeys(event)
+                  }}
+                  class={classArr("z-60 min-w-52 p-1", menuSurfaceClass, menu.contentClass())}
+                >
+                  <Show when={p.group.addItem}>
+                    {(add) => (
+                      <MenuItem
+                        label={add().label}
+                        onClick={() =>
+                          runFromMenu(() => {
+                            p.setDrawerOpen(true)
+                            add().onAdd()
+                          })
+                        }
+                      />
+                    )}
+                  </Show>
+                  <Show when={p.group.onInsertAfter}>
+                    {(insert) => (
+                      <MenuItem label={ttt("Insert category below")} onClick={() => runFromMenu(insert())} />
+                    )}
+                  </Show>
+                  <Show when={canRename()}>
+                    <MenuItem
+                      label={ttt("Rename")}
+                      shortcut={"F2"}
+                      onClick={() => runFromMenu(() => setEditing(true))}
+                    />
+                  </Show>
+                  <Show when={p.group.onDelete}>
+                    {(remove) => (
+                      <>
+                        <Show when={p.group.addItem || p.group.onInsertAfter || canRename()}>
+                          <hr class={"my-1 border-neutral-200 dark:border-white/10"} />
+                        </Show>
+                        <MenuItem
+                          label={ttt("Delete")}
+                          shortcut={ttt("Del")}
+                          destructive
+                          onClick={() => runFromMenu(remove())}
+                        />
+                      </>
+                    )}
+                  </Show>
+                </Popover.Content>
+              </Popover.Portal>
+            </Popover>
+          </Show>
+        </h3>
+      }
+    >
+      <div class={"px-1 pb-1"}>
+        <input
+          ref={(el) => {
+            queueMicrotask(() => {
+              el.focus()
+              el.select()
+            })
+          }}
+          value={p.group.label}
+          aria-label={ttt("Rename")}
+          onKeyDown={(event) => {
+            event.stopPropagation()
+            if (event.key === "Enter") {
+              event.preventDefault()
+              finish(event.currentTarget.value)
+            } else if (event.key === "Escape") {
+              event.preventDefault()
+              // Cancelling keeps the old name, except for a brand-new group, which is discarded.
+              finish(isNew ? undefined : p.group.label)
+            }
+          }}
+          onBlur={(event) => finish(event.currentTarget.value)}
+          class={classArr(
+            "w-full h-6 px-1 rounded bg-white dark:bg-black", // layout
+            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))]", // look
+            "text-xs font-semibold text-neutral-950 dark:text-neutral-50", // text, matches the label
+          )}
+        />
+      </div>
+    </Show>
   )
 }
 
@@ -488,24 +763,9 @@ function NavItemButton(p: NavItemButtonProps) {
                       trigger?.focus()
                       return
                     }
-                    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
-                    event.preventDefault()
-                    const buttons = Array.from(
-                      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)'),
-                    )
-                    const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
-                    const next =
-                      event.key === "Home"
-                        ? 0
-                        : event.key === "End"
-                          ? buttons.length - 1
-                          : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length
-                    buttons[next]?.focus()
+                    menuArrowKeys(event)
                   }}
-                  class={classArr(
-                    "z-60 min-w-44 p-1 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]",
-                    menu.contentClass(),
-                  )}
+                  class={classArr("z-60 min-w-44 p-1", menuSurfaceClass, menu.contentClass())}
                 >
                   <Show when={canRename()}>
                     <MenuItem
@@ -593,9 +853,26 @@ function NavItemButton(p: NavItemButtonProps) {
   )
 }
 
+/** Arrow/Home/End roving focus between the enabled menu items of a menu. */
+function menuArrowKeys(event: KeyboardEvent & { currentTarget: HTMLElement }) {
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
+  event.preventDefault()
+  const buttons = Array.from(
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)'),
+  )
+  const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? buttons.length - 1
+        : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length
+  buttons[next]?.focus()
+}
+
 function MenuItem(p: {
   label: string
-  shortcut: string
+  shortcut?: string
   disabled?: boolean
   destructive?: boolean
   onClick: () => void
@@ -612,7 +889,9 @@ function MenuItem(p: {
       )}
     >
       <span>{p.label}</span>
-      <span class={"text-xs text-muted-foreground"}>{p.shortcut}</span>
+      <Show when={p.shortcut}>
+        <span class={"text-xs text-muted-foreground"}>{p.shortcut}</span>
+      </Show>
     </button>
   )
 }
@@ -727,6 +1006,7 @@ function GroupItems(p: {
 function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string }) {
   const flyout = createFlyoutState()
   const [trigger, setTrigger] = createSignal<HTMLElement>()
+  const dock = appFlyoutDockCreate(trigger)
   const hasActive = () => p.group.items.some((i) => i.isActive)
   const icon = () => p.group.icon ?? p.group.items[0]?.icon ?? (p.group.addItem ? mdiPlus : undefined)
   return (
@@ -738,17 +1018,24 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
         if (event.target instanceof Element && event.target.closest("[data-sidebar-item-menu]")) event.preventDefault()
       }}
       placement={"right-start"}
-      floatingOptions={{ offset: 8, flip: true, shift: { padding: 8 } }}
+      // offset 0: the flyout docks onto the open tile, forming one shape.
+      floatingOptions={{ offset: 0, flip: true, shift: { padding: 8 } }}
     >
       <Popover.Trigger
         ref={setTrigger}
         onClick={flyout.onTriggerClick}
         title={p.group.label}
         aria-label={p.group.label}
+        // Not while closing: the tile fades back in sync with the flyout's exit animation.
+        data-flyout-open={flyout.open() && !flyout.closing() ? "" : undefined}
         class={classArr(
           appSidebarNavButtonClass,
-          "w-full",
-          (hasActive() || flyout.open()) && "bg-black/5 dark:bg-white/15",
+          "w-full px-[7px] border border-transparent", // 1px border reserved for the docked tab; keeps the 8px icon inset
+          "transition-[background-color,border-color,border-radius] duration-200 motion-reduce:transition-none",
+          hasActive() && "bg-black/5 dark:bg-white/15",
+          // Open: the tile becomes a tab of the flyout (same surface and border, open towards the flyout).
+          "data-flyout-open:rounded-r-none data-flyout-open:border-neutral-200 data-flyout-open:border-r-transparent dark:data-flyout-open:border-white/10 dark:data-flyout-open:border-r-transparent",
+          "data-flyout-open:bg-white data-flyout-open:hover:bg-white dark:data-flyout-open:bg-[#202124] dark:data-flyout-open:hover:bg-[#202124]",
         )}
       >
         <AppSidebarAccentBar active={hasActive()} accentColor={p.accentColor} />
@@ -756,23 +1043,35 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          ref={dock.attach}
           class={classArr(
-            "z-50 flex flex-col gap-0.5 min-w-44 max-w-64 max-h-[70vh] overflow-y-auto px-2.5 py-1.5", // layout
-            "rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]", // look
+            "z-50 relative min-w-44 max-w-64", // layout
+            menuSurfaceClass,
             flyout.contentClass(),
+            // Docked (see appFlyoutDockCreate): square the corner at the tile and grow out of it.
+            "data-[dock~=top]:rounded-tl-none data-[dock~=top]:origin-top-left data-[dock~=bottom]:rounded-bl-none data-[dock~=bottom]:origin-bottom-left",
+            "[&:not([data-dock])>[data-flyout-seam]]:hidden",
           )}
         >
-          <Popover.Label class={"px-2 pt-1 pb-1 text-xs font-semibold text-muted-foreground whitespace-nowrap"}>
-            {p.group.label}
-          </Popover.Label>
-          <GroupItems
-            group={p.group}
-            accentColor={p.accentColor}
-            showLabels={true}
-            onSelect={() => flyout.setOpen(false)}
-            onEditStart={() => flyout.setOpen(true)}
-            onEmptyFocus={() => trigger()?.closest<HTMLElement>("nav")?.focus()}
+          {/* Covers the flyout's left border along the tile (30px = 32px tile minus its borders); outside the scroller so it is not clipped. */}
+          <span
+            aria-hidden="true"
+            data-flyout-seam=""
+            class={"absolute -left-px w-px h-[30px] pointer-events-none bg-white dark:bg-[#202124]"}
           />
+          <div class={"flex flex-col gap-0.5 max-h-[70vh] overflow-y-auto px-2.5 py-1.5"}>
+            <Popover.Label class={"px-2 pt-1 pb-1 text-xs font-semibold text-muted-foreground whitespace-nowrap"}>
+              {p.group.label}
+            </Popover.Label>
+            <GroupItems
+              group={p.group}
+              accentColor={p.accentColor}
+              showLabels={true}
+              onSelect={() => flyout.setOpen(false)}
+              onEditStart={() => flyout.setOpen(true)}
+              onEmptyFocus={() => trigger()?.closest<HTMLElement>("nav")?.focus()}
+            />
+          </div>
         </Popover.Content>
       </Popover.Portal>
     </Popover>

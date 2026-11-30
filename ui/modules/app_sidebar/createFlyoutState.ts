@@ -8,6 +8,8 @@ export interface FlyoutState {
   /** Popover open state; stays true while the close animation runs. */
   open: Accessor<boolean>
   setOpen: (open: boolean) => void
+  /** True while the exit animation runs (open() is still true then); lets the trigger animate back in sync. */
+  closing: Accessor<boolean>
   /** Animation classes for Popover.Content: scale+fade in on mount, out before unmount. */
   contentClass: () => string
   /**
@@ -66,5 +68,5 @@ export function createFlyoutState(): FlyoutState {
     setOpen(true)
   }
 
-  return { open, setOpen, contentClass, onTriggerClick }
+  return { open, setOpen, closing, contentClass, onTriggerClick }
 }
