@@ -125,7 +125,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
           aria-expanded={isOpen() ? "true" : "false"}
           class={classArr(
             "flex items-center justify-center shrink-0 size-8 rounded-lg cursor-pointer", // layout
-            "text-neutral-500 dark:text-slate-400 hover:text-neutral-950 dark:hover:text-white", // text
+            "text-neutral-800 dark:text-slate-200 hover:text-neutral-950 dark:hover:text-white", // text, matches nav entries
             "hover:bg-violet-500/5 dark:hover:bg-white/[0.06]", // hover
           )}
         >
@@ -191,6 +191,9 @@ export function ModernSidebar(p: ModernSidebarProps) {
             return (
               <Collapsible open={isOpen() || group().items.length > 0 || !!group().addItem}>
                 <div class={"flex flex-col gap-0.5 pb-4"}>
+                  <Show when={group().separator}>
+                    <hr class={"mx-2 -mt-1 mb-3 border-t border-neutral-200/80 dark:border-white/[0.08]"} />
+                  </Show>
                   <Collapsible open={isOpen()}>
                     <Show
                       when={group().collapsible}
