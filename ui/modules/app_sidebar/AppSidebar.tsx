@@ -4,13 +4,14 @@ import { mdiDotsHorizontal } from "@adaptive-ds/mdi/mdiDotsHorizontal.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
 import { mdiPlus } from "@adaptive-ds/mdi/mdiPlus.js"
 import Popover from "@corvu-next/popover"
+import { type ComponentProps } from "@solidjs/web"
 import {
   children,
   createEffect,
   createMemo,
   createSignal,
-  type Element as JSXElement,
   For,
+  type Element as JSXElement,
   omit,
   Show,
   untrack,
@@ -28,7 +29,6 @@ import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
-import { type ComponentProps } from "@solidjs/web"
 
 export interface AppSidebarProps extends MayHaveClass {
   /** true = icon-only rail. */
@@ -192,7 +192,8 @@ export function AppSidebar(p: AppSidebarProps) {
                           <Icon
                             path={mdiChevronDown}
                             class={classArr(
-                              "size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+                              // Uppercase label has no descenders, so its visual center sits slightly above the line box center.
+                              "size-4 shrink-0 -translate-y-[0.5px] transition-transform duration-200 motion-reduce:transition-none",
                               !drawerOpen() && "-rotate-90",
                             )}
                           />

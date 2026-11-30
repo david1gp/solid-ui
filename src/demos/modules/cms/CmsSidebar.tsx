@@ -192,7 +192,8 @@ export function CmsSidebar(p: CmsSidebarProps) {
                           <Icon
                             path={mdiChevronDown}
                             class={classArr(
-                              "size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+                              // Uppercase label has no descenders, so its visual center sits slightly above the line box center.
+                              "size-4 shrink-0 -translate-y-[0.5px] transition-transform duration-200 motion-reduce:transition-none",
                               !drawerOpen() && "-rotate-90",
                             )}
                           />
