@@ -21,7 +21,7 @@ type DemoIconsState = ReturnType<typeof demoIconsStateCreate>
 export function DemoIcons() {
   const state = demoIconsStateCreate()
   return (
-    <div class="p-4 max-w-6xl mx-auto">
+    <div class="w-full p-4 max-w-6xl mx-auto">
       <header class="mb-4 space-y-2">
         <h1 class="text-3xl font-bold">Icons</h1>
         <p class="text-muted-foreground">
