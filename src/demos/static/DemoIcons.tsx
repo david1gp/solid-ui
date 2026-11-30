@@ -5,6 +5,7 @@ import { mdiHome } from "@adaptive-ds/mdi/mdiHome.js"
 import { mdiStar } from "@adaptive-ds/mdi/mdiStar.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { SvgIconGoogle as IconGoogle } from "#ui/static/icon/IconGoogle.jsx"
+import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 
 export function DemoIcons() {
   return (
@@ -13,6 +14,7 @@ export function DemoIcons() {
       <div class="space-y-8">
         <IconMdiDemo />
         <IconGoogleDemo />
+        <IconSidebarDemo />
         <IconsWithTitlesDemo />
         <IconsWithCustomClassesDemo />
       </div>
@@ -41,6 +43,20 @@ function IconGoogleDemo() {
       <div class="flex gap-4">
         <IconGoogle />
         <span class="text-sm text-muted-foreground">Google logo icon</span>
+      </div>
+    </div>
+  )
+}
+
+function IconSidebarDemo() {
+  return (
+    <div>
+      <h2 class="text-2xl font-bold mb-4">Sidebar Icon</h2>
+      <div class="flex items-center gap-4">
+        <SvgIconSidebar />
+        <SvgIconSidebar class="size-8" />
+        <SvgIconSidebar class="size-10 text-blue-500" />
+        <span class="text-sm text-muted-foreground">Transparent, inherits text color</span>
       </div>
     </div>
   )
