@@ -8,6 +8,8 @@ export interface ModernSidebarNavGroup {
   onReorder?: (fromIndex: number, toIndex: number) => void
   /** Optional action displayed after the group's items. */
   addItem?: { label: string; icon?: string; onAdd: () => void }
+  /** Draw a thin divider line above the group. */
+  separator?: boolean
   /** Render the label as a drawer toggle that shows/hides the items. */
   collapsible?: boolean
   /** Initial drawer state when collapsible; defaults to closed. */
