@@ -73,6 +73,7 @@ export function demoSidebarModernGroupsCreate(p: {
     },
     {
       label: "Projekte",
+      separator: true,
       collapsible: true,
       get items() {
         return items()
