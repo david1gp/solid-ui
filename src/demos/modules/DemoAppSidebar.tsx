@@ -9,6 +9,7 @@ import { mdiCogOutline } from "@adaptive-ds/mdi/mdiCogOutline.js"
 import { mdiFileDocumentOutline } from "@adaptive-ds/mdi/mdiFileDocumentOutline.js"
 import { mdiFolderMultipleOutline } from "@adaptive-ds/mdi/mdiFolderMultipleOutline.js"
 import { mdiFolderOutline } from "@adaptive-ds/mdi/mdiFolderOutline.js"
+import { mdiFormatSize } from "@adaptive-ds/mdi/mdiFormatSize.js"
 import { mdiLaptop } from "@adaptive-ds/mdi/mdiLaptop.js"
 import { mdiLockReset } from "@adaptive-ds/mdi/mdiLockReset.js"
 import { mdiPaletteOutline } from "@adaptive-ds/mdi/mdiPaletteOutline.js"
@@ -32,8 +33,8 @@ import { AppSettingsSidebar } from "#ui/modules/app_sidebar/AppSettingsSidebar.j
 import { AppSidebar } from "#ui/modules/app_sidebar/AppSidebar.jsx"
 import { AppSidebarCssAvatar } from "#ui/modules/app_sidebar/AppSidebarCssAvatar.jsx"
 import { AppSidebarCssBanner } from "#ui/modules/app_sidebar/AppSidebarCssBanner.jsx"
-import { AppSidebarFlag } from "#ui/modules/app_sidebar/AppSidebarFlag.jsx"
 import { AppSidebarUserMenu, type AppSidebarUserMenuSection } from "#ui/modules/app_sidebar/AppSidebarUserMenu.jsx"
+import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { demoAppSidebarGroupsCreate } from "./demoAppSidebarGroupsCreate.js"
@@ -66,6 +67,13 @@ const accentColors = [
   { label: "Lila", color: "#8b5cf6" },
 ]
 
+/** Font scale choices; `preview` is a fixed px size so the tile glyph does not scale itself. */
+const fontScales = [
+  { label: "Klein", scale: 0.875, preview: 12 },
+  { label: "Normal", scale: 1, preview: 15 },
+  { label: "Groß", scale: 1.125, preview: 19 },
+]
+
 export function DemoAppSidebar() {
   // Fullscreen demo has no nav ThemeButton, so load the stored theme here for the tiles' selection.
   onSettled(themeInit)
@@ -73,6 +81,7 @@ export function DemoAppSidebar() {
   const { automaticMotion, collapsed } = demoAppSidebarMobileCollapseCreate(settingsOpen)
   const accentColor = createSignalObject(accentColors[0]!.color)
   const language = createSignalObject("DE")
+  const fontScale = createSignalObject(1)
   const initial = {
     firstName: "Max",
     lastName: "Mustermann",
@@ -215,18 +224,37 @@ export function DemoAppSidebar() {
       })),
     },
     {
+      label: "Schriftgröße",
+      icon: mdiFormatSize,
+      options: fontScales.map((f) => ({
+        label: f.label,
+        get leading() {
+          return (
+            <span aria-hidden="true" class={"font-semibold leading-none"} style={{ "font-size": `${f.preview}px` }}>
+              A
+            </span>
+          )
+        },
+        get selected() {
+          return fontScale.get() === f.scale
+        },
+        onClick: () => fontScale.set(f.scale),
+      })),
+    },
+    {
       label: "Sprache",
       icon: mdiWeb,
       hint: "Muss manuell aktiviert werden",
-      options: (["DE", "EN"] as const).map((label) => ({
+      drawer: true,
+      options: [
+        { code: "DE", label: "Deutsch" },
+        { code: "EN", label: "English" },
+      ].map(({ code, label }) => ({
         label,
-        get leading() {
-          return <AppSidebarFlag language={label.toLowerCase() as "de" | "en"} />
-        },
         get selected() {
-          return language.get() === label
+          return language.get() === code
         },
-        onClick: () => language.set(label),
+        onClick: () => language.set(code),
       })),
     },
   ]
@@ -282,6 +310,7 @@ export function DemoAppSidebar() {
   return (
     <div
       class={"relative isolate flex h-dvh w-full shrink-0 overflow-clip bg-background dark:bg-[#222326]"}
+      style={appFontScaleStyle(fontScale.get())}
       data-viewport-shell
     >
       <DemoShapesBackdrop />

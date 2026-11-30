@@ -1,3 +1,5 @@
+import { mdiCheck } from "@adaptive-ds/mdi/mdiCheck.js"
+import { mdiChevronDown } from "@adaptive-ds/mdi/mdiChevronDown.js"
 import { mdiLogout } from "@adaptive-ds/mdi/mdiLogout.js"
 import { createEffect, createSignal, For, type Element as JSXElement, Match, Show, Switch, untrack } from "solid-js"
 import { ModernSettingsProfileHeader } from "#src/demos/modules/modern/ModernSettingsProfileHeader.jsx"
@@ -55,7 +57,13 @@ export function ModernSettingsPanel(p: ModernSettingsPanelProps) {
 
       <Show when={p.sections?.length}>
         <Card class={"flex flex-col gap-4"}>
-          <For each={p.sections}>{(section) => <TileSection section={section} />}</For>
+          <For each={p.sections}>
+            {(section) => (
+              <Show when={section.drawer} fallback={<TileSection section={section} />}>
+                <DrawerSection section={section} />
+              </Show>
+            )}
+          </For>
         </Card>
       </Show>
 
@@ -131,6 +139,85 @@ function TileSection(p: { section: ModernSidebarUserMenuSection }) {
           </For>
         </div>
       </Show>
+    </div>
+  )
+}
+
+/** Header row that shows the current choice and expands into a list of all choices. */
+function DrawerSection(p: { section: ModernSidebarUserMenuSection }) {
+  const selectedFromOptions = () => p.section.options.findIndex((o) => o.selected)
+  const [selected, setSelected] = createSignal(untrack(selectedFromOptions))
+  createEffect(selectedFromOptions, (index) => {
+    setSelected(index)
+  })
+  const [open, setOpen] = createSignal(false)
+  const sectionIcon = () => p.section.icon
+  const select = (o: ModernSidebarUserMenuOption, i: number) => {
+    setSelected(i)
+    setOpen(false)
+    o.onClick?.()
+  }
+  return (
+    <div class={"flex flex-col gap-2"}>
+      <button
+        type={"button"}
+        aria-expanded={open() ? "true" : "false"}
+        onClick={() => setOpen(!open())}
+        class={classArr(
+          "flex items-center gap-3 -mx-2 px-2 h-10 rounded-xl cursor-pointer text-sm font-medium text-left", // layout
+          "hover:bg-black/5 dark:hover:bg-white/5", // hover
+        )}
+      >
+        <Show when={sectionIcon()}>
+          {(icon) => <Icon path={icon()} class={"size-5 shrink-0 text-neutral-500 dark:text-neutral-400"} />}
+        </Show>
+        <span class={"flex-1 min-w-0 truncate"}>{p.section.label}</span>
+        <span class={"shrink-0 text-neutral-500 dark:text-neutral-400"}>{p.section.options[selected()]?.label}</span>
+        <Icon
+          path={mdiChevronDown}
+          class={classArr(
+            "size-5 shrink-0 text-neutral-500 dark:text-neutral-400 transition-transform duration-200 motion-reduce:transition-none",
+            open() && "rotate-180",
+          )}
+        />
+      </button>
+      <Show when={p.section.hint}>
+        <span class={"-mt-2 text-xs text-red-600 dark:text-red-400"}>{p.section.hint}</span>
+      </Show>
+      <div
+        aria-hidden={open() ? "false" : "true"}
+        inert={!open()}
+        class={classArr(
+          "grid grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0 aria-hidden:-mt-2", // layout
+          "transition-[grid-template-rows,opacity,margin] duration-200 motion-reduce:transition-none", // animation
+        )}
+      >
+        <div class={"min-h-0 overflow-hidden"}>
+          <div class={"flex flex-col gap-0.5 p-1 rounded-xl bg-white/60 dark:bg-white/5"}>
+            <For each={p.section.options}>
+              {(o, i) => (
+                <button
+                  type={"button"}
+                  aria-pressed={selected() === i() ? "true" : "false"}
+                  onClick={() => select(o, i())}
+                  class={classArr(
+                    "flex items-center gap-2 h-9 px-3 rounded-lg cursor-pointer text-sm text-left", // layout
+                    selected() === i()
+                      ? "font-semibold bg-white dark:bg-white/10 shadow-sm"
+                      : "font-medium hover:bg-black/5 dark:hover:bg-white/5",
+                  )}
+                >
+                  <Show when={o.icon}>{(path) => <Icon path={path()} class={"size-4"} />}</Show>
+                  <span class={"flex-1 min-w-0 truncate"}>{o.label}</span>
+                  <Show when={selected() === i()}>
+                    <Icon path={mdiCheck} class={"size-4 shrink-0"} />
+                  </Show>
+                </button>
+              )}
+            </For>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

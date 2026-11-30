@@ -9,6 +9,7 @@ import { mdiCogOutline } from "@adaptive-ds/mdi/mdiCogOutline.js"
 import { mdiFileDocumentOutline } from "@adaptive-ds/mdi/mdiFileDocumentOutline.js"
 import { mdiFolderMultipleOutline } from "@adaptive-ds/mdi/mdiFolderMultipleOutline.js"
 import { mdiFolderOutline } from "@adaptive-ds/mdi/mdiFolderOutline.js"
+import { mdiFormatSize } from "@adaptive-ds/mdi/mdiFormatSize.js"
 import { mdiLaptop } from "@adaptive-ds/mdi/mdiLaptop.js"
 import { mdiLockReset } from "@adaptive-ds/mdi/mdiLockReset.js"
 import { mdiPaletteOutline } from "@adaptive-ds/mdi/mdiPaletteOutline.js"
@@ -25,17 +26,14 @@ import { ModernSettingsSidebar } from "#src/demos/modules/modern/ModernSettingsS
 import { ModernSidebar } from "#src/demos/modules/modern/ModernSidebar.jsx"
 import { ModernSidebarCssAvatar } from "#src/demos/modules/modern/ModernSidebarCssAvatar.jsx"
 import { ModernSidebarCssBanner } from "#src/demos/modules/modern/ModernSidebarCssBanner.jsx"
-import { ModernSidebarFlag } from "#src/demos/modules/modern/ModernSidebarFlag.jsx"
-import {
-  ModernSidebarUserMenu,
-  type ModernSidebarUserMenuSection,
-} from "#src/demos/modules/modern/ModernSidebarUserMenu.jsx"
+import type { ModernSidebarUserMenuSection } from "#src/demos/modules/modern/ModernSidebarUserMenu.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { themeInit, themeSet, themeSignal } from "#ui/interactive/theme/themeSignal.js"
 import { themeVariant } from "#ui/interactive/theme/themeVariant.js"
 import { toastAdd } from "#ui/interactive/toast/toastAdd.js"
 import { toastDismiss } from "#ui/interactive/toast/toastDismiss.js"
+import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { demoSidebarModernGroupsCreate } from "./modern/demoSidebarModernGroupsCreate.js"
@@ -68,6 +66,13 @@ const accentColors = [
   { label: "Lila", color: "#8b5cf6" },
 ]
 
+/** Font scale choices; `preview` is a fixed px size so the tile glyph does not scale itself. */
+const fontScales = [
+  { label: "Klein", scale: 0.875, preview: 12 },
+  { label: "Normal", scale: 1, preview: 15 },
+  { label: "Groß", scale: 1.125, preview: 19 },
+]
+
 export function DemoSidebarModern() {
   // Fullscreen demo has no nav ThemeButton, so load the stored theme here for the tiles' selection.
   onSettled(themeInit)
@@ -76,6 +81,7 @@ export function DemoSidebarModern() {
   // The modern look is designed around violet; all accent colors stay selectable.
   const accentColor = createSignalObject(accentColors.find((c) => c.label === "Lila")!.color)
   const language = createSignalObject("DE")
+  const fontScale = createSignalObject(1)
   const initial = {
     firstName: "Max",
     lastName: "Mustermann",
@@ -218,18 +224,37 @@ export function DemoSidebarModern() {
       })),
     },
     {
+      label: "Schriftgröße",
+      icon: mdiFormatSize,
+      options: fontScales.map((f) => ({
+        label: f.label,
+        get leading() {
+          return (
+            <span aria-hidden="true" class={"font-semibold leading-none"} style={{ "font-size": `${f.preview}px` }}>
+              A
+            </span>
+          )
+        },
+        get selected() {
+          return fontScale.get() === f.scale
+        },
+        onClick: () => fontScale.set(f.scale),
+      })),
+    },
+    {
       label: "Sprache",
       icon: mdiWeb,
       hint: "Muss manuell aktiviert werden",
-      options: (["DE", "EN"] as const).map((label) => ({
+      drawer: true,
+      options: [
+        { code: "DE", label: "Deutsch" },
+        { code: "EN", label: "English" },
+      ].map(({ code, label }) => ({
         label,
-        get leading() {
-          return <ModernSidebarFlag language={label.toLowerCase() as "de" | "en"} />
-        },
         get selected() {
-          return language.get() === label
+          return language.get() === code
         },
-        onClick: () => language.set(label),
+        onClick: () => language.set(code),
       })),
     },
   ]
@@ -284,7 +309,7 @@ export function DemoSidebarModern() {
   })
   return (
     <div
-      style={{ "--modern-sidebar-accent": accentColor.get() }}
+      style={{ "--modern-sidebar-accent": accentColor.get(), ...appFontScaleStyle(fontScale.get()) }}
       class={
         "demo-sidebar-modern-page relative isolate flex h-dvh w-full shrink-0 overflow-clip text-neutral-950 dark:text-slate-100"
       }
@@ -323,14 +348,7 @@ export function DemoSidebarModern() {
           userName={fullName()}
           userInitials={initials()}
           userAvatar={<ModernSidebarCssAvatar />}
-          userMenu={
-            <ModernSidebarUserMenu
-              name={fullName()}
-              email={email.get()}
-              userAvatar={<ModernSidebarCssAvatar />}
-              logoutLabel={"Abmelden"}
-            />
-          }
+          onUserClick={() => settingsOpen.set(!settingsOpen.get())}
         />
         <ModernSettingsSidebar open={settingsOpen} title={settingsLabel} class={"demo-sidebar-modern-settings"}>
           <ModernSettingsPanel

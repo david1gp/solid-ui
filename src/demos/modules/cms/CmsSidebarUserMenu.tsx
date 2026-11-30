@@ -29,6 +29,8 @@ export interface CmsSidebarUserMenuSection {
   icon?: string
   /** Optional note shown above the options, e.g. "Muss manuell aktiviert werden". */
   hint?: string
+  /** Settings panel only: show the current choice in a collapsible drawer instead of tiles. */
+  drawer?: boolean
   options: CmsSidebarUserMenuOption[]
 }
 

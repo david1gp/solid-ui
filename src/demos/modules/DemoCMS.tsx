@@ -1,10 +1,10 @@
-import { CmsSaveBar } from "./cms/ui/CmsSaveBar.js"
 import { mdiAccountCogOutline } from "@adaptive-ds/mdi/mdiAccountCogOutline.js"
 import { mdiBrightnessAuto } from "@adaptive-ds/mdi/mdiBrightnessAuto.js"
 import { mdiCameraOutline } from "@adaptive-ds/mdi/mdiCameraOutline.js"
 import { mdiCardAccountDetailsOutline } from "@adaptive-ds/mdi/mdiCardAccountDetailsOutline.js"
 import { mdiCellphone } from "@adaptive-ds/mdi/mdiCellphone.js"
 import { mdiCogOutline } from "@adaptive-ds/mdi/mdiCogOutline.js"
+import { mdiFormatSize } from "@adaptive-ds/mdi/mdiFormatSize.js"
 import { mdiLaptop } from "@adaptive-ds/mdi/mdiLaptop.js"
 import { mdiLockReset } from "@adaptive-ds/mdi/mdiLockReset.js"
 import { mdiPaletteOutline } from "@adaptive-ds/mdi/mdiPaletteOutline.js"
@@ -31,7 +31,6 @@ import { CmsSettingsPanel } from "#src/demos/modules/cms/CmsSettingsPanel.jsx"
 import { CmsSidebar } from "#src/demos/modules/cms/CmsSidebar.jsx"
 import { CmsSidebarCssAvatar } from "#src/demos/modules/cms/CmsSidebarCssAvatar.jsx"
 import { CmsSidebarCssBanner } from "#src/demos/modules/cms/CmsSidebarCssBanner.jsx"
-import { CmsSidebarFlag } from "#src/demos/modules/cms/CmsSidebarFlag.jsx"
 import type { CmsSidebarNavGroup } from "#src/demos/modules/cms/CmsSidebarNavGroup.js"
 import { CmsSidebarUserMenu, type CmsSidebarUserMenuSection } from "#src/demos/modules/cms/CmsSidebarUserMenu.jsx"
 import { tttLanguage } from "#ui/i18n/tttLanguage.js"
@@ -42,19 +41,21 @@ import { themeVariant } from "#ui/interactive/theme/themeVariant.js"
 import { toastAdd } from "#ui/interactive/toast/toastAdd.js"
 import { AppSettingsPanel } from "#ui/modules/app_sidebar/AppSettingsPanel.jsx"
 import { AppSettingsSidebar } from "#ui/modules/app_sidebar/AppSettingsSidebar.jsx"
+import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { demoCmsMobileCollapseCreate } from "./cms/demoCmsMobileCollapseCreate.js"
 import { cmsLocale } from "./cms/i18n/cmsLocale.js"
 import { cmsShellText } from "./cms/i18n/cmsShellText.js"
 import { CmsFullscreenLayout } from "./cms/shell/CmsFullscreenLayout.jsx"
-import { CmsViewEnter } from "./cms/shell/CmsViewEnter.js"
 import { CmsShellHeader } from "./cms/shell/CmsShellHeader.jsx"
+import { CmsViewEnter } from "./cms/shell/CmsViewEnter.js"
 import type { CmsViewKey } from "./cms/shell/CmsViewKey.js"
 import { cmsNavigate } from "./cms/shell/cmsNavigate.js"
 import { cmsNavigation } from "./cms/shell/cmsNavigation.js"
 import { cmsNavigationSync } from "./cms/shell/cmsNavigationSync.js"
 import { cmsViewRegistry } from "./cms/shell/cmsViewRegistry.js"
+import { CmsSaveBar } from "./cms/ui/CmsSaveBar.js"
 
 const t = (de: string, en: string) => (cmsLocale.get() === "de" ? de : en)
 const settingsLabel = () => t("Einstellungen", "Settings")
@@ -75,6 +76,13 @@ const accentColors = [
   { label: { de: "Lila", en: "Purple" }, color: "#8b5cf6" },
 ]
 
+/** Font scale choices; `preview` is a fixed px size so the tile glyph does not scale itself. */
+const fontScales = [
+  { label: { de: "Klein", en: "Small" }, scale: 0.875, preview: 12 },
+  { label: { de: "Normal", en: "Normal" }, scale: 1, preview: 15 },
+  { label: { de: "Groß", en: "Large" }, scale: 1.125, preview: 19 },
+]
+
 export function DemoCMS() {
   // Fullscreen demo has no nav ThemeButton, so load the stored theme here for the tiles' selection.
   onSettled(themeInit)
@@ -93,6 +101,7 @@ export function DemoCMS() {
   })
   const { collapsed, motionReady } = demoCmsMobileCollapseCreate(settingsOpen)
   const accentColor = createSignalObject(accentColors[0]!.color)
+  const fontScale = createSignalObject(1)
   const initial = {
     firstName: "Max",
     lastName: "Mustermann",
@@ -246,18 +255,39 @@ export function DemoCMS() {
       })),
     },
     {
+      label: t("Schriftgröße", "Font size"),
+      icon: mdiFormatSize,
+      options: fontScales.map((f) => ({
+        label: f.label[cmsLocale.get()],
+        get leading() {
+          return (
+            <span aria-hidden="true" class={"font-semibold leading-none"} style={{ "font-size": `${f.preview}px` }}>
+              A
+            </span>
+          )
+        },
+        get selected() {
+          return fontScale.get() === f.scale
+        },
+        onClick: () => fontScale.set(f.scale),
+      })),
+    },
+    {
       label: t("Sprache", "Language"),
       icon: mdiWeb,
       hint: t("Muss manuell aktiviert werden", "Must be activated manually"),
-      options: (["DE", "EN"] as const).map((label) => ({
+      drawer: true,
+      options: (
+        [
+          { code: "de", label: "Deutsch" },
+          { code: "en", label: "English" },
+        ] as const
+      ).map(({ code, label }) => ({
         label,
-        get leading() {
-          return <CmsSidebarFlag language={label.toLowerCase() as "de" | "en"} />
-        },
         get selected() {
-          return cmsLocale.get() === label.toLowerCase()
+          return cmsLocale.get() === code
         },
-        onClick: () => cmsLocale.set(label.toLowerCase() as "de" | "en"),
+        onClick: () => cmsLocale.set(code),
       })),
     },
   ]
@@ -357,6 +387,7 @@ export function DemoCMS() {
     >
       <div
         class={"relative isolate flex h-dvh w-full shrink-0 overflow-clip bg-background dark:bg-[#222326]"}
+        style={appFontScaleStyle(fontScale.get())}
         data-viewport-shell
       >
         <DemoShapesBackdrop />
