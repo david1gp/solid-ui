@@ -2,6 +2,10 @@ import { mdiAccountCogOutline } from "@adaptive-ds/mdi/mdiAccountCogOutline.js"
 import { mdiAccountGroup } from "@adaptive-ds/mdi/mdiAccountGroup.js"
 import { mdiBrightnessAuto } from "@adaptive-ds/mdi/mdiBrightnessAuto.js"
 import { mdiCameraOutline } from "@adaptive-ds/mdi/mdiCameraOutline.js"
+import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
+import { mdiDotsHorizontal } from "@adaptive-ds/mdi/mdiDotsHorizontal.js"
+import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
+import { mdiMenu } from "@adaptive-ds/mdi/mdiMenu.js"
 import { mdiCardAccountDetailsOutline } from "@adaptive-ds/mdi/mdiCardAccountDetailsOutline.js"
 import { mdiCellphone } from "@adaptive-ds/mdi/mdiCellphone.js"
 import { mdiClipboardTextOutline } from "@adaptive-ds/mdi/mdiClipboardTextOutline.js"
@@ -19,7 +23,7 @@ import { mdiTextBoxOutline } from "@adaptive-ds/mdi/mdiTextBoxOutline.js"
 import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
-import { createRoot, createSignal, For, type Element as JSXElement, Match, onSettled, Show, Switch } from "solid-js"
+import { createRoot, For, type Element as JSXElement, Match, onSettled, Show, Switch } from "solid-js"
 import { ModernSettingsNav } from "#src/demos/modules/modern/ModernSettingsNav.jsx"
 import { ModernSettingsPanel } from "#src/demos/modules/modern/ModernSettingsPanel.jsx"
 import { ModernSettingsSidebar } from "#src/demos/modules/modern/ModernSettingsSidebar.jsx"
@@ -42,7 +46,10 @@ import {
   demoSidebarModernGroupsCreate,
 } from "./modern/demoSidebarModernGroupsCreate.js"
 import { demoSidebarModernMobileCollapseCreate } from "./modern/demoSidebarModernMobileCollapseCreate.js"
+import { demoSidebarModernDrawerCreate } from "./modern/demoSidebarModernDrawerCreate.js"
+import { demoSidebarModernNavigationCreate } from "./modern/demoSidebarModernNavigationCreate.js"
 import "./modern/DemoSidebarModern.css"
+import "./modern/DemoSidebarModernMobile.css"
 
 const entries = [
   { icon: mdiFolderMultipleOutline, label: "Projekte" },
@@ -82,6 +89,13 @@ export function DemoSidebarModern() {
   onSettled(themeInit)
   const settingsOpen = createSignalObject(false)
   const { automaticMotion, collapsed } = demoSidebarModernMobileCollapseCreate(settingsOpen)
+  const drawer = demoSidebarModernDrawerCreate()
+  const sidebarCollapsed = {
+    get: () => (drawer.mobile() ? false : collapsed.get()),
+    set: (value: boolean) => {
+      if (!drawer.mobile()) collapsed.set(value)
+    },
+  }
   // The modern look is designed around violet; all accent colors stay selectable.
   const accentColor = createSignalObject(accentColors.find((c) => c.label === "Lila")!.color)
   const language = createSignalObject("DE")
@@ -267,7 +281,10 @@ export function DemoSidebarModern() {
       })),
     },
   ]
-  const [active, setActive] = createSignal("Projekte")
+  const { active, setActive } = demoSidebarModernNavigationCreate(
+    entries.map((entry) => entry.label),
+    settingsPageKey,
+  )
   const undoToast = (title: string, undo: () => void) => {
     // The toast content is created in an event handler, so give it an owner and dispose it with the toast.
     let disposeToast = () => {}
@@ -378,12 +395,63 @@ export function DemoSidebarModern() {
         <span class={"demo-sidebar-modern-shape-magenta"} />
         <span class={"demo-sidebar-modern-shape-cyan"} />
       </div>
-      <div class={"demo-sidebar-modern-dock relative flex shrink-0"}>
+      <header class={"demo-modern-mobile-header"}>
+        <span class={"flex items-center gap-2 text-lg font-bold"}>
+          <span
+            aria-hidden={"true"}
+            class={
+              "flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--modern-sidebar-accent)] shadow-[0_0_12px_-2px_var(--modern-sidebar-accent)]"
+            }
+          >
+            C
+          </span>
+          <span>
+            Atlas<span class={"text-[var(--modern-sidebar-accent)]"}>.</span>
+          </span>
+        </span>
+        <div class={"flex items-center gap-2"}>
+          <button type={"button"} aria-label={"Suche öffnen"} onClick={() => drawer.show(true)}>
+            <Icon path={mdiMagnify} class={"size-5"} />
+          </button>
+          <button
+            type={"button"}
+            aria-label={"Menü öffnen"}
+            aria-expanded={drawer.open() ? "true" : "false"}
+            onClick={() => drawer.show()}
+          >
+            <Icon path={mdiMenu} class={"size-5"} />
+          </button>
+        </div>
+      </header>
+      <Show when={drawer.mobile() && drawer.open()}>
+        <div class={"demo-modern-drawer-backdrop"} onClick={drawer.close} aria-hidden={"true"} />
+      </Show>
+      <div
+        ref={drawer.attach}
+        class={`demo-sidebar-modern-dock relative flex shrink-0 ${drawer.open() ? "demo-modern-drawer-open" : ""}`}
+        role={drawer.mobile() && drawer.open() ? "dialog" : undefined}
+        aria-modal={drawer.mobile() && drawer.open() ? "true" : undefined}
+        aria-label={drawer.mobile() && drawer.open() ? "Navigation" : undefined}
+        inert={drawer.mobile() && !drawer.open()}
+        onClick={(event) => {
+          const entry = (event.target as Element).closest<HTMLElement>("[data-nav-entry]")
+          if (drawer.mobile() && entry && !entry.getAttribute("aria-label")?.includes("1-3")) drawer.close()
+        }}
+      >
+        <button
+          type={"button"}
+          data-drawer-close
+          class={"demo-modern-drawer-close"}
+          aria-label={"Menü schließen"}
+          onClick={drawer.close}
+        >
+          <Icon path={mdiClose} class={"size-5"} />
+        </button>
         <ModernSidebar
           class={
             automaticMotion() ? "demo-sidebar-modern-rail demo-sidebar-modern-rail-auto" : "demo-sidebar-modern-rail"
           }
-          collapsed={collapsed}
+          collapsed={sidebarCollapsed}
           logo={
             <span
               class={
@@ -420,6 +488,7 @@ export function DemoSidebarModern() {
       </div>
       <Show when={active() === settingsPageKey}>
         <ModernSettingsNav
+          class={"demo-modern-settings-nav"}
           title={settingsLabel}
           name={fullName()}
           email={email.get()}
@@ -436,13 +505,34 @@ export function DemoSidebarModern() {
           logoutLabel={"Abmelden"}
         />
       </Show>
-      <main class={"flex-1 min-w-0 p-8 overflow-y-auto"}>
+      <nav class={"demo-modern-mobile-tabs"} aria-label={"Hauptnavigation"}>
+        <For each={entries.slice(0, 4)}>
+          {(entry) => (
+            <button
+              type={"button"}
+              aria-current={active() === entry.label && !settingsOpen.get() ? "page" : undefined}
+              onClick={() => {
+                setActive(entry.label)
+                settingsOpen.set(false)
+              }}
+            >
+              <Icon path={entry.icon} class={"size-5"} />
+              <span class={"text-xs"}>{entry.label === "Protokolle" ? "Protokoll" : entry.label}</span>
+            </button>
+          )}
+        </For>
+        <button type={"button"} aria-label={"Mehr"} onClick={() => drawer.show()}>
+          <Icon path={mdiDotsHorizontal} class={"size-5"} />
+          <span class={"text-xs"}>Mehr</span>
+        </button>
+      </nav>
+      <main class={"demo-modern-main flex-1 min-w-0 p-8 overflow-y-auto"}>
         <Show
           when={active() === settingsPageKey}
           fallback={
             <>
               <h1 class={"text-2xl font-semibold mb-6"}>{projectById(active())?.label ?? active()}</h1>
-              <p class={"text-muted-foreground"}>
+              <p class={"demo-modern-placeholder text-muted-foreground"}>
                 {projectById(active())
                   ? `Platzhalter für ${projectById(active())?.label}. Doppelklick oder F2 in der Sidebar zum Umbenennen.`
                   : `Noch keine ${active()} vorhanden.`}
