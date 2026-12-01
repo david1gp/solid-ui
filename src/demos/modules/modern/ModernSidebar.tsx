@@ -32,6 +32,7 @@ import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
+import "./ModernSidebar.css"
 
 export interface ModernSidebarProps extends MayHaveClass {
   /** true = icon-only rail. */
@@ -54,6 +55,7 @@ export interface ModernSidebarProps extends MayHaveClass {
   searchPlaceholder?: string
   /** Dashed "+ New category" row after the last group (a "+" tile in the icon rail). */
   addGroup?: { label?: string; onAdd: () => void }
+  quickActions?: { id: string; label: string; icon: string; onClick: () => void }[]
 }
 
 const groupKey = (group: ModernSidebarNavGroup) => group.id ?? group.label
@@ -167,6 +169,34 @@ export function ModernSidebar(p: ModernSidebarProps) {
         </div>
       </Show>
 
+      <Show when={p.quickActions?.length}>
+        <div
+          class={classArr(
+            "modern-sidebar-quick-actions mt-2 flex gap-1 rounded-xl",
+            isOpen() ? "mx-2 flex-wrap p-1" : "mx-1 flex-col items-center p-0.5",
+          )}
+        >
+          <For each={p.quickActions}>
+            {(action) => (
+              <button
+                type="button"
+                title={action.label}
+                aria-label={action.label}
+                onClick={action.onClick}
+                class={classArr(
+                  "flex items-center justify-center gap-1.5 rounded-lg hover:bg-white/50 dark:hover:bg-white/10",
+                  isOpen() ? "min-h-7 min-w-0 flex-auto px-2 py-1 text-xs font-medium" : "size-7 shrink-0",
+                )}
+              >
+                <Icon path={action.icon} class="size-4 shrink-0" />
+                <Show when={isOpen()}>
+                  <span class="truncate">{action.label}</span>
+                </Show>
+              </button>
+            )}
+          </For>
+        </div>
+      </Show>
       <nav
         tabindex={-1}
         class={classArr(
@@ -614,6 +644,12 @@ function NavItemButton(p: NavItemButtonProps) {
   const menu = modernFlyoutStateCreate()
   // Memo for the same reason as canRename: read from the contextmenu handler.
   const hasMenu = createMemo(() => !p.title && (!!p.item.onRename || !!p.item.onDelete || !!p.draggable))
+  const progress = () => {
+    const value = p.item.progress
+    return value !== undefined && Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : undefined
+  }
+  const actionCount = () => (p.title ? 0 : (p.item.quickActions?.length ?? 0))
+  const trailingWidth = () => (hasMenu() ? 32 : 0) + actionCount() * 28
   const focusFirstMenuItem = () =>
     // The content mounts after the open state flips; wait a frame so the menu items exist.
     requestAnimationFrame(() =>
@@ -698,7 +734,7 @@ function NavItemButton(p: NavItemButtonProps) {
               p.onSelect?.()
             }}
             onDblClick={startEditing}
-            title={p.title}
+            title={p.title && p.item.badge != null ? `${p.title}, ${p.item.badge} neu` : p.title}
             onKeyDown={(event) => {
               if ((event.key === "Delete" || event.key === "Backspace") && p.item.onDelete) {
                 event.preventDefault()
@@ -715,7 +751,7 @@ function NavItemButton(p: NavItemButtonProps) {
               if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown"))
                 queueMicrotask(() => button?.focus())
             }}
-            aria-label={p.item.label}
+            aria-label={p.item.badge != null ? `${p.item.label}, ${p.item.badge} neu` : p.item.label}
             data-nav-entry={""}
             aria-current={p.item.isActive ? "page" : undefined}
             aria-keyshortcuts={
@@ -723,11 +759,76 @@ function NavItemButton(p: NavItemButtonProps) {
                 .filter(Boolean)
                 .join(" ") || undefined
             }
-            class={classArr(modernSidebarNavButtonClass, "w-full min-w-0", hasMenu() && "pr-9")}
+            style={trailingWidth() ? { "padding-right": `${trailingWidth() + 4}px` } : undefined}
+            class={classArr(modernSidebarNavButtonClass, "w-full min-w-0")}
           >
             <Icon path={p.item.icon} class={"modern-sidebar-entry-icon size-4 shrink-0"} />
             <span class={classArr("min-w-0 truncate whitespace-nowrap", p.labelClass)}>{p.item.label}</span>
+            <Show when={!p.title && progress() !== undefined}>
+              <span
+                role="progressbar"
+                aria-label={`${p.item.label} Fortschritt`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progress()}
+                class="modern-sidebar-progress-track ml-auto h-1 w-10 shrink-0 overflow-hidden rounded-full"
+              >
+                <span class="modern-sidebar-progress block h-full rounded-full" style={{ width: `${progress()}%` }} />
+              </span>
+            </Show>
+            <Show when={p.item.badge != null}>
+              <span
+                aria-hidden="true"
+                class={classArr(
+                  p.title
+                    ? "absolute top-1 right-1 size-2 rounded-full"
+                    : classArr(
+                        "modern-sidebar-badge shrink-0 rounded-full px-1.5 text-xs font-semibold",
+                        progress() === undefined ? "ml-auto" : "ml-1",
+                      ),
+                  p.item.badgeTone === "alert"
+                    ? p.title
+                      ? "bg-orange-500"
+                      : "bg-orange-500/20 text-orange-800 dark:text-orange-300"
+                    : p.title
+                      ? "bg-[var(--modern-sidebar-accent,#8b5cf6)]"
+                      : "modern-sidebar-badge-accent",
+                )}
+              >
+                {p.title ? undefined : p.item.badge}
+              </span>
+            </Show>
           </button>
+          <Show when={!p.title && actionCount() > 0}>
+            <div
+              class="absolute top-1 flex items-center gap-1 opacity-0 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100"
+              style={{ right: hasMenu() ? "32px" : "4px" }}
+            >
+              <For each={p.item.quickActions}>
+                {(action) => (
+                  <button
+                    type="button"
+                    draggable="false"
+                    aria-label={`${action.label} ${p.item.label}`}
+                    title={action.label}
+                    disabled={action.disabled}
+                    onPointerDown={(event) => {
+                      event.stopPropagation()
+                      pressOnTrigger = true
+                    }}
+                    onDragStart={(event) => {
+                      event.preventDefault()
+                      event.stopPropagation()
+                    }}
+                    onClick={() => action.onClick()}
+                    class="flex size-6 items-center justify-center rounded-md hover:bg-black/10 dark:hover:bg-white/15 disabled:opacity-40"
+                  >
+                    <Icon path={action.icon} class="size-4" />
+                  </button>
+                )}
+              </For>
+            </div>
+          </Show>
           <Show when={hasMenu()}>
             <Popover
               open={menu.open()}

@@ -1,0 +1,229 @@
+/* ---------- Modern look: active entries ---------- */
+
+.modern-sidebar-entry[aria-current="page"],
+.modern-sidebar-entry[data-active] {
+  --modern-accent: var(--modern-sidebar-accent, #8b5cf6);
+  /* Vivid gradient: accent -> hue-shifted accent, slightly deepened. */
+  --modern-active-from: color-mix(in oklab, var(--modern-accent) 88%, black);
+  --modern-active-to: color-mix(in oklab, oklch(from var(--modern-accent) l c calc(h + 40)) 88%, black);
+  /* Label contrast: white on dark accents, near-black on light ones (yellow, green). */
+  --modern-active-ink: oklch(from var(--modern-accent) clamp(0.18, (0.7 - l) * 1000, 1) 0 0);
+  color: var(--modern-active-ink);
+  border-color: color-mix(in oklab, var(--modern-accent) 70%, #fff);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%),
+    linear-gradient(120deg, var(--modern-active-from), var(--modern-active-to));
+  box-shadow:
+    0 8px 22px -6px color-mix(in oklab, var(--modern-accent) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08);
+}
+
+.dark .modern-sidebar-entry[aria-current="page"],
+.dark .modern-sidebar-entry[data-active] {
+  color: var(--modern-active-ink);
+  border-color: color-mix(in oklab, var(--modern-accent) 60%, #fff);
+}
+
+.modern-sidebar-entry:is([aria-current="page"], [data-active]) .modern-sidebar-entry-icon {
+  color: inherit;
+}
+
+.dark .modern-sidebar-entry:is([aria-current="page"], [data-active]) .modern-sidebar-entry-icon {
+  color: inherit;
+}
+
+.modern-sidebar-entry {
+  height: auto;
+  min-height: 2rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.modern-sidebar-entry:is([aria-current="page"], [data-active]):not([data-flyout-open])::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(var(--modern-accent), oklch(from var(--modern-accent) l c calc(h + 40)));
+  box-shadow: 0 0 10px var(--modern-accent);
+}
+
+/* ---------- Modern look: rail flyout docked to its tile ---------- */
+/* The open rail tile becomes a tab of the flyout: same glass surface and border, open towards
+   the flyout. The flyout (offset 0) squares its docking corner and hides its left border along
+   the tile, so tile and flyout read as one shape. Colors mirror modernPopoverSurfaceClass. */
+
+.modern-sidebar-entry[data-flyout-open] {
+  --modern-flyout-surface: rgb(255 255 255 / 0.95);
+  color: #0a0a0a;
+  background: var(--modern-flyout-surface);
+  box-shadow: none;
+  border-color: #e5e5e5;
+  border-right-color: transparent;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dark .modern-sidebar-entry[data-flyout-open] {
+  --modern-flyout-surface: rgb(18 21 43 / 0.95);
+  color: #fff;
+  /* Re-set: the dark [data-active] rule outranks the light rule above. */
+  background: var(--modern-flyout-surface);
+  border-color: rgb(255 255 255 / 0.1);
+  border-right-color: transparent;
+}
+
+/* Corners animate too, so tab <-> tile morphs in step with the flyout's 200ms enter/exit.
+   Media-gated: unlayered CSS would otherwise beat the motion-reduce:transition-none utility. */
+@media (prefers-reduced-motion: no-preference) {
+  .modern-rail-tile {
+    transition-property: background-color, border-color, box-shadow, color, border-radius;
+  }
+}
+
+.modern-flyout-attached[data-placement^="right"] {
+  transform-origin: left;
+}
+
+.modern-flyout-attached[data-dock~="top"] {
+  border-top-left-radius: 0;
+  transform-origin: top left;
+}
+
+.modern-flyout-attached[data-dock~="bottom"] {
+  border-bottom-left-radius: 0;
+  transform-origin: bottom left;
+}
+
+/* Hides the flyout's 1px left border along the tile; `top` is set by modernFlyoutDockCreate.
+   30px = 32px tile minus its top and bottom border. */
+.modern-flyout-seam {
+  position: absolute;
+  left: -1px;
+  width: 1px;
+  height: 30px;
+  pointer-events: none;
+  background-color: rgb(255 255 255);
+}
+
+.dark .modern-flyout-seam {
+  background-color: rgb(18 21 43);
+}
+
+.modern-flyout-attached:not([data-dock]) > .modern-flyout-seam {
+  display: none;
+}
+
+/* ---------- Modern look: panel edge ---------- */
+
+.modern-sidebar-panel {
+  --modern-accent: var(--modern-sidebar-accent, #8b5cf6);
+  /* Opaque fallback first; translucent surfaces only when blur is supported. */
+  background: #f7f5fc;
+  border-right-color: rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset -1px 0 0 color-mix(in oklab, var(--modern-accent) 14%, transparent),
+    inset 1px 1px 0 rgb(255 255 255 / 0.9),
+    12px 0 40px -20px color-mix(in oklab, var(--modern-accent) 35%, transparent);
+}
+
+.dark .modern-sidebar-panel {
+  background: #141626;
+  border-right-color: color-mix(in oklab, var(--modern-accent) 40%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    inset -1px 0 0 color-mix(in oklab, var(--modern-accent) 25%, transparent);
+}
+
+@supports ((-webkit-backdrop-filter: blur(22px)) or (backdrop-filter: blur(22px))) {
+  .modern-sidebar-panel {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.6));
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+  }
+
+  .dark .modern-sidebar-panel {
+    background: linear-gradient(180deg, rgb(23 24 42 / 0.85), rgb(15 17 31 / 0.72));
+  }
+}
+
+/* Glass controls and footer are scoped to this demo's sidebar. */
+[data-modern-sidebar-search] div:has(> input[type="search"]) {
+  height: auto;
+  min-height: 2rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  background: rgb(255 255 255 / 0.65);
+  border-color: rgb(255 255 255 / 0.9);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 3px rgb(30 27 46 / 0.08);
+}
+
+.modern-sidebar-panel > div:last-child:has(button) {
+  margin: 0 4px 4px;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+.dark .modern-sidebar-panel > div:last-child:has(button) {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.modern-sidebar-entry:not([aria-current="page"]):not([data-active]):not([data-flyout-open]):hover {
+  background: rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 0 0 1px rgb(255 255 255 / 0.6);
+}
+
+.dark .modern-sidebar-entry:not([aria-current="page"]):not([data-active]):not([data-flyout-open]):hover {
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.modern-sidebar-quick-actions {
+  background: rgb(255 255 255 / 0.3);
+  border: 1px solid rgb(255 255 255 / 0.45);
+}
+.dark .modern-sidebar-quick-actions {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.1);
+}
+.modern-sidebar-badge-accent {
+  background: color-mix(in oklab, var(--modern-sidebar-accent, #8b5cf6) 18%, transparent);
+  color: color-mix(in oklab, var(--modern-sidebar-accent, #8b5cf6) 75%, black);
+}
+.dark .modern-sidebar-badge-accent {
+  color: color-mix(in oklab, var(--modern-sidebar-accent, #8b5cf6) 60%, white);
+}
+.modern-sidebar-progress {
+  background: linear-gradient(
+    90deg,
+    var(--modern-sidebar-accent, #8b5cf6),
+    oklch(from var(--modern-sidebar-accent, #8b5cf6) l c calc(h + 40))
+  );
+}
+.modern-sidebar-progress-track {
+  background: color-mix(in oklab, var(--modern-sidebar-accent, #8b5cf6) 18%, transparent);
+}
+/* Badges and progress sit on the active gradient: switch to label-colored glass so they stay legible. */
+.modern-sidebar-entry:is([aria-current="page"], [data-active]) .modern-sidebar-badge {
+  background: rgb(255 255 255 / 0.28);
+  color: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.modern-sidebar-entry:is([aria-current="page"], [data-active]) .modern-sidebar-progress-track {
+  background: rgb(255 255 255 / 0.3);
+}
+.modern-sidebar-entry:is([aria-current="page"], [data-active]) .modern-sidebar-progress {
+  background: currentColor;
+}
