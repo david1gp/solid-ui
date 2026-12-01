@@ -9,6 +9,11 @@ export function demoSidebarModernMobileCollapseCreate(settingsOpen: SignalObject
   let automaticallyCollapsed = false
 
   onSettled(() => {
+    try {
+      collapsed.set(localStorage.getItem("demo-sidebar-modern-collapsed") === "true")
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
     if (typeof window.matchMedia !== "function") return
     const query = window.matchMedia("(max-width: 546px)")
     const update = () => mobile.set(query.matches)
@@ -44,6 +49,11 @@ export function demoSidebarModernMobileCollapseCreate(settingsOpen: SignalObject
         automaticMotion.set(false)
         if (!value && mobile.get() && settingsOpen.get()) settingsOpen.set(false)
         collapsed.set(value)
+        try {
+          localStorage.setItem("demo-sidebar-modern-collapsed", String(value))
+        } catch {
+          // The rail remains usable without storage.
+        }
       },
     },
   }
