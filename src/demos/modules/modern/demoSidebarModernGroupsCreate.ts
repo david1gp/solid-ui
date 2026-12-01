@@ -118,6 +118,7 @@ export function demoSidebarModernGroupsCreate(p: {
         label: category.label,
         separator: true,
         collapsible: true,
+        scrollable: true,
         // New categories start open so the first entry can be added right away.
         defaultOpen: category.id !== "projects",
         get autoEdit() {
