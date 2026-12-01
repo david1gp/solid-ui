@@ -2,6 +2,7 @@ import { createEffect, onSettled, untrack } from "solid-js"
 import type { ModernSidebarNavGroup } from "./ModernSidebarNavGroup.js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 import { modernAppShellCollapseCreate } from "./modernAppShellCollapseCreate.js"
+import { modernAppShellContentAnimate } from "./modernAppShellContentAnimate.js"
 import { modernAppShellDrawerCreate } from "./modernAppShellDrawerCreate.js"
 import { modernAppShellHashParse } from "./modernAppShellHashParse.js"
 
@@ -88,10 +89,12 @@ export function modernAppShellStateCreate(p: {
     p.onChange(id)
     writeHash(id, p.activeArea)
   }
+  const content = modernAppShellContentAnimate({ groups: () => p.groups, active: () => p.active })
   return {
     drawer,
     settingsOpen,
     select,
+    contentRef: content.contentRef,
     automaticMotion: collapse.automaticMotion,
     collapsed: {
       get: () => (drawer.mobile() ? false : collapse.collapsed.get()),

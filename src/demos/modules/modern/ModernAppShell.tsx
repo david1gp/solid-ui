@@ -171,7 +171,9 @@ export function ModernAppShell(p: {
           <span class="text-xs">{p.labels?.more ?? "More"}</span>
         </button>
       </nav>
-      <main class="modern-shell-main flex-1 min-w-0 p-8 overflow-y-auto">{p.children}</main>
+      <main class="modern-shell-main flex-1 min-w-0 p-8 overflow-y-auto">
+        <div ref={state.contentRef}>{p.children}</div>
+      </main>
     </div>
   )
 }
