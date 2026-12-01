@@ -4,6 +4,11 @@ import { modernSidebarScrollFallbackResolve } from "#src/demos/modules/modern/mo
 /** Rows kept visible per scrollable group before the nav falls back to scrolling as a whole. */
 const floorRows = 2
 
+/** A false→true edge waits out running transitions this long before showing the nav scrollbar. */
+const activateGraceMs = 550
+/** Bound for the wait: a genuinely small nav still falls back even while transitions run on. */
+const activateDeadlineMs = 1200
+
 /**
  * Switches the sidebar nav between list-scroll and fallback mode.
  *
@@ -14,10 +19,14 @@ const floorRows = 2
  *
  * The decision uses mode-independent heights (fixed chrome plus one floor
  * per open group that actually shows items: chrome plus about two rows),
- * so switching modes cannot oscillate. Each open group's floor is written
- * back as its `min-height`, so several scrollable groups share the remaining
- * space without ever overflowing the nav. A verify pass forces fallback
- * while the nav would overflow in list mode.
+ * so switching modes cannot oscillate once the layout settles. Each open
+ * group's floor is written back as its `min-height`, so several scrollable
+ * groups share the remaining space without ever overflowing the nav.
+ * A verify pass forces fallback while the nav would overflow in list mode.
+ *
+ * Mid-animation rects are transient (a collapsing group still covers its old
+ * height for ~500ms), so a false→true edge waits out running transitions
+ * instead of flashing the nav scrollbar; leaving fallback applies at once.
  */
 export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean }): {
   /** Pass as ref of the nav element. */
@@ -28,6 +37,30 @@ export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean })
   let rows: MutationObserver | undefined
   let fallback = true
   let scheduled = false
+  let activateTimer: ReturnType<typeof setTimeout> | undefined
+  let activateDeadline = 0
+
+  const cancelPendingActivation = () => {
+    if (activateTimer !== undefined) {
+      clearTimeout(activateTimer)
+      activateTimer = undefined
+    }
+    activateDeadline = 0
+  }
+
+  /**
+   * True while a CSS transition or animation runs inside the nav, e.g. a
+   * 500ms group height animation. Rects read mid-flight are transient: the
+   * group still covers (about) its old height, so a fallback decision read
+   * off them flips back once the animation lands.
+   */
+  const transitionsRunning = () => {
+    if (!nav || typeof nav.getAnimations !== "function") return false
+    return nav.getAnimations({ subtree: true }).some((animation) => {
+      const state: string = animation.playState
+      return state === "running" || state === "pending"
+    })
+  }
 
   const groups = () => (nav ? Array.from(nav.querySelectorAll(":scope > .modern-sidebar-scroll-group")) : [])
 
@@ -65,11 +98,47 @@ export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean })
     return chrome + Math.min(content, floorList)
   }
 
+  /**
+   * Holds a false→true edge while transitions run: the nav keeps list mode
+   * (and no scrollbar) until the layout settles. Returns true while holding;
+   * the retry re-runs the decision after the grace period, and the deadline
+   * caps the wait for a genuinely small nav. Leaving fallback is never held.
+   */
+  const deferActivation = () => {
+    const now = Date.now()
+    if (activateDeadline === 0) activateDeadline = now + activateDeadlineMs
+    if (now >= activateDeadline) {
+      cancelPendingActivation()
+      return false
+    }
+    if (activateTimer === undefined) {
+      activateTimer = setTimeout(() => {
+        activateTimer = undefined
+        update()
+      }, activateGraceMs)
+    }
+    return true
+  }
+
+  /** Content edge comparison: true while the nav would overflow in list mode. */
+  const navOverflows = (style: CSSStyleDeclaration) => {
+    if (!nav) return false
+    const navBox = nav.getBoundingClientRect()
+    const contentBottom = navBox.bottom - Number.parseFloat(style.paddingBottom)
+    let maxBottom = 0
+    for (const child of nav.children) {
+      if (!(child instanceof HTMLElement) || child.classList.contains("modern-sidebar-indicator")) continue
+      maxBottom = Math.max(maxBottom, child.getBoundingClientRect().bottom)
+    }
+    return maxBottom > contentBottom + 1
+  }
+
   const update = () => {
     scheduled = false
     if (!nav) return
     // Rail and other collapsed modes have no scrolling lists: the nav scrolls as a whole.
     if (!p.enabled()) {
+      cancelPendingActivation()
       apply(true, new Map())
       return
     }
@@ -98,21 +167,29 @@ export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean })
       floors: [...floors.values()],
       current: fallback,
     })
-    apply(next, floors)
-    // Verify pass: fractional accumulation can still push the rounded-up layout
-    // past the nav edge. Compares content edges directly (no summation), so no
-    // rounding gap applies; the indicator is excluded, it is absolutely
-    // positioned and re-places itself on the mode switch.
-    if (!next) {
-      const navBox = nav.getBoundingClientRect()
-      const contentBottom = navBox.bottom - Number.parseFloat(style.paddingBottom)
-      let maxBottom = 0
-      for (const child of nav.children) {
-        if (!(child instanceof HTMLElement) || child.classList.contains("modern-sidebar-indicator")) continue
-        maxBottom = Math.max(maxBottom, child.getBoundingClientRect().bottom)
-      }
-      if (maxBottom > contentBottom + 1) apply(true, floors)
+    if (next && fallback) {
+      apply(true, floors)
+      return
     }
+    if (!next) {
+      cancelPendingActivation()
+      apply(false, floors)
+      // Verify pass: fractional accumulation can still push the rounded-up layout
+      // past the nav edge. Compares content edges directly (no summation), so no
+      // rounding gap applies; the indicator is excluded, it is absolutely
+      // positioned and re-places itself on the mode switch.
+      if (!navOverflows(style)) return
+      if (transitionsRunning() && deferActivation()) return
+      cancelPendingActivation()
+      apply(true, floors)
+      return
+    }
+    // A newly needed fallback waits out running transitions: mid-animation
+    // rects are taller than the settled layout and would flash the nav
+    // scrollbar for the animation's duration.
+    if (transitionsRunning() && deferActivation()) return
+    cancelPendingActivation()
+    apply(true, floors)
   }
 
   const schedule = () => {
@@ -124,8 +201,14 @@ export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean })
   const navRef = (element: HTMLElement) => {
     sizes?.disconnect()
     rows?.disconnect()
+    nav?.removeEventListener("transitionend", schedule)
     nav = element
-    schedule()
+    // Resolve synchronously so the first paint already uses the correct mode
+    // instead of flashing the default for a frame.
+    update()
+    // A transition's end lands the layout: re-run the decision promptly
+    // instead of waiting for the next resize or mutation.
+    element.addEventListener("transitionend", schedule)
     if (typeof ResizeObserver !== "undefined") {
       sizes = new ResizeObserver(schedule)
       sizes.observe(element)
@@ -141,8 +224,10 @@ export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean })
     onCleanup(() => window.removeEventListener("resize", schedule))
   }
   onCleanup(() => {
+    cancelPendingActivation()
     sizes?.disconnect()
     rows?.disconnect()
+    nav?.removeEventListener("transitionend", schedule)
     nav = undefined
   })
 
