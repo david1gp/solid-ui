@@ -9,6 +9,7 @@ import type {
 } from "#src/demos/modules/modern/ModernSidebarUserMenu.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classArr } from "#ui/utils/classArr.js"
+import "./ModernSettingsPanel.css"
 
 export interface ModernSettingsPanelProps {
   name?: string
@@ -242,16 +243,17 @@ function Swatch(p: { option: ModernSidebarUserMenuOption; selected: boolean; onC
       aria-label={p.option.label}
       title={p.option.label}
       onClick={() => p.onClick()}
-      style={{ "background-color": p.option.color, "outline-color": p.option.color }}
+      style={{ "--modern-swatch": p.option.color, "outline-color": p.option.color }}
       class={classArr(
-        "flex items-center justify-center size-8 rounded-full cursor-pointer text-white", // layout
+        // Rounded square with the same accent gradient + gloss the active nav item gets for this color.
+        "modern-settings-swatch flex items-center justify-center size-8 rounded-lg cursor-pointer", // layout
         "outline-solid outline-offset-2 transition-[outline-width] duration-150 motion-reduce:transition-none", // ring
         // No opacity/filter on hover: it promotes a compositing layer and makes the surrounding text re-rasterize (visible jump).
         p.selected ? "outline-2" : "outline-0 hover:outline-2",
       )}
     >
       <Show when={p.selected}>
-        <Icon path={mdiCheck} class={"size-5 drop-shadow-[0_1px_1px_rgb(0_0_0/0.35)]"} />
+        <Icon path={mdiCheck} class={"size-5"} />
       </Show>
     </button>
   )
