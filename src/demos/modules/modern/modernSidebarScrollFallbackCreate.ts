@@ -1,0 +1,150 @@
+import { onCleanup } from "solid-js"
+import { modernSidebarScrollFallbackResolve } from "#src/demos/modules/modern/modernSidebarScrollFallbackResolve.js"
+
+/** Rows kept visible per scrollable group before the nav falls back to scrolling as a whole. */
+const floorRows = 3
+
+/**
+ * Switches the sidebar nav between list-scroll and fallback mode.
+ *
+ * List mode (no attribute): fixed chrome stays put and only each open
+ * scrollable group's item list scrolls, so there is never more than one
+ * scrollbar. Fallback mode (`data-scroll-fallback` on the nav): the lists
+ * render at full height and the nav scrolls as a whole, as before.
+ *
+ * The decision uses mode-independent heights (fixed chrome plus one floor
+ * per open group that actually shows items: chrome plus about three rows),
+ * so switching modes cannot oscillate. Each open group's floor is written
+ * back as its `min-height`, so several scrollable groups share the remaining
+ * space without ever overflowing the nav. A verify pass forces fallback
+ * while the nav would overflow in list mode.
+ */
+export function modernSidebarScrollFallbackCreate(p: { enabled: () => boolean }): {
+  /** Pass as ref of the nav element. */
+  navRef: (nav: HTMLElement) => void
+} {
+  let nav: HTMLElement | undefined
+  let sizes: ResizeObserver | undefined
+  let rows: MutationObserver | undefined
+  let fallback = true
+  let scheduled = false
+
+  const groups = () => (nav ? Array.from(nav.querySelectorAll(":scope > .modern-sidebar-scroll-group")) : [])
+
+  const apply = (next: boolean, floors: Map<Element, number>) => {
+    fallback = next
+    nav?.toggleAttribute("data-scroll-fallback", next)
+    // The inline floor keeps the CSS minimum aligned with the measured one,
+    // so the mode decision below can never overflow the nav in list mode.
+    for (const group of groups()) {
+      if (!(group instanceof HTMLElement)) continue
+      const floor = floors.get(group)
+      if (next || floor === undefined) group.style.removeProperty("min-height")
+      else group.style.setProperty("min-height", `${floor}px`)
+    }
+  }
+
+  /** Reserved minimum of one open scrollable group; undefined while closed or empty. */
+  const measureGroup = (group: Element): number | undefined => {
+    const list = group.querySelector("[data-scroll-list]")
+    if (!(list instanceof HTMLElement)) return undefined
+    // The items box collapses (aria-hidden) while the drawer is closed.
+    const itemsBox = list.parentElement?.closest("[aria-hidden]")
+    if (itemsBox?.getAttribute("aria-hidden") !== "false") return undefined
+    const rows = list.querySelectorAll("[data-nav-entry]")
+    if (rows.length === 0) return undefined
+    // Invariant under the mode: the group is chrome plus the (possibly
+    // constrained) list in both modes, so the difference is the chrome.
+    // Ceiled: fractional row heights accumulate over many rows, and the
+    // layout's scrollHeight rounds up while rects do not.
+    const chrome = Math.ceil(group.getBoundingClientRect().height - list.getBoundingClientRect().height)
+    const content = Math.ceil(list.firstElementChild?.getBoundingClientRect().height ?? list.scrollHeight)
+    const first = rows[0]?.getBoundingClientRect()
+    const last = rows[Math.min(rows.length, floorRows) - 1]?.getBoundingClientRect()
+    const floorList = first && last && rows.length >= floorRows ? Math.ceil(last.bottom - first.top) : content
+    return chrome + Math.min(content, floorList)
+  }
+
+  const update = () => {
+    scheduled = false
+    if (!nav) return
+    // Rail and other collapsed modes have no scrolling lists: the nav scrolls as a whole.
+    if (!p.enabled()) {
+      apply(true, new Map())
+      return
+    }
+    const style = getComputedStyle(nav)
+    const padding = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom) || 0
+    // Floored with ceiled parts: scrollHeight rounds the true total up, so the
+    // decision must fit the rounded-up need into the rounded-down space.
+    const available = Math.floor(nav.getBoundingClientRect().height - padding)
+    let fixed = 0
+    const floors = new Map<Element, number>()
+    for (const child of nav.children) {
+      if (!(child instanceof HTMLElement)) continue
+      if (child.classList.contains("modern-sidebar-indicator")) continue
+      if (child.classList.contains("modern-sidebar-scroll-group")) {
+        const floor = measureGroup(child)
+        // Closed or empty groups keep their natural height as fixed chrome.
+        if (floor === undefined) fixed += Math.ceil(child.getBoundingClientRect().height)
+        else floors.set(child, floor)
+        continue
+      }
+      fixed += Math.ceil(child.getBoundingClientRect().height)
+    }
+    const next = modernSidebarScrollFallbackResolve({
+      available,
+      fixed,
+      floors: [...floors.values()],
+      current: fallback,
+    })
+    apply(next, floors)
+    // Verify pass: fractional accumulation can still push the rounded-up layout
+    // past the nav edge. Compares content edges directly (no summation), so no
+    // rounding gap applies; the indicator is excluded, it is absolutely
+    // positioned and re-places itself on the mode switch.
+    if (!next) {
+      const navBox = nav.getBoundingClientRect()
+      const contentBottom = navBox.bottom - Number.parseFloat(style.paddingBottom)
+      let maxBottom = 0
+      for (const child of nav.children) {
+        if (!(child instanceof HTMLElement) || child.classList.contains("modern-sidebar-indicator")) continue
+        maxBottom = Math.max(maxBottom, child.getBoundingClientRect().bottom)
+      }
+      if (maxBottom > contentBottom + 1) apply(true, floors)
+    }
+  }
+
+  const schedule = () => {
+    if (scheduled) return
+    scheduled = true
+    requestAnimationFrame(update)
+  }
+
+  const navRef = (element: HTMLElement) => {
+    sizes?.disconnect()
+    rows?.disconnect()
+    nav = element
+    schedule()
+    if (typeof ResizeObserver !== "undefined") {
+      sizes = new ResizeObserver(schedule)
+      sizes.observe(element)
+    }
+    if (typeof MutationObserver !== "undefined") {
+      rows = new MutationObserver(schedule)
+      rows.observe(element, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-hidden"] })
+    }
+  }
+
+  if (typeof window !== "undefined") {
+    window.addEventListener("resize", schedule)
+    onCleanup(() => window.removeEventListener("resize", schedule))
+  }
+  onCleanup(() => {
+    sizes?.disconnect()
+    rows?.disconnect()
+    nav = undefined
+  })
+
+  return { navRef }
+}

@@ -100,6 +100,52 @@
   box-shadow: none;
 }
 
+/* ---------- Modern look: scrollable group list ---------- */
+
+/* List-scroll mode (default): fixed chrome stays put while only each open group's
+   item list scrolls. The nav never overflows, so there is exactly one scrollbar.
+   modernSidebarScrollFallbackCreate toggles data-scroll-fallback for low heights. */
+.modern-sidebar-entries:not([data-scroll-fallback]) {
+  overflow-y: hidden;
+}
+
+.modern-sidebar-scroll-list {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.28) transparent;
+  overscroll-behavior: contain;
+}
+
+.dark .modern-sidebar-scroll-list {
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+/* Soft edge fades, toggled per scroll direction by modernSidebarScrollFadeCreate. */
+.modern-sidebar-scroll-list[data-scroll-top] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px);
+  mask-image: linear-gradient(to bottom, transparent, black 16px);
+}
+
+.modern-sidebar-scroll-list[data-scroll-bottom] {
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
+
+.modern-sidebar-scroll-list[data-scroll-top][data-scroll-bottom] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);
+}
+
+/* Fallback mode: every list renders at full height and only the nav scrolls. */
+.modern-sidebar-entries[data-scroll-fallback] .modern-sidebar-scroll-list {
+  overflow-y: visible;
+  flex: none;
+}
+
+.modern-sidebar-entries[data-scroll-fallback] .modern-sidebar-scroll-group {
+  min-height: 0;
+  flex: none;
+}
+
 /* ---------- Modern look: rail flyout docked to its tile ---------- */
 /* The open rail tile becomes a tab of the flyout: same glass surface and border, open towards
    the flyout. The flyout (offset 0) squares its docking corner and hides its left border along

@@ -28,6 +28,8 @@ import { modernPopoverSurfaceClass } from "#src/demos/modules/modern/modernPopov
 import { modernSidebarFilterGroups } from "#src/demos/modules/modern/modernSidebarFilterGroups.js"
 import { modernSidebarIndicatorCreate } from "#src/demos/modules/modern/modernSidebarIndicatorCreate.js"
 import { modernSidebarNavButtonClass } from "#src/demos/modules/modern/modernSidebarNavButtonClass.js"
+import { modernSidebarScrollFadeCreate } from "#src/demos/modules/modern/modernSidebarScrollFadeCreate.js"
+import { modernSidebarScrollFallbackCreate } from "#src/demos/modules/modern/modernSidebarScrollFallbackCreate.js"
 import { ttt } from "#ui/i18n/ttt.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
@@ -82,6 +84,8 @@ export function ModernSidebar(p: ModernSidebarProps) {
   const isOpen = () => !p.collapsed.get()
   const menu = modernFlyoutStateCreate()
   const indicator = modernSidebarIndicatorCreate()
+  // Explicit list-scroll vs nav-scroll mode; the rail always scrolls as a whole.
+  const scrollFallback = modernSidebarScrollFallbackCreate({ enabled: isOpen })
   const [accountTrigger, setAccountTrigger] = createSignal<HTMLElement>()
   // Drawer state keyed by group id/label, so it survives `groups` being re-created on every update.
   const [drawerState, setDrawerState] = createSignal<Record<string, boolean>>({})
@@ -215,7 +219,10 @@ export function ModernSidebar(p: ModernSidebarProps) {
       </Show>
       <nav
         tabindex={-1}
-        ref={indicator.containerRef}
+        ref={(element) => {
+          indicator.containerRef(element)
+          scrollFallback.navRef(element)
+        }}
         data-indicator-ready={indicator.ready() ? "" : undefined}
         class={classArr(
           "modern-sidebar-entries relative flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden pl-2 pr-[7px] py-2",
@@ -242,9 +249,31 @@ export function ModernSidebar(p: ModernSidebarProps) {
             const railGroupVisible = () => !isOpen() && !!group().collapsible && !drawerOpen()
             const labelClass =
               "px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-slate-300/75 whitespace-nowrap"
+            // A scrollable group stretches in expanded mode: fixed header, scrolling item
+            // list, fixed add row. Collapsed drawers and the icon rail render as normal groups.
+            const scrollableActive = () => isOpen() && !!group().scrollable
+            const listFade = modernSidebarScrollFadeCreate()
             return (
-              <Collapsible open={isOpen() || group().items.length > 0 || !!group().addItem}>
-                <div class={"flex flex-col gap-0.5 pb-4"}>
+              <Collapsible
+                open={isOpen() || group().items.length > 0 || !!group().addItem}
+                class={
+                  scrollableActive()
+                    ? // The floor (as min-height) only applies to open groups that show
+                      // items; the fallback helper writes the measured value back.
+                      itemsVisible() && group().items.length > 0
+                      ? // min-h-0: the group is a nav flex item and must shrink to its
+                        // share; the floor arrives as inline min-height from the helper.
+                        "modern-sidebar-scroll-group min-h-0 flex-1"
+                      : "shrink-0"
+                    : "shrink-0"
+                }
+                contentClass={scrollableActive() ? "flex min-h-0 flex-1 flex-col" : undefined}
+              >
+                <div
+                  class={
+                    scrollableActive() ? "flex min-h-0 flex-1 flex-col gap-0.5 pb-4" : "flex flex-col gap-0.5 pb-4"
+                  }
+                >
                   <Show when={group().separator}>
                     <hr class={"mx-2 -mt-1 mb-3 border-t border-neutral-800/40 dark:border-slate-200/45"} />
                   </Show>
@@ -263,18 +292,64 @@ export function ModernSidebar(p: ModernSidebarProps) {
                       <RailGroupButton group={group()} accentColor={p.accentColor} />
                     </Collapsible>
                   </Show>
-                  <Collapsible open={itemsVisible()}>
+                  <Collapsible
+                    open={itemsVisible()}
+                    class={scrollableActive() && itemsVisible() ? "min-h-0 flex-1" : undefined}
+                    contentClass={scrollableActive() ? "flex min-h-0 flex-1 flex-col" : undefined}
+                  >
                     <Show when={itemsMounted() || itemsVisible()}>
-                      <div class={"flex flex-col gap-0.5"}>
-                        <GroupItems
-                          group={group()}
-                          accentColor={p.accentColor}
-                          showLabels={isOpen()}
-                          labelClass={fade()}
-                        />
-                      </div>
+                      <Show
+                        when={scrollableActive()}
+                        fallback={
+                          <div class={"flex flex-col gap-0.5"}>
+                            <GroupItems
+                              group={group()}
+                              accentColor={p.accentColor}
+                              showLabels={isOpen()}
+                              labelClass={fade()}
+                            />
+                          </div>
+                        }
+                      >
+                        <div
+                          ref={listFade.scrollerRef}
+                          onScroll={listFade.handleScroll}
+                          data-scroll-list={""}
+                          class={
+                            "modern-sidebar-scroll-list flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
+                          }
+                        >
+                          <GroupItems
+                            group={group()}
+                            accentColor={p.accentColor}
+                            showLabels={isOpen()}
+                            showAddItem={false}
+                            labelClass={fade()}
+                          />
+                        </div>
+                      </Show>
                     </Show>
                   </Collapsible>
+                  <Show when={scrollableActive()}>
+                    <Collapsible open={itemsVisible()}>
+                      <Show when={group().addItem}>
+                        {(add) => (
+                          <button
+                            type={"button"}
+                            onClick={() => add().onAdd()}
+                            data-nav-add={""}
+                            class={classArr(
+                              modernSidebarNavButtonClass,
+                              "shrink-0 text-neutral-500 dark:text-slate-400",
+                            )}
+                          >
+                            <Icon path={add().icon ?? mdiPlus} class={"size-4"} />
+                            <span class={"truncate whitespace-nowrap"}>{add().label}</span>
+                          </button>
+                        )}
+                      </Show>
+                    </Collapsible>
+                  </Show>
                 </div>
               </Collapsible>
             )
@@ -283,7 +358,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
         <Show when={!isSearching() && p.addGroup}>
           {(add) => (
             <>
-              <Collapsible open={isOpen()}>
+              <Collapsible open={isOpen()} class={"shrink-0"}>
                 <button
                   type={"button"}
                   data-nav-add-group={""}
@@ -300,7 +375,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
                   <span class={"truncate"}>{add().label ?? ttt("New category")}</span>
                 </button>
               </Collapsible>
-              <Collapsible open={!isOpen()}>
+              <Collapsible open={!isOpen()} class={"shrink-0"}>
                 <button
                   type={"button"}
                   onClick={() => {
@@ -1051,6 +1126,8 @@ function GroupItems(p: {
   group: ModernSidebarNavGroup
   accentColor?: string
   showLabels: boolean
+  /** Hide the add row, e.g. when it stays fixed below a scrolling list. Defaults to true. */
+  showAddItem?: boolean
   labelClass?: string
   onSelect?: () => void
   onEditStart?: () => void
@@ -1133,7 +1210,7 @@ function GroupItems(p: {
           />
         )}
       </For>
-      <Show when={p.showLabels && p.group.addItem}>
+      <Show when={p.showAddItem !== false && p.showLabels && p.group.addItem}>
         {(add) => (
           <button
             type={"button"}
@@ -1287,20 +1364,23 @@ function SearchField(p: {
 }
 
 /** Animates its child's height to/from 0 via the grid-rows 0fr/1fr trick. */
-function Collapsible(p: { open: boolean; children: JSXElement }) {
+function Collapsible(p: { open: boolean; class?: string; contentClass?: string; children: JSXElement }) {
   return (
     <div
       class={classArr(
         "grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0", // layout
         "transition-[grid-template-rows,opacity]",
         motion,
+        p.class,
       )}
       aria-hidden={p.open ? "false" : "true"}
       inert={!p.open}
     >
       {/* -mx-2 px-2 + clip margin: let the active entry's outer glow spill past the clip box instead of being cut.
           overflow-clip is no scroll container, so min-w-0 must be explicit or wide content (search field) stretches the column. */}
-      <div class={"min-w-0 min-h-0 overflow-clip [overflow-clip-margin:12px] -mx-2 px-2"}>{p.children}</div>
+      <div class={classArr("min-w-0 min-h-0 overflow-clip [overflow-clip-margin:12px] -mx-2 px-2", p.contentClass)}>
+        {p.children}
+      </div>
     </div>
   )
 }
