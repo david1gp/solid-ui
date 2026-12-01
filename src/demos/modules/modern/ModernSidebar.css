@@ -52,6 +52,54 @@
   box-shadow: 0 0 10px var(--modern-accent);
 }
 
+/* ---------- Modern look: sliding active indicator ---------- */
+
+/* Absolutely positioned by modernSidebarIndicatorCreate (transform + width/height);
+   sits behind the entries and carries the active gradient while the entry itself
+   goes transparent (gated by data-indicator-ready on the container). */
+.modern-sidebar-indicator {
+  --modern-accent: var(--modern-sidebar-accent, #8b5cf6);
+  --modern-active-from: color-mix(in oklab, var(--modern-accent) 88%, black);
+  --modern-active-to: color-mix(in oklab, oklch(from var(--modern-accent) l c calc(h + 40)) 88%, black);
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid color-mix(in oklab, var(--modern-accent) 70%, #fff);
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%),
+    linear-gradient(120deg, var(--modern-active-from), var(--modern-active-to));
+  box-shadow:
+    0 8px 22px -6px color-mix(in oklab, var(--modern-accent) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08);
+  pointer-events: none;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark .modern-sidebar-indicator {
+  border-color: color-mix(in oklab, var(--modern-accent) 60%, #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-sidebar-indicator {
+    transition: none;
+  }
+}
+
+/* The indicator carries background/border/shadow; the entry keeps ink, badge/progress
+   contrast and the ::before marker. Flyout-open tiles keep their docked tab look. */
+.modern-sidebar-entries[data-indicator-ready]
+  .modern-sidebar-entry:is([aria-current="page"], [data-active]):not([data-flyout-open]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
 /* ---------- Modern look: rail flyout docked to its tile ---------- */
 /* The open rail tile becomes a tab of the flyout: same glass surface and border, open towards
    the flyout. The flyout (offset 0) squares its docking corner and hides its left border along

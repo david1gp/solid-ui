@@ -26,6 +26,7 @@ import { modernFlyoutStateCreate } from "#src/demos/modules/modern/modernFlyoutS
 import { modernGlassSurfaceClass } from "#src/demos/modules/modern/modernGlassSurfaceClass.js"
 import { modernPopoverSurfaceClass } from "#src/demos/modules/modern/modernPopoverSurfaceClass.js"
 import { modernSidebarFilterGroups } from "#src/demos/modules/modern/modernSidebarFilterGroups.js"
+import { modernSidebarIndicatorCreate } from "#src/demos/modules/modern/modernSidebarIndicatorCreate.js"
 import { modernSidebarNavButtonClass } from "#src/demos/modules/modern/modernSidebarNavButtonClass.js"
 import { ttt } from "#ui/i18n/ttt.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
@@ -80,6 +81,7 @@ const accentStyle = (accentColor: string | undefined) =>
 export function ModernSidebar(p: ModernSidebarProps) {
   const isOpen = () => !p.collapsed.get()
   const menu = modernFlyoutStateCreate()
+  const indicator = modernSidebarIndicatorCreate()
   const [accountTrigger, setAccountTrigger] = createSignal<HTMLElement>()
   // Drawer state keyed by group id/label, so it survives `groups` being re-created on every update.
   const [drawerState, setDrawerState] = createSignal<Record<string, boolean>>({})
@@ -213,12 +215,15 @@ export function ModernSidebar(p: ModernSidebarProps) {
       </Show>
       <nav
         tabindex={-1}
+        ref={indicator.containerRef}
+        data-indicator-ready={indicator.ready() ? "" : undefined}
         class={classArr(
-          "flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden pl-2 pr-[7px] py-2",
+          "modern-sidebar-entries relative flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden pl-2 pr-[7px] py-2",
           // A classic scrollbar would eat into the 48px icon rail and cover the icons; the rail still scrolls.
           !isOpen() && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
       >
+        <div aria-hidden="true" class="modern-sidebar-indicator" style={indicator.style()} />
         <Show when={isSearching() && groups().length === 0}>
           <p class={"px-2 py-1 text-sm text-muted-foreground whitespace-nowrap"}>{ttt("No results")}</p>
         </Show>
@@ -1162,6 +1167,7 @@ function RailGroupButton(p: { group: ModernSidebarNavGroup; accentColor?: string
         onClick={flyout.onTriggerClick}
         title={p.group.label}
         aria-label={p.group.label}
+        data-nav-entry={""}
         data-active={hasActive() ? "" : undefined}
         // Not while closing: the tile fades back in sync with the flyout's exit animation.
         data-flyout-open={flyout.open() && !flyout.closing() ? "" : undefined}
