@@ -268,7 +268,9 @@ function Tile(p: { option: ModernSidebarUserMenuOption; selected: boolean; onCli
     >
       <span
         class={classArr(
-          "flex items-center justify-center w-full aspect-[4/3] max-h-28 rounded-xl p-1 transition-colors", // layout
+          // min-h-0 + overflow-hidden: keep 4:3 in narrow drawers; otherwise the mockup's content height
+          // overrides aspect-ratio and the tiles end up with different heights.
+          "flex items-center justify-center w-full aspect-[4/3] min-h-0 max-h-28 overflow-hidden rounded-xl p-1 transition-colors", // layout
           "border-2", // frame
           p.selected
             ? "border-neutral-900 bg-white dark:border-white/80 dark:bg-white/10 shadow-sm"
@@ -348,7 +350,7 @@ function Window(p: { dark: boolean }) {
   return (
     <span
       class={classArr(
-        "flex flex-col size-full gap-1.5 p-1.5 border rounded-lg",
+        "flex flex-col size-full gap-1 p-1 border rounded-lg",
         p.dark ? "bg-neutral-900 border-neutral-700" : "bg-neutral-100 border-neutral-200",
       )}
     >
@@ -357,9 +359,9 @@ function Window(p: { dark: boolean }) {
         <span class={classArr("size-1 rounded-full", dot())} />
         <span class={classArr("size-1 rounded-full", dot())} />
       </span>
-      <span class={"flex flex-1 items-center gap-1.5"}>
+      <span class={"flex flex-1 min-h-0 items-center gap-1.5"}>
         <span class={classArr("aspect-square h-[70%] rounded-full", p.dark ? "bg-neutral-700" : "bg-neutral-300")} />
-        <span class={"flex flex-1 flex-col gap-1"}>
+        <span class={"flex flex-1 h-[70%] min-h-4 flex-col justify-between"}>
           <span class={classArr("h-1 w-1/2 rounded-full", line())} />
           <span class={classArr("h-1 w-full rounded-full", line())} />
           <span class={classArr("h-1 w-3/4 rounded-full", line())} />
