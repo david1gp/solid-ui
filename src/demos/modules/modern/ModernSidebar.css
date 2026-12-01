@@ -135,10 +135,14 @@
   mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);
 }
 
-/* Fallback mode: every list renders at full height and only the nav scrolls. */
+/* Fallback mode: every list renders at full height and only the nav scrolls.
+   Both axes must read visible: with overflow-x hidden, a lone overflow-y
+   visible computes back to auto, keeping the list a scroll container whose
+   overscroll-behavior contain then swallows every wheel event. */
 .modern-sidebar-entries[data-scroll-fallback] .modern-sidebar-scroll-list {
-  overflow-y: visible;
+  overflow: visible;
   flex: none;
+  overscroll-behavior: auto;
 }
 
 .modern-sidebar-entries[data-scroll-fallback] .modern-sidebar-scroll-group {
