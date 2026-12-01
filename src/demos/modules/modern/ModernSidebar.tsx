@@ -301,8 +301,13 @@ export function ModernSidebar(p: ModernSidebarProps) {
       </nav>
 
       <Show when={p.userName || p.userInitials || p.userAvatar || p.userImageUrl}>
-        {/* px-1 + button p-1 = 8px inset: centers the 32px avatar in the 48px rail, aligned with the toggle button */}
-        <div class={"border-t border-neutral-200/80 dark:border-white/[0.08] px-1 py-1.5"}>
+        {/* Expanded: px-1 + button p-1. Rail: no footer padding; see UserButton for the 8px avatar inset. */}
+        <div
+          class={classArr(
+            "modern-sidebar-footer border-t border-neutral-200/80 dark:border-white/[0.08]",
+            isOpen() ? "px-1 py-1.5" : "px-0 py-1",
+          )}
+        >
           <Show
             when={userMenu()}
             fallback={
@@ -781,7 +786,7 @@ function NavItemButton(p: NavItemButtonProps) {
                 aria-hidden="true"
                 class={classArr(
                   p.title
-                    ? "absolute top-1 right-1 size-2 rounded-full"
+                    ? "modern-sidebar-badge-dot absolute top-1 right-1 size-2 rounded-full"
                     : classArr(
                         "modern-sidebar-badge shrink-0 rounded-full px-1.5 text-xs font-semibold",
                         progress() === undefined ? "ml-auto" : "ml-1",
@@ -1302,7 +1307,9 @@ function UserButton(p: UserButtonProps) {
         if (typeof rest.onClick === "function") rest.onClick(e)
       }}
       class={classArr(
-        "flex items-center gap-2 w-full rounded-lg p-1 cursor-pointer text-sm text-left", // layout
+        "flex items-center gap-2 w-full rounded-lg cursor-pointer text-sm text-left", // layout
+        // Rail: 4px card margin + 1px border + 3px padding = 8px inset, centering the 32px avatar in 48px.
+        p.isOpen ? "p-1" : "p-[3px]",
         "font-medium text-neutral-950 dark:text-slate-100", // text
         "hover:bg-violet-500/5 dark:hover:bg-white/[0.06] data-expanded:bg-violet-500/5 dark:data-expanded:bg-white/[0.06]", // hover
       )}
