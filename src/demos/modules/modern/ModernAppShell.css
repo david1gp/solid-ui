@@ -252,11 +252,16 @@
     visibility: visible;
     transform: translateX(0);
   }
+  /* Takes the place of the hidden rail toggle: same 32px tile, 8px radius and position inside the
+     h-11 px-2 header row (6px from the top, 8px from the right), so it lines up with the content below. */
   .modern-shell-drawer-close {
     position: absolute;
     z-index: 20;
-    top: 4px;
-    right: 4px;
+    top: 6px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
   }
   .modern-shell-dock .modern-shell-rail {
     width: min(85vw, 320px);
