@@ -2,7 +2,7 @@ import { onCleanup } from "solid-js"
 import { modernSidebarScrollFallbackResolve } from "#src/demos/modules/modern/modernSidebarScrollFallbackResolve.js"
 
 /** Rows kept visible per scrollable group before the nav falls back to scrolling as a whole. */
-const floorRows = 3
+const floorRows = 2
 
 /**
  * Switches the sidebar nav between list-scroll and fallback mode.
@@ -13,7 +13,7 @@ const floorRows = 3
  * render at full height and the nav scrolls as a whole, as before.
  *
  * The decision uses mode-independent heights (fixed chrome plus one floor
- * per open group that actually shows items: chrome plus about three rows),
+ * per open group that actually shows items: chrome plus about two rows),
  * so switching modes cannot oscillate. Each open group's floor is written
  * back as its `min-height`, so several scrollable groups share the remaining
  * space without ever overflowing the nav. A verify pass forces fallback

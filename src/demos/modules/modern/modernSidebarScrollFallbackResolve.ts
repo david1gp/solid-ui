@@ -3,7 +3,7 @@
  *
  * The caller measures mode-independent heights: `fixed` is the total height of
  * all non-scrollable nav children, `floors` holds one reserved minimum per open
- * scrollable group that actually shows items (fixed chrome plus about three
+ * scrollable group that actually shows items (fixed chrome plus about two
  * rows), and `available` is the nav's content-box height. Empty or collapsed
  * groups reserve no floor; their chrome stays inside `fixed`.
  */

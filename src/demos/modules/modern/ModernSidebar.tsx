@@ -163,7 +163,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
       />
 
       <Show when={p.searchable !== false}>
-        <div data-modern-sidebar-search="" class={"pl-2 pr-[7px] pt-1"}>
+        <div data-modern-sidebar-search="" class={"pl-2 pr-[7px]"}>
           <Collapsible open={isOpen()}>
             <SearchField
               ref={(el) => {
@@ -196,7 +196,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
         }}
         data-indicator-ready={indicator.ready() ? "" : undefined}
         class={classArr(
-          "modern-sidebar-entries relative flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden pl-2 pr-[7px] py-2",
+          "modern-sidebar-entries relative flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden pl-2 pr-[7px] py-1",
           // A classic scrollbar would eat into the 48px icon rail and cover the icons; the rail still scrolls.
           !isOpen() && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
@@ -242,7 +242,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
               >
                 <div
                   class={
-                    scrollableActive() ? "flex min-h-0 flex-1 flex-col gap-0.5 pb-4" : "flex flex-col gap-0.5 pb-4"
+                    scrollableActive() ? "flex min-h-0 flex-1 flex-col gap-0.5 pb-2" : "flex flex-col gap-0.5 pb-2"
                   }
                 >
                   <Show when={group().separator}>
@@ -370,7 +370,7 @@ export function ModernSidebar(p: ModernSidebarProps) {
         <div
           class={classArr(
             "modern-sidebar-footer border-t border-neutral-200/80 dark:border-white/[0.08]",
-            isOpen() ? "px-1 py-1.5" : "px-0 py-1",
+            isOpen() ? "px-1 py-1" : "px-0 py-1",
           )}
         >
           <Show

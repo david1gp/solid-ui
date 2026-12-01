@@ -16,7 +16,7 @@ export function ModernAreaSwitcher(p: {
   const flyout = modernAreaSwitcherStateCreate()
   return (
     <Show when={p.areas.length >= 2}>
-      <div class="px-2 pt-1">
+      <div class="px-2">
         <Show
           when={!p.collapsed && (p.areas.length <= 3 || p.mobile)}
           fallback={
