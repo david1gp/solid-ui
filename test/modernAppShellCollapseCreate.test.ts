@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
-import { demoSidebarModernMobileCollapseCreate } from "../src/demos/modules/modern/demoSidebarModernMobileCollapseCreate.js"
+import { modernAppShellCollapseCreate } from "../src/demos/modules/modern/modernAppShellCollapseCreate.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
 test("mobile settings restores only a sidebar collapsed automatically", () => {
@@ -9,7 +9,7 @@ test("mobile settings restores only a sidebar collapsed automatically", () => {
   Object.defineProperty(globalThis, "window", { configurable: true, value: { matchMedia: () => media } })
   const { automaticMotion, collapsed, settings, dispose } = createRoot((dispose) => {
     const settings = createSignalObject(false)
-    return { settings, ...demoSidebarModernMobileCollapseCreate(settings), dispose }
+    return { settings, ...modernAppShellCollapseCreate(settings), dispose }
   })
   try {
     flush()
@@ -52,7 +52,7 @@ test("expanding the sidebar on desktop leaves settings open", () => {
   Object.defineProperty(globalThis, "window", { configurable: true, value: { matchMedia: () => media } })
   const { collapsed, settings, dispose } = createRoot((dispose) => {
     const settings = createSignalObject(false)
-    return { settings, ...demoSidebarModernMobileCollapseCreate(settings), dispose }
+    return { settings, ...modernAppShellCollapseCreate(settings), dispose }
   })
   try {
     flush()

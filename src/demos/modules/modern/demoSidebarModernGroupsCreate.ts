@@ -40,6 +40,8 @@ export function demoSidebarModernGroupsCreate(p: {
         id,
         icon: p.projectIcon,
         label,
+        badge: id === "project-1" ? "Aktiv" : undefined,
+        progress: id === "project-1" ? 65 : undefined,
         get isActive() {
           return isSelected(id)
         },
@@ -81,6 +83,9 @@ export function demoSidebarModernGroupsCreate(p: {
     items: [
       ...p.entries.map((entry) => ({
         ...entry,
+        badge: entry.label === "Protokolle" ? 3 : entry.label === "Projekte" ? 5 : undefined,
+        badgeTone: entry.label === "Protokolle" ? ("alert" as const) : ("accent" as const),
+        progress: entry.label === "ISO 27001" ? 68 : undefined,
         get isActive() {
           return isSelected(entry.label)
         },
@@ -95,6 +100,7 @@ export function demoSidebarModernGroupsCreate(p: {
         onClick: () => p.settingsOpen.set(!p.settingsOpen.get()),
       },
       {
+        id: p.settingsPageKey,
         icon: p.settingsIcon,
         label: `${p.settingsLabel} 4+`,
         get isActive() {

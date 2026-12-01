@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
-import { demoSidebarModernMobileCollapseCreate } from "../src/demos/modules/modern/demoSidebarModernMobileCollapseCreate.js"
+import { modernAppShellCollapseCreate } from "../src/demos/modules/modern/modernAppShellCollapseCreate.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
 test("manual rail collapse is restored in a new sidebar instance", () => {
@@ -21,7 +21,7 @@ test("manual rail collapse is restored in a new sidebar instance", () => {
     value: { matchMedia: () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }) },
   })
   const make = () =>
-    createRoot((dispose) => ({ ...demoSidebarModernMobileCollapseCreate(createSignalObject(false)), dispose }))
+    createRoot((dispose) => ({ ...modernAppShellCollapseCreate(createSignalObject(false), "test-sidebar"), dispose }))
   try {
     const first = make()
     flush()
@@ -32,6 +32,13 @@ test("manual rail collapse is restored in a new sidebar instance", () => {
     flush()
     expect(second.collapsed.get()).toBe(true)
     second.dispose()
+    value = null
+    const transient = createRoot((dispose) => ({ ...modernAppShellCollapseCreate(createSignalObject(false)), dispose }))
+    flush()
+    transient.collapsed.set(true)
+    flush()
+    expect(value).toBeNull()
+    transient.dispose()
   } finally {
     if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow)
     else Reflect.deleteProperty(globalThis, "window")

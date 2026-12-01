@@ -2,7 +2,7 @@ import { createEffect, onSettled, untrack } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 
 /** Keep the mobile settings panel usable without overriding a manually collapsed sidebar. */
-export function demoSidebarModernMobileCollapseCreate(settingsOpen: SignalObject<boolean>) {
+export function modernAppShellCollapseCreate(settingsOpen: SignalObject<boolean>, storageKey?: string) {
   const collapsed = createSignalObject(false)
   const mobile = createSignalObject(false)
   const automaticMotion = createSignalObject(false)
@@ -10,7 +10,7 @@ export function demoSidebarModernMobileCollapseCreate(settingsOpen: SignalObject
 
   onSettled(() => {
     try {
-      collapsed.set(localStorage.getItem("demo-sidebar-modern-collapsed") === "true")
+      if (storageKey) collapsed.set(localStorage.getItem(storageKey) === "true")
     } catch {
       // Storage can be unavailable in private browsing.
     }
@@ -50,7 +50,7 @@ export function demoSidebarModernMobileCollapseCreate(settingsOpen: SignalObject
         if (!value && mobile.get() && settingsOpen.get()) settingsOpen.set(false)
         collapsed.set(value)
         try {
-          localStorage.setItem("demo-sidebar-modern-collapsed", String(value))
+          if (storageKey) localStorage.setItem(storageKey, String(value))
         } catch {
           // The rail remains usable without storage.
         }

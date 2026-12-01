@@ -2,10 +2,6 @@ import { mdiAccountCogOutline } from "@adaptive-ds/mdi/mdiAccountCogOutline.js"
 import { mdiAccountGroup } from "@adaptive-ds/mdi/mdiAccountGroup.js"
 import { mdiBrightnessAuto } from "@adaptive-ds/mdi/mdiBrightnessAuto.js"
 import { mdiCameraOutline } from "@adaptive-ds/mdi/mdiCameraOutline.js"
-import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
-import { mdiDotsHorizontal } from "@adaptive-ds/mdi/mdiDotsHorizontal.js"
-import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
-import { mdiMenu } from "@adaptive-ds/mdi/mdiMenu.js"
 import { mdiCardAccountDetailsOutline } from "@adaptive-ds/mdi/mdiCardAccountDetailsOutline.js"
 import { mdiCellphone } from "@adaptive-ds/mdi/mdiCellphone.js"
 import { mdiClipboardTextOutline } from "@adaptive-ds/mdi/mdiClipboardTextOutline.js"
@@ -13,6 +9,7 @@ import { mdiCogOutline } from "@adaptive-ds/mdi/mdiCogOutline.js"
 import { mdiFileDocumentOutline } from "@adaptive-ds/mdi/mdiFileDocumentOutline.js"
 import { mdiFolderMultipleOutline } from "@adaptive-ds/mdi/mdiFolderMultipleOutline.js"
 import { mdiFolderOutline } from "@adaptive-ds/mdi/mdiFolderOutline.js"
+import { mdiFolderPlusOutline } from "@adaptive-ds/mdi/mdiFolderPlusOutline.js"
 import { mdiFormatSize } from "@adaptive-ds/mdi/mdiFormatSize.js"
 import { mdiLaptop } from "@adaptive-ds/mdi/mdiLaptop.js"
 import { mdiLockReset } from "@adaptive-ds/mdi/mdiLockReset.js"
@@ -24,10 +21,10 @@ import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
 import { createRoot, For, type Element as JSXElement, Match, onSettled, Show, Switch } from "solid-js"
+import { ModernAppShell } from "#src/demos/modules/modern/ModernAppShell.jsx"
 import { ModernSettingsNav } from "#src/demos/modules/modern/ModernSettingsNav.jsx"
 import { ModernSettingsPanel } from "#src/demos/modules/modern/ModernSettingsPanel.jsx"
 import { ModernSettingsSidebar } from "#src/demos/modules/modern/ModernSettingsSidebar.jsx"
-import { ModernSidebar } from "#src/demos/modules/modern/ModernSidebar.jsx"
 import { ModernSidebarCssAvatar } from "#src/demos/modules/modern/ModernSidebarCssAvatar.jsx"
 import { ModernSidebarCssBanner } from "#src/demos/modules/modern/ModernSidebarCssBanner.jsx"
 import type { ModernSidebarUserMenuSection } from "#src/demos/modules/modern/ModernSidebarUserMenu.jsx"
@@ -45,11 +42,7 @@ import {
   type DemoSidebarModernProject,
   demoSidebarModernGroupsCreate,
 } from "./modern/demoSidebarModernGroupsCreate.js"
-import { demoSidebarModernMobileCollapseCreate } from "./modern/demoSidebarModernMobileCollapseCreate.js"
-import { demoSidebarModernDrawerCreate } from "./modern/demoSidebarModernDrawerCreate.js"
-import { demoSidebarModernNavigationCreate } from "./modern/demoSidebarModernNavigationCreate.js"
 import "./modern/DemoSidebarModern.css"
-import "./modern/DemoSidebarModernMobile.css"
 
 const entries = [
   { icon: mdiFolderMultipleOutline, label: "Projekte" },
@@ -88,14 +81,6 @@ export function DemoSidebarModern() {
   // Fullscreen demo has no nav ThemeButton, so load the stored theme here for the tiles' selection.
   onSettled(themeInit)
   const settingsOpen = createSignalObject(false)
-  const { automaticMotion, collapsed } = demoSidebarModernMobileCollapseCreate(settingsOpen)
-  const drawer = demoSidebarModernDrawerCreate()
-  const sidebarCollapsed = {
-    get: () => (drawer.mobile() ? false : collapsed.get()),
-    set: (value: boolean) => {
-      if (!drawer.mobile()) collapsed.set(value)
-    },
-  }
   // The modern look is designed around violet; all accent colors stay selectable.
   const accentColor = createSignalObject(accentColors.find((c) => c.label === "Lila")!.color)
   const language = createSignalObject("DE")
@@ -281,10 +266,9 @@ export function DemoSidebarModern() {
       })),
     },
   ]
-  const { active, setActive } = demoSidebarModernNavigationCreate(
-    entries.map((entry) => entry.label),
-    settingsPageKey,
-  )
+  const activeSignal = createSignalObject(entries[0]!.label)
+  const active = activeSignal.get
+  const setActive = activeSignal.set
   const undoToast = (title: string, undo: () => void) => {
     // The toast content is created in an event handler, so give it an owner and dispose it with the toast.
     let disposeToast = () => {}
@@ -380,101 +364,61 @@ export function DemoSidebarModern() {
     deleteCategory,
   })
   return (
-    <div
+    <ModernAppShell
+      class="demo-sidebar-modern-page"
       style={{ "--modern-sidebar-accent": accentColor.get(), ...appFontScaleStyle(fontScale.get()) }}
-      class={
-        "demo-sidebar-modern-page relative isolate flex h-dvh w-full shrink-0 overflow-clip text-neutral-950 dark:text-slate-100"
-      }
-      data-viewport-shell
-    >
-      {/* Placeholder backdrop: abstract shapes with crisp edges so the sidebar glass visibly blurs them. */}
-      <div aria-hidden="true" class={"demo-sidebar-modern-shapes"}>
-        <span class={"demo-sidebar-modern-shape-violet"} />
-        <span class={"demo-sidebar-modern-shape-amber"} />
-        <span class={"demo-sidebar-modern-shape-teal"} />
-        <span class={"demo-sidebar-modern-shape-magenta"} />
-        <span class={"demo-sidebar-modern-shape-cyan"} />
-      </div>
-      <header class={"demo-modern-mobile-header"}>
-        <span class={"flex items-center gap-2 text-lg font-bold"}>
-          <span
-            aria-hidden={"true"}
-            class={
-              "flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--modern-sidebar-accent)] shadow-[0_0_12px_-2px_var(--modern-sidebar-accent)]"
-            }
-          >
-            C
-          </span>
-          <span>
-            Atlas<span class={"text-[var(--modern-sidebar-accent)]"}>.</span>
-          </span>
+      settingsOpen={settingsOpen}
+      persistKey="demo-sidebar-modern-collapsed"
+      routing="hash"
+      active={active()}
+      onChange={setActive}
+      groups={groups()}
+      bottomNav={entries.slice(0, 4).map((entry) => entry.label)}
+      labels={{
+        search: "Suche öffnen",
+        menu: "Menü öffnen",
+        close: "Menü schließen",
+        navigation: "Hauptnavigation",
+        more: "Mehr",
+      }}
+      logo={
+        <span class="flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--modern-sidebar-accent)] shadow-[0_0_12px_-2px_var(--modern-sidebar-accent)]">
+          C
         </span>
-        <div class={"flex items-center gap-2"}>
-          <button type={"button"} aria-label={"Suche öffnen"} onClick={() => drawer.show(true)}>
-            <Icon path={mdiMagnify} class={"size-5"} />
-          </button>
-          <button
-            type={"button"}
-            aria-label={"Menü öffnen"}
-            aria-expanded={drawer.open() ? "true" : "false"}
-            onClick={() => drawer.show()}
-          >
-            <Icon path={mdiMenu} class={"size-5"} />
-          </button>
+      }
+      brand={
+        <>
+          Atlas<span class="text-[var(--modern-sidebar-accent)]">.</span>
+        </>
+      }
+      backdrop={
+        <div aria-hidden="true" class="demo-sidebar-modern-shapes">
+          <span class="demo-sidebar-modern-shape-violet" />
+          <span class="demo-sidebar-modern-shape-amber" />
+          <span class="demo-sidebar-modern-shape-teal" />
+          <span class="demo-sidebar-modern-shape-magenta" />
+          <span class="demo-sidebar-modern-shape-cyan" />
         </div>
-      </header>
-      <Show when={drawer.mobile() && drawer.open()}>
-        <div class={"demo-modern-drawer-backdrop"} onClick={drawer.close} aria-hidden={"true"} />
-      </Show>
-      <div
-        ref={drawer.attach}
-        class={`demo-sidebar-modern-dock relative flex shrink-0 ${drawer.open() ? "demo-modern-drawer-open" : ""}`}
-        role={drawer.mobile() && drawer.open() ? "dialog" : undefined}
-        aria-modal={drawer.mobile() && drawer.open() ? "true" : undefined}
-        aria-label={drawer.mobile() && drawer.open() ? "Navigation" : undefined}
-        inert={drawer.mobile() && !drawer.open()}
-        onClick={(event) => {
-          const entry = (event.target as Element).closest<HTMLElement>("[data-nav-entry]")
-          if (drawer.mobile() && entry && !entry.getAttribute("aria-label")?.includes("1-3")) drawer.close()
-        }}
-      >
-        <button
-          type={"button"}
-          data-drawer-close
-          class={"demo-modern-drawer-close"}
-          aria-label={"Menü schließen"}
-          onClick={drawer.close}
-        >
-          <Icon path={mdiClose} class={"size-5"} />
-        </button>
-        <ModernSidebar
-          class={
-            automaticMotion() ? "demo-sidebar-modern-rail demo-sidebar-modern-rail-auto" : "demo-sidebar-modern-rail"
-          }
-          collapsed={sidebarCollapsed}
-          logo={
-            <span
-              class={
-                "flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--modern-sidebar-accent)] shadow-[0_0_12px_-2px_var(--modern-sidebar-accent)]"
-              }
-            >
-              C
-            </span>
-          }
-          brand={
-            <>
-              Atlas<span class={"text-[var(--modern-sidebar-accent)]"}>.</span>
-            </>
-          }
-          groups={groups()}
-          addGroup={{ label: "Neue Kategorie", onAdd: () => addCategory() }}
-          accentColor={accentColor.get()}
-          userName={fullName()}
-          userInitials={initials()}
-          userAvatar={<ModernSidebarCssAvatar />}
-          onUserClick={() => settingsOpen.set(!settingsOpen.get())}
-        />
-        <ModernSettingsSidebar open={settingsOpen} title={settingsLabel} class={"demo-sidebar-modern-settings"}>
+      }
+      sidebarProps={{
+        addGroup: { label: "Neue Kategorie", onAdd: () => addCategory() },
+        accentColor: accentColor.get(),
+        userName: fullName(),
+        userInitials: initials(),
+        userAvatar: <ModernSidebarCssAvatar />,
+        onUserClick: () => settingsOpen.set(!settingsOpen.get()),
+        quickActions: [
+          { id: "new-category", label: "Kategorie", icon: mdiFolderPlusOutline, onClick: () => addCategory() },
+          {
+            id: "settings",
+            label: "Einstellungen",
+            icon: mdiCogOutline,
+            onClick: () => settingsOpen.set(!settingsOpen.get()),
+          },
+        ],
+      }}
+      sidebarExtra={
+        <ModernSettingsSidebar open={settingsOpen} title={settingsLabel} class={"modern-shell-settings"}>
           <ModernSettingsPanel
             name={fullName()}
             email={email.get()}
@@ -485,323 +429,303 @@ export function DemoSidebarModern() {
             logoutPlacement={"bottom"}
           />
         </ModernSettingsSidebar>
-      </div>
-      <Show when={active() === settingsPageKey}>
-        <ModernSettingsNav
-          class={"demo-modern-settings-nav"}
-          title={settingsLabel}
-          name={fullName()}
-          email={email.get()}
-          userAvatar={<ModernSidebarCssAvatar />}
-          accentColor={accentColor.get()}
-          items={settingsPages.map((page) => ({
-            icon: page.icon,
-            label: page.label,
-            get isActive() {
-              return settingsPage.get() === page.id
-            },
-            onClick: () => settingsPage.set(page.id),
-          }))}
-          logoutLabel={"Abmelden"}
-        />
-      </Show>
-      <nav class={"demo-modern-mobile-tabs"} aria-label={"Hauptnavigation"}>
-        <For each={entries.slice(0, 4)}>
-          {(entry) => (
-            <button
-              type={"button"}
-              aria-current={active() === entry.label && !settingsOpen.get() ? "page" : undefined}
-              onClick={() => {
-                setActive(entry.label)
-                settingsOpen.set(false)
+      }
+      navigationExtra={
+        <Show when={active() === settingsPageKey}>
+          <ModernSettingsNav
+            class={"modern-shell-settings-nav"}
+            title={settingsLabel}
+            name={fullName()}
+            email={email.get()}
+            userAvatar={<ModernSidebarCssAvatar />}
+            accentColor={accentColor.get()}
+            items={settingsPages.map((page) => ({
+              icon: page.icon,
+              label: page.label,
+              get isActive() {
+                return settingsPage.get() === page.id
+              },
+              onClick: () => settingsPage.set(page.id),
+            }))}
+            logoutLabel={"Abmelden"}
+          />
+        </Show>
+      }
+    >
+      <Show
+        when={active() === settingsPageKey}
+        fallback={
+          <>
+            <h1 class={"text-2xl font-semibold mb-6"}>{projectById(active())?.label ?? active()}</h1>
+            <p class={"demo-modern-placeholder text-muted-foreground"}>
+              {projectById(active())
+                ? `Platzhalter für ${projectById(active())?.label}. Doppelklick oder F2 in der Sidebar zum Umbenennen.`
+                : `Noch keine ${active()} vorhanden.`}
+            </p>
+          </>
+        }
+      >
+        <h1 class={"text-2xl font-semibold mb-6"}>{settingsPageLabel()}</h1>
+        <Switch>
+          <Match when={settingsPage.get() === "profile"}>
+            <form
+              class={"flex flex-col gap-3 max-w-2xl"}
+              onSubmit={(e) => {
+                e.preventDefault()
+                saveProfile()
               }}
             >
-              <Icon path={entry.icon} class={"size-5"} />
-              <span class={"text-xs"}>{entry.label === "Protokolle" ? "Protokoll" : entry.label}</span>
-            </button>
-          )}
-        </For>
-        <button type={"button"} aria-label={"Mehr"} onClick={() => drawer.show()}>
-          <Icon path={mdiDotsHorizontal} class={"size-5"} />
-          <span class={"text-xs"}>Mehr</span>
-        </button>
-      </nav>
-      <main class={"demo-modern-main flex-1 min-w-0 p-8 overflow-y-auto"}>
-        <Show
-          when={active() === settingsPageKey}
-          fallback={
-            <>
-              <h1 class={"text-2xl font-semibold mb-6"}>{projectById(active())?.label ?? active()}</h1>
-              <p class={"demo-modern-placeholder text-muted-foreground"}>
-                {projectById(active())
-                  ? `Platzhalter für ${projectById(active())?.label}. Doppelklick oder F2 in der Sidebar zum Umbenennen.`
-                  : `Noch keine ${active()} vorhanden.`}
-              </p>
-            </>
-          }
-        >
-          <h1 class={"text-2xl font-semibold mb-6"}>{settingsPageLabel()}</h1>
-          <Switch>
-            <Match when={settingsPage.get() === "profile"}>
+              <SettingsCard>
+                <div class={"flex items-center gap-4 pb-4 mb-4 border-b border-neutral-200 dark:border-white/10"}>
+                  <div class={"size-16 shrink-0 rounded-full overflow-hidden"}>
+                    <ModernSidebarCssAvatar />
+                  </div>
+                  <div class={"flex flex-col gap-1 min-w-0"}>
+                    <span class={"text-sm font-medium"}>Profilbild</span>
+                    <span class={"text-xs text-neutral-500 dark:text-neutral-400"}>JPG oder PNG, max. 2 MB</span>
+                  </div>
+                  <Button
+                    variant={"outline"}
+                    class={"ml-auto gap-2 text-sm"}
+                    onClick={() => toastAdd({ title: "Bild-Upload ist in der Demo nicht verfügbar", duration: 3000 })}
+                  >
+                    <Icon path={mdiCameraOutline} class={"size-4"} />
+                    Bild ändern
+                  </Button>
+                </div>
+                <div class={"grid gap-4 sm:grid-cols-2"}>
+                  <Field label={"Vorname"} for={"settings-first-name"}>
+                    <Input
+                      id={"settings-first-name"}
+                      autocomplete={"given-name"}
+                      value={firstNameDraft.get()}
+                      onInput={(e) => firstNameDraft.set(e.currentTarget.value)}
+                    />
+                  </Field>
+                  <Field label={"Nachname"} for={"settings-last-name"}>
+                    <Input
+                      id={"settings-last-name"}
+                      autocomplete={"family-name"}
+                      value={lastNameDraft.get()}
+                      onInput={(e) => lastNameDraft.set(e.currentTarget.value)}
+                    />
+                  </Field>
+                  <Field label={"Telefonnummer"} for={"settings-phone"} class={"sm:col-span-2"}>
+                    <Input
+                      id={"settings-phone"}
+                      type={"tel"}
+                      autocomplete={"tel"}
+                      value={phoneDraft.get()}
+                      onInput={(e) => phoneDraft.set(e.currentTarget.value)}
+                    />
+                  </Field>
+                </div>
+              </SettingsCard>
+              <SaveBar dirty={profileDirty()} onDiscard={discardProfile} />
+            </form>
+          </Match>
+          <Match when={settingsPage.get() === "account"}>
+            <div class={"flex flex-col gap-6 max-w-2xl"}>
               <form
-                class={"flex flex-col gap-3 max-w-2xl"}
+                class={"flex flex-col gap-3"}
+                // Own German validation message instead of the browser's (English) native popup.
+                novalidate
                 onSubmit={(e) => {
                   e.preventDefault()
-                  saveProfile()
+                  saveAccount()
                 }}
               >
+                <SectionTitle>Konto</SectionTitle>
                 <SettingsCard>
-                  <div class={"flex items-center gap-4 pb-4 mb-4 border-b border-neutral-200 dark:border-white/10"}>
-                    <div class={"size-16 shrink-0 rounded-full overflow-hidden"}>
-                      <ModernSidebarCssAvatar />
-                    </div>
-                    <div class={"flex flex-col gap-1 min-w-0"}>
-                      <span class={"text-sm font-medium"}>Profilbild</span>
-                      <span class={"text-xs text-neutral-500 dark:text-neutral-400"}>JPG oder PNG, max. 2 MB</span>
-                    </div>
-                    <Button
-                      variant={"outline"}
-                      class={"ml-auto gap-2 text-sm"}
-                      onClick={() => toastAdd({ title: "Bild-Upload ist in der Demo nicht verfügbar", duration: 3000 })}
-                    >
-                      <Icon path={mdiCameraOutline} class={"size-4"} />
-                      Bild ändern
-                    </Button>
-                  </div>
-                  <div class={"grid gap-4 sm:grid-cols-2"}>
-                    <Field label={"Vorname"} for={"settings-first-name"}>
+                  <div class={"grid gap-4"}>
+                    <Field label={"Benutzername"} for={"settings-username"}>
                       <Input
-                        id={"settings-first-name"}
-                        autocomplete={"given-name"}
-                        value={firstNameDraft.get()}
-                        onInput={(e) => firstNameDraft.set(e.currentTarget.value)}
+                        id={"settings-username"}
+                        autocomplete={"username"}
+                        value={usernameDraft.get()}
+                        onInput={(e) => usernameDraft.set(e.currentTarget.value)}
                       />
                     </Field>
-                    <Field label={"Nachname"} for={"settings-last-name"}>
+                    <Field label={"E-Mail-Adresse"} for={"settings-email"}>
                       <Input
-                        id={"settings-last-name"}
-                        autocomplete={"family-name"}
-                        value={lastNameDraft.get()}
-                        onInput={(e) => lastNameDraft.set(e.currentTarget.value)}
+                        id={"settings-email"}
+                        type={"email"}
+                        autocomplete={"email"}
+                        value={emailDraft.get()}
+                        onInput={(e) => emailDraft.set(e.currentTarget.value)}
                       />
-                    </Field>
-                    <Field label={"Telefonnummer"} for={"settings-phone"} class={"sm:col-span-2"}>
-                      <Input
-                        id={"settings-phone"}
-                        type={"tel"}
-                        autocomplete={"tel"}
-                        value={phoneDraft.get()}
-                        onInput={(e) => phoneDraft.set(e.currentTarget.value)}
-                      />
+                      <Show
+                        when={pendingEmail.get()}
+                        fallback={
+                          <span class={"text-xs font-normal text-neutral-500 dark:text-neutral-400"}>
+                            Änderungen werden erst nach Bestätigung per E-Mail wirksam.
+                          </span>
+                        }
+                      >
+                        {(pending) => (
+                          <div
+                            class={
+                              "flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-normal text-amber-700 dark:text-amber-400"
+                            }
+                          >
+                            <span>
+                              Bestätigung ausstehend: Wir haben einen Link an <strong>{pending()}</strong> gesendet.
+                            </span>
+                            <button
+                              type={"button"}
+                              class={"underline cursor-pointer"}
+                              onClick={() =>
+                                toastAdd({ title: `Link erneut an ${pending()} gesendet`, duration: 3000 })
+                              }
+                            >
+                              Erneut senden
+                            </button>
+                            <button type={"button"} class={"underline cursor-pointer"} onClick={confirmEmail}>
+                              Bestätigen (Demo)
+                            </button>
+                            <button
+                              type={"button"}
+                              class={"underline cursor-pointer"}
+                              onClick={() => pendingEmail.set(undefined)}
+                            >
+                              Abbrechen
+                            </button>
+                          </div>
+                        )}
+                      </Show>
                     </Field>
                   </div>
                 </SettingsCard>
-                <SaveBar dirty={profileDirty()} onDiscard={discardProfile} />
+                <SaveBar dirty={accountDirty()} onDiscard={discardAccount} />
               </form>
-            </Match>
-            <Match when={settingsPage.get() === "account"}>
-              <div class={"flex flex-col gap-6 max-w-2xl"}>
-                <form
-                  class={"flex flex-col gap-3"}
-                  // Own German validation message instead of the browser's (English) native popup.
-                  novalidate
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    saveAccount()
-                  }}
-                >
-                  <SectionTitle>Konto</SectionTitle>
-                  <SettingsCard>
-                    <div class={"grid gap-4"}>
-                      <Field label={"Benutzername"} for={"settings-username"}>
+              <div class={"flex flex-col gap-3"}>
+                <SectionTitle>Sicherheit</SectionTitle>
+                <SettingsCard>
+                  <SettingsRow
+                    icon={mdiLockReset}
+                    title={"Passwort"}
+                    description={`Zuletzt geändert: ${passwordChangedAt.get()}`}
+                    action={
+                      <Show when={!passwordFormOpen.get()}>
+                        <Button variant={"outline"} class={"text-sm"} onClick={() => passwordFormOpen.set(true)}>
+                          Passwort ändern
+                        </Button>
+                      </Show>
+                    }
+                  />
+                  <Show when={passwordFormOpen.get()}>
+                    <form
+                      class={"grid gap-4 pt-2 pb-4 border-b border-neutral-200 dark:border-white/10"}
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        changePassword()
+                      }}
+                    >
+                      <Field label={"Aktuelles Passwort"} for={"settings-password-current"}>
                         <Input
-                          id={"settings-username"}
-                          autocomplete={"username"}
-                          value={usernameDraft.get()}
-                          onInput={(e) => usernameDraft.set(e.currentTarget.value)}
+                          id={"settings-password-current"}
+                          type={"password"}
+                          autocomplete={"current-password"}
+                          value={passwordCurrent.get()}
+                          onInput={(e) => passwordCurrent.set(e.currentTarget.value)}
                         />
                       </Field>
-                      <Field label={"E-Mail-Adresse"} for={"settings-email"}>
-                        <Input
-                          id={"settings-email"}
-                          type={"email"}
-                          autocomplete={"email"}
-                          value={emailDraft.get()}
-                          onInput={(e) => emailDraft.set(e.currentTarget.value)}
-                        />
-                        <Show
-                          when={pendingEmail.get()}
-                          fallback={
-                            <span class={"text-xs font-normal text-neutral-500 dark:text-neutral-400"}>
-                              Änderungen werden erst nach Bestätigung per E-Mail wirksam.
-                            </span>
-                          }
-                        >
-                          {(pending) => (
-                            <div
-                              class={
-                                "flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-normal text-amber-700 dark:text-amber-400"
-                              }
-                            >
-                              <span>
-                                Bestätigung ausstehend: Wir haben einen Link an <strong>{pending()}</strong> gesendet.
-                              </span>
-                              <button
-                                type={"button"}
-                                class={"underline cursor-pointer"}
-                                onClick={() =>
-                                  toastAdd({ title: `Link erneut an ${pending()} gesendet`, duration: 3000 })
-                                }
-                              >
-                                Erneut senden
-                              </button>
-                              <button type={"button"} class={"underline cursor-pointer"} onClick={confirmEmail}>
-                                Bestätigen (Demo)
-                              </button>
-                              <button
-                                type={"button"}
-                                class={"underline cursor-pointer"}
-                                onClick={() => pendingEmail.set(undefined)}
-                              >
-                                Abbrechen
-                              </button>
-                            </div>
-                          )}
-                        </Show>
-                      </Field>
-                    </div>
-                  </SettingsCard>
-                  <SaveBar dirty={accountDirty()} onDiscard={discardAccount} />
-                </form>
-                <div class={"flex flex-col gap-3"}>
-                  <SectionTitle>Sicherheit</SectionTitle>
-                  <SettingsCard>
-                    <SettingsRow
-                      icon={mdiLockReset}
-                      title={"Passwort"}
-                      description={`Zuletzt geändert: ${passwordChangedAt.get()}`}
-                      action={
-                        <Show when={!passwordFormOpen.get()}>
-                          <Button variant={"outline"} class={"text-sm"} onClick={() => passwordFormOpen.set(true)}>
-                            Passwort ändern
-                          </Button>
-                        </Show>
-                      }
-                    />
-                    <Show when={passwordFormOpen.get()}>
-                      <form
-                        class={"grid gap-4 pt-2 pb-4 border-b border-neutral-200 dark:border-white/10"}
-                        onSubmit={(e) => {
-                          e.preventDefault()
-                          changePassword()
-                        }}
-                      >
-                        <Field label={"Aktuelles Passwort"} for={"settings-password-current"}>
+                      <div class={"grid gap-4 sm:grid-cols-2"}>
+                        <Field label={"Neues Passwort"} for={"settings-password-new"}>
                           <Input
-                            id={"settings-password-current"}
+                            id={"settings-password-new"}
                             type={"password"}
-                            autocomplete={"current-password"}
-                            value={passwordCurrent.get()}
-                            onInput={(e) => passwordCurrent.set(e.currentTarget.value)}
+                            autocomplete={"new-password"}
+                            value={passwordNew.get()}
+                            onInput={(e) => passwordNew.set(e.currentTarget.value)}
                           />
                         </Field>
-                        <div class={"grid gap-4 sm:grid-cols-2"}>
-                          <Field label={"Neues Passwort"} for={"settings-password-new"}>
-                            <Input
-                              id={"settings-password-new"}
-                              type={"password"}
-                              autocomplete={"new-password"}
-                              value={passwordNew.get()}
-                              onInput={(e) => passwordNew.set(e.currentTarget.value)}
-                            />
-                          </Field>
-                          <Field label={"Neues Passwort bestätigen"} for={"settings-password-confirm"}>
-                            <Input
-                              id={"settings-password-confirm"}
-                              type={"password"}
-                              autocomplete={"new-password"}
-                              value={passwordConfirm.get()}
-                              onInput={(e) => passwordConfirm.set(e.currentTarget.value)}
-                            />
-                          </Field>
-                        </div>
-                        <Show
-                          when={passwordError.get()}
-                          fallback={
-                            <span class={"text-xs text-neutral-500 dark:text-neutral-400"}>Mindestens 8 Zeichen.</span>
-                          }
-                        >
-                          <span role={"alert"} class={"text-xs text-red-600 dark:text-red-400"}>
-                            {passwordError.get()}
-                          </span>
-                        </Show>
-                        <div class={"flex justify-end gap-2"}>
-                          <Button variant={"ghost"} class={"text-sm"} onClick={closePasswordForm}>
-                            Abbrechen
-                          </Button>
-                          <Button type={"submit"} variant={"contrast"} class={"text-sm"}>
-                            Passwort aktualisieren
-                          </Button>
-                        </div>
-                      </form>
-                    </Show>
-                    <SettingsRow
-                      icon={mdiShieldAccountOutline}
-                      title={"Zwei-Faktor-Authentifizierung"}
-                      description={
-                        twoFactor.get()
-                          ? "Aktiv – Code per Authenticator-App"
-                          : "Nicht aktiv – empfohlen für mehr Sicherheit"
-                      }
-                      action={
-                        <Button
-                          variant={"outline"}
-                          class={"text-sm"}
-                          onClick={() => {
-                            twoFactor.set(!twoFactor.get())
-                            toastAdd({
-                              title: twoFactor.get() ? "2FA aktiviert" : "2FA deaktiviert",
-                              duration: 3000,
-                            })
-                          }}
-                        >
-                          {twoFactor.get() ? "Deaktivieren" : "Aktivieren"}
+                        <Field label={"Neues Passwort bestätigen"} for={"settings-password-confirm"}>
+                          <Input
+                            id={"settings-password-confirm"}
+                            type={"password"}
+                            autocomplete={"new-password"}
+                            value={passwordConfirm.get()}
+                            onInput={(e) => passwordConfirm.set(e.currentTarget.value)}
+                          />
+                        </Field>
+                      </div>
+                      <Show
+                        when={passwordError.get()}
+                        fallback={
+                          <span class={"text-xs text-neutral-500 dark:text-neutral-400"}>Mindestens 8 Zeichen.</span>
+                        }
+                      >
+                        <span role={"alert"} class={"text-xs text-red-600 dark:text-red-400"}>
+                          {passwordError.get()}
+                        </span>
+                      </Show>
+                      <div class={"flex justify-end gap-2"}>
+                        <Button variant={"ghost"} class={"text-sm"} onClick={closePasswordForm}>
+                          Abbrechen
                         </Button>
-                      }
-                    />
-                  </SettingsCard>
-                </div>
-                <div class={"flex flex-col gap-3"}>
-                  <SectionTitle>Aktive Sitzungen</SectionTitle>
-                  <SettingsCard>
-                    <For each={sessions.get()}>
-                      {(session) => (
-                        <SettingsRow
-                          icon={session.icon}
-                          title={session.device}
-                          description={session.current ? `${session.location} · Dieses Gerät` : session.location}
-                          action={
-                            <Show when={!session.current}>
-                              <Button variant={"outlineRed"} class={"text-sm"} onClick={() => endSession(session.id)}>
-                                Abmelden
-                              </Button>
-                            </Show>
-                          }
-                        />
-                      )}
-                    </For>
-                  </SettingsCard>
-                  <p class={"text-xs text-neutral-500 dark:text-neutral-400"}>Mitglied seit März 2024</p>
-                </div>
+                        <Button type={"submit"} variant={"contrast"} class={"text-sm"}>
+                          Passwort aktualisieren
+                        </Button>
+                      </div>
+                    </form>
+                  </Show>
+                  <SettingsRow
+                    icon={mdiShieldAccountOutline}
+                    title={"Zwei-Faktor-Authentifizierung"}
+                    description={
+                      twoFactor.get()
+                        ? "Aktiv – Code per Authenticator-App"
+                        : "Nicht aktiv – empfohlen für mehr Sicherheit"
+                    }
+                    action={
+                      <Button
+                        variant={"outline"}
+                        class={"text-sm"}
+                        onClick={() => {
+                          twoFactor.set(!twoFactor.get())
+                          toastAdd({
+                            title: twoFactor.get() ? "2FA aktiviert" : "2FA deaktiviert",
+                            duration: 3000,
+                          })
+                        }}
+                      >
+                        {twoFactor.get() ? "Deaktivieren" : "Aktivieren"}
+                      </Button>
+                    }
+                  />
+                </SettingsCard>
               </div>
-            </Match>
-            <Match when={settingsPage.get() === "appearance"}>
-              <ModernSettingsPanel class={"max-w-2xl"} sections={sections} />
-            </Match>
-          </Switch>
-        </Show>
-      </main>
-    </div>
+              <div class={"flex flex-col gap-3"}>
+                <SectionTitle>Aktive Sitzungen</SectionTitle>
+                <SettingsCard>
+                  <For each={sessions.get()}>
+                    {(session) => (
+                      <SettingsRow
+                        icon={session.icon}
+                        title={session.device}
+                        description={session.current ? `${session.location} · Dieses Gerät` : session.location}
+                        action={
+                          <Show when={!session.current}>
+                            <Button variant={"outlineRed"} class={"text-sm"} onClick={() => endSession(session.id)}>
+                              Abmelden
+                            </Button>
+                          </Show>
+                        }
+                      />
+                    )}
+                  </For>
+                </SettingsCard>
+                <p class={"text-xs text-neutral-500 dark:text-neutral-400"}>Mitglied seit März 2024</p>
+              </div>
+            </div>
+          </Match>
+          <Match when={settingsPage.get() === "appearance"}>
+            <ModernSettingsPanel class={"max-w-2xl"} sections={sections} />
+          </Match>
+        </Switch>
+      </Show>
+    </ModernAppShell>
   )
 }
 
