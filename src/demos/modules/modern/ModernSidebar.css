@@ -261,7 +261,15 @@
   );
 }
 .modern-sidebar-progress-track {
-  background: color-mix(in oklab, var(--modern-sidebar-accent, #8b5cf6) 18%, transparent);
+  background: rgb(0 0 0 / 0.12);
+}
+.dark .modern-sidebar-progress-track {
+  background: rgb(255 255 255 / 0.18);
+}
+/* Stacked label + progress bar: tighter padding keeps the 34px row height. */
+.modern-sidebar-entry[data-progress] {
+  padding-top: 3px;
+  padding-bottom: 3px;
 }
 /* Badges and progress sit on the active gradient: switch to label-colored glass so they stay legible. */
 .modern-sidebar-entry:is([aria-current="page"], [data-active]) .modern-sidebar-badge {

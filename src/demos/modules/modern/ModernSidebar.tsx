@@ -758,7 +758,12 @@ function NavItemButton(p: NavItemButtonProps) {
               p.onSelect?.()
             }}
             onDblClick={startEditing}
-            title={p.title && p.item.badge != null ? `${p.title}, ${p.item.badge} neu` : p.title}
+            title={
+              p.title && p.item.badge != null
+                ? `${p.title}, ${p.item.badge} neu`
+                : (p.title ?? (progress() !== undefined ? `${p.item.label} · ${progress()} %` : undefined))
+            }
+            data-progress={!p.title && progress() !== undefined ? "" : undefined}
             onKeyDown={(event) => {
               if ((event.key === "Delete" || event.key === "Backspace") && p.item.onDelete) {
                 event.preventDefault()
@@ -787,19 +792,21 @@ function NavItemButton(p: NavItemButtonProps) {
             class={classArr(modernSidebarNavButtonClass, "w-full min-w-0")}
           >
             <Icon path={p.item.icon} class={"modern-sidebar-entry-icon size-4 shrink-0"} />
-            <span class={classArr("min-w-0 truncate whitespace-nowrap", p.labelClass)}>{p.item.label}</span>
-            <Show when={!p.title && progress() !== undefined}>
-              <span
-                role="progressbar"
-                aria-label={`${p.item.label} Fortschritt`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress()}
-                class="modern-sidebar-progress-track ml-auto h-1 w-10 shrink-0 overflow-hidden rounded-full"
-              >
-                <span class="modern-sidebar-progress block h-full rounded-full" style={{ width: `${progress()}%` }} />
-              </span>
-            </Show>
+            <span class={"min-w-0 flex-1 flex flex-col gap-[3px]"}>
+              <span class={classArr("truncate whitespace-nowrap", p.labelClass)}>{p.item.label}</span>
+              <Show when={!p.title && progress() !== undefined}>
+                <span
+                  role="progressbar"
+                  aria-label={`${p.item.label} Fortschritt`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress()}
+                  class="modern-sidebar-progress-track h-[3px] w-full shrink-0 overflow-hidden rounded-full"
+                >
+                  <span class="modern-sidebar-progress block h-full rounded-full" style={{ width: `${progress()}%` }} />
+                </span>
+              </Show>
+            </span>
             <Show when={p.item.badge != null}>
               <span
                 aria-hidden="true"
@@ -881,8 +888,8 @@ function NavItemButton(p: NavItemButtonProps) {
                 aria-haspopup={"menu"}
                 class={classArr(
                   // focus-visible, not focus: flyouts auto-focus their first entry on a mouse open, which must not reveal the dots.
-                  "absolute right-1 top-1 size-6 flex items-center justify-center rounded-md cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
-                  p.item.isActive || menu.open() ? "opacity-100" : "opacity-0",
+                  "absolute right-1 top-1 size-6 flex items-center justify-center rounded-md cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
+                  menu.open() ? "opacity-100" : "opacity-0",
                 )}
               >
                 <Icon path={mdiDotsHorizontal} class={"size-4"} />

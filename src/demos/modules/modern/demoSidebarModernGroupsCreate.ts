@@ -40,7 +40,6 @@ export function demoSidebarModernGroupsCreate(p: {
         id,
         icon: p.projectIcon,
         label,
-        badge: id === "project-1" ? "Aktiv" : undefined,
         progress: id === "project-1" ? 65 : undefined,
         get isActive() {
           return isSelected(id)
