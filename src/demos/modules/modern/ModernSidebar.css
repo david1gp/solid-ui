@@ -232,3 +232,70 @@
   background: #fff;
   box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--modern-sidebar-accent, #8b5cf6) 60%, black);
 }
+
+.modern-area-segments {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(128 128 160 / 0.18);
+  border-radius: 0.75rem;
+  background: rgb(128 128 160 / 0.08);
+}
+
+.modern-area-segment,
+.modern-area-option,
+.modern-area-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.modern-area-segment {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  padding: 0.35rem 0.15rem;
+}
+
+.modern-area-segment::before,
+.modern-area-option::before {
+  display: none;
+}
+
+.modern-area-option {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0.4rem 0.6rem;
+}
+
+.modern-area-trigger {
+  min-height: 2rem;
+}
+
+.modern-area-rail {
+  width: 2rem;
+  height: 2rem;
+}
+
+.modern-area-select {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border-color: rgb(128 128 160 / 0.18);
+  background: rgb(128 128 160 / 0.08);
+}
+
+.modern-area-trigger:hover,
+.modern-area-option:not([data-active]):hover {
+  background: rgb(128 128 160 / 0.12);
+}
+
+.modern-area-trigger:focus-visible,
+.modern-area-option:focus-visible,
+.modern-area-segment:focus-visible {
+  outline: 2px solid var(--modern-sidebar-accent, #8b5cf6);
+  outline-offset: 2px;
+}

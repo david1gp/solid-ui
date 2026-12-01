@@ -328,3 +328,9 @@
 .modern-shell-tab-badge-alert {
   background: #ea580c;
 }
+
+.modern-shell-area-tabs button > span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

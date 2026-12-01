@@ -17,6 +17,7 @@ import {
   Show,
   untrack,
 } from "solid-js"
+import { ModernAreaSwitcher } from "#src/demos/modules/modern/ModernAreaSwitcher.jsx"
 import { ModernSidebarAvatar } from "#src/demos/modules/modern/ModernSidebarAvatar.jsx"
 import type { ModernSidebarNavGroup } from "#src/demos/modules/modern/ModernSidebarNavGroup.js"
 import type { ModernSidebarNavItem } from "#src/demos/modules/modern/ModernSidebarNavItem.js"
@@ -40,6 +41,10 @@ export interface ModernSidebarProps extends MayHaveClass {
   logo: JSXElement
   brand: JSXElement
   groups: ModernSidebarNavGroup[]
+  areas?: { id: string; label: string; icon: string }[]
+  activeArea?: string
+  onAreaChange?: (id: string) => void
+  mobile?: boolean
   userName?: string
   userInitials?: string
   userAvatar?: JSXElement
@@ -142,6 +147,15 @@ export function ModernSidebar(p: ModernSidebarProps) {
           />
         </button>
       </div>
+
+      <ModernAreaSwitcher
+        areas={p.areas ?? []}
+        activeArea={p.activeArea}
+        onAreaChange={p.onAreaChange}
+        collapsed={!isOpen()}
+        mobile={p.mobile}
+        accentColor={p.accentColor}
+      />
 
       <Show when={p.searchable !== false}>
         <div data-modern-sidebar-search="" class={"pl-2 pr-[7px] pt-1"}>

@@ -5,6 +5,8 @@ export interface ModernSidebarNavItem {
   /** MDI path string. */
   icon: string
   label: string
+  /** Compact label for the mobile bottom bar; falls back to `label`. */
+  shortLabel?: string
   isActive?: boolean
   /** Short status or count shown beside the label; in the icon rail it becomes a dot. */
   badge?: string | number

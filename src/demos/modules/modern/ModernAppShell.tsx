@@ -25,6 +25,9 @@ export function ModernAppShell(p: {
   routing?: "hash" | "none"
   active: string
   onChange: (id: string) => void
+  areas?: { id: string; label: string; icon: string }[]
+  activeArea?: string
+  onAreaChange?: (id: string) => void
   bottomNav: readonly string[]
   class?: string
   style?: JSX.CSSProperties
@@ -54,7 +57,14 @@ export function ModernAppShell(p: {
       <header class="modern-shell-mobile-header">
         <span class="flex items-center gap-2 text-lg font-bold">
           {p.logo}
-          <span>{p.brand}</span>
+          <span class={p.areas && p.areas.length >= 2 ? "flex flex-col leading-tight" : undefined}>
+            <span>{p.brand}</span>
+            <Show when={p.areas && p.areas.length >= 2}>
+              <span class="text-xs font-medium">
+                {(p.areas?.find((area) => area.id === p.activeArea) ?? p.areas?.[0])?.label}
+              </span>
+            </Show>
+          </span>
         </span>
         <div class="flex items-center gap-2">
           <button type="button" aria-label={p.labels?.search ?? "Open search"} onClick={() => state.drawer.show(true)}>
@@ -97,6 +107,10 @@ export function ModernAppShell(p: {
           collapsed={state.collapsed}
           logo={p.logo}
           brand={p.brand}
+          areas={p.areas}
+          activeArea={p.activeArea}
+          onAreaChange={p.onAreaChange}
+          mobile={state.drawer.mobile()}
           groups={p.groups.map((group) => ({
             ...group,
             items: group.items.map((item) => ({
@@ -114,7 +128,14 @@ export function ModernAppShell(p: {
         {p.sidebarExtra}
       </div>
       {p.navigationExtra}
-      <nav class="modern-shell-mobile-tabs" aria-label={p.labels?.navigation ?? "Navigation"}>
+      <nav
+        class={
+          p.areas && p.areas.length >= 2
+            ? "modern-shell-mobile-tabs modern-shell-area-tabs"
+            : "modern-shell-mobile-tabs"
+        }
+        aria-label={p.labels?.navigation ?? "Navigation"}
+      >
         <For each={p.bottomNav.slice(0, 4)}>
           {(id) => (
             <For each={p.groups.flatMap((group) => group.items).filter((item) => (item.id ?? item.label) === id)}>
@@ -139,7 +160,7 @@ export function ModernAppShell(p: {
                       </span>
                     </Show>
                   </span>
-                  <span class="text-xs">{item.label}</span>
+                  <span class="text-xs">{item.shortLabel ?? item.label}</span>
                 </button>
               )}
             </For>
