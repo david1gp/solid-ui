@@ -271,6 +271,11 @@
   .modern-shell-dock > .modern-shell-settings {
     width: min(85vw, 320px);
   }
+  /* The inner column is fixed at 20rem for the desktop width animation; on phones narrower than
+     ~376px that pushed the close button past the clipped panel edge. */
+  .modern-shell-dock > .modern-shell-settings > div {
+    width: 100%;
+  }
   .modern-shell > .modern-shell-settings-nav {
     position: absolute;
     z-index: 10;
