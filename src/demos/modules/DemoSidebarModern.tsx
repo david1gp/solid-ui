@@ -1,3 +1,5 @@
+import { mdiAccount } from "@adaptive-ds/mdi/mdiAccount.js"
+import { mdiShieldAccount } from "@adaptive-ds/mdi/mdiShieldAccount.js"
 import { mdiAccountCogOutline } from "@adaptive-ds/mdi/mdiAccountCogOutline.js"
 import { mdiAccountGroup } from "@adaptive-ds/mdi/mdiAccountGroup.js"
 import { mdiBrightnessAuto } from "@adaptive-ds/mdi/mdiBrightnessAuto.js"
@@ -42,6 +44,7 @@ import {
   type DemoSidebarModernProject,
   demoSidebarModernGroupsCreate,
 } from "./modern/demoSidebarModernGroupsCreate.js"
+import { demoSidebarModernAdminGroups } from "./modern/demoSidebarModernAdminGroups.js"
 import "./modern/DemoSidebarModern.css"
 
 const entries = [
@@ -266,6 +269,11 @@ export function DemoSidebarModern() {
       })),
     },
   ]
+  const activeArea = createSignalObject("kunde")
+  const areas = [
+    { id: "kunde", label: "Kunde", icon: mdiAccount },
+    { id: "admin", label: "Admin", icon: mdiShieldAccount },
+  ]
   const activeSignal = createSignalObject(entries[0]!.label)
   const active = activeSignal.get
   const setActive = activeSignal.set
@@ -372,8 +380,33 @@ export function DemoSidebarModern() {
       routing="hash"
       active={active()}
       onChange={setActive}
-      groups={groups()}
-      bottomNav={entries.slice(0, 4).map((entry) => entry.label)}
+      areas={areas}
+      activeArea={activeArea.get()}
+      onAreaChange={(area) => {
+        if (area === activeArea.get()) return
+        activeArea.set(area)
+        settingsOpen.set(false)
+        setActive(area === "admin" ? "users" : entries[0]!.label)
+      }}
+      groups={
+        activeArea.get() === "admin"
+          ? demoSidebarModernAdminGroups.map((group) => ({
+              ...group,
+              items: group.items.map((item) => ({
+                ...item,
+                onClick: () => {
+                  settingsOpen.set(false)
+                  setActive(item.id ?? item.label)
+                },
+              })),
+            }))
+          : groups()
+      }
+      bottomNav={
+        activeArea.get() === "admin"
+          ? ["users", "roles", "audit-log", "system-settings"]
+          : entries.slice(0, 4).map((entry) => entry.label)
+      }
       labels={{
         search: "Suche öffnen",
         menu: "Menü öffnen",
@@ -401,14 +434,16 @@ export function DemoSidebarModern() {
         </div>
       }
       sidebarProps={{
-        addGroup: { label: "Neue Kategorie", onAdd: () => addCategory() },
+        addGroup: activeArea.get() === "kunde" ? { label: "Neue Kategorie", onAdd: () => addCategory() } : undefined,
         accentColor: accentColor.get(),
         userName: fullName(),
         userInitials: initials(),
         userAvatar: <ModernSidebarCssAvatar />,
         onUserClick: () => settingsOpen.set(!settingsOpen.get()),
         quickActions: [
-          { id: "new-category", label: "Kategorie", icon: mdiFolderPlusOutline, onClick: () => addCategory() },
+          ...(activeArea.get() === "kunde"
+            ? [{ id: "new-category", label: "Kategorie", icon: mdiFolderPlusOutline, onClick: () => addCategory() }]
+            : []),
           {
             id: "settings",
             label: "Einstellungen",
@@ -456,11 +491,15 @@ export function DemoSidebarModern() {
         when={active() === settingsPageKey}
         fallback={
           <>
-            <h1 class={"text-2xl font-semibold mb-6"}>{projectById(active())?.label ?? active()}</h1>
+            <h1 class={"text-2xl font-semibold mb-6"}>
+              {projectById(active())?.label ??
+                demoSidebarModernAdminGroups[0]?.items.find((item) => item.id === active())?.label ??
+                active()}
+            </h1>
             <p class={"demo-modern-placeholder text-muted-foreground"}>
               {projectById(active())
                 ? `Platzhalter für ${projectById(active())?.label}. Doppelklick oder F2 in der Sidebar zum Umbenennen.`
-                : `Noch keine ${active()} vorhanden.`}
+                : `Noch keine ${demoSidebarModernAdminGroups[0]?.items.find((item) => item.id === active())?.label ?? active()} vorhanden.`}
             </p>
           </>
         }
