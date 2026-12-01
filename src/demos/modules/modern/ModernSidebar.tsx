@@ -63,7 +63,6 @@ export interface ModernSidebarProps extends MayHaveClass {
   searchPlaceholder?: string
   /** Dashed "+ New category" row after the last group (a "+" tile in the icon rail). */
   addGroup?: { label?: string; onAdd: () => void }
-  quickActions?: { id: string; label: string; icon: string; onClick: () => void }[]
 }
 
 const groupKey = (group: ModernSidebarNavGroup) => group.id ?? group.label
@@ -189,34 +188,6 @@ export function ModernSidebar(p: ModernSidebarProps) {
         </div>
       </Show>
 
-      <Show when={p.quickActions?.length}>
-        <div
-          class={classArr(
-            "modern-sidebar-quick-actions mt-2 flex gap-1 rounded-xl",
-            isOpen() ? "mx-2 flex-wrap p-1" : "mx-1 flex-col items-center p-0.5",
-          )}
-        >
-          <For each={p.quickActions}>
-            {(action) => (
-              <button
-                type="button"
-                title={action.label}
-                aria-label={action.label}
-                onClick={action.onClick}
-                class={classArr(
-                  "flex items-center justify-center gap-1.5 rounded-lg hover:bg-white/50 dark:hover:bg-white/10",
-                  isOpen() ? "min-h-7 min-w-0 flex-auto px-2 py-1 text-xs font-medium" : "size-7 shrink-0",
-                )}
-              >
-                <Icon path={action.icon} class="size-4 shrink-0" />
-                <Show when={isOpen()}>
-                  <span class="truncate">{action.label}</span>
-                </Show>
-              </button>
-            )}
-          </For>
-        </div>
-      </Show>
       <nav
         tabindex={-1}
         ref={(element) => {

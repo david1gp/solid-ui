@@ -11,7 +11,6 @@ import { mdiCogOutline } from "@adaptive-ds/mdi/mdiCogOutline.js"
 import { mdiFileDocumentOutline } from "@adaptive-ds/mdi/mdiFileDocumentOutline.js"
 import { mdiFolderMultipleOutline } from "@adaptive-ds/mdi/mdiFolderMultipleOutline.js"
 import { mdiFolderOutline } from "@adaptive-ds/mdi/mdiFolderOutline.js"
-import { mdiFolderPlusOutline } from "@adaptive-ds/mdi/mdiFolderPlusOutline.js"
 import { mdiFormatSize } from "@adaptive-ds/mdi/mdiFormatSize.js"
 import { mdiLaptop } from "@adaptive-ds/mdi/mdiLaptop.js"
 import { mdiLockReset } from "@adaptive-ds/mdi/mdiLockReset.js"
@@ -440,17 +439,6 @@ export function DemoSidebarModern() {
         userInitials: initials(),
         userAvatar: <ModernSidebarCssAvatar />,
         onUserClick: () => settingsOpen.set(!settingsOpen.get()),
-        quickActions: [
-          ...(activeArea.get() === "kunde"
-            ? [{ id: "new-category", label: "Kategorie", icon: mdiFolderPlusOutline, onClick: () => addCategory() }]
-            : []),
-          {
-            id: "settings",
-            label: "Einstellungen",
-            icon: mdiCogOutline,
-            onClick: () => settingsOpen.set(!settingsOpen.get()),
-          },
-        ],
       }}
       sidebarExtra={
         <ModernSettingsSidebar open={settingsOpen} title={settingsLabel} class={"modern-shell-settings"}>
