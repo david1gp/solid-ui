@@ -12,6 +12,14 @@ export interface AppSidebarNavGroup {
   addItem?: { label: string; icon?: string; onAdd: () => void }
   /** Draw a thin divider line above the group. */
   separator?: boolean
+  /**
+   * Give the group a fixed header and add row with only its item list scrolling.
+   * Only applies in expanded (non-rail) mode while the drawer is open and holds
+   * items; when fixed chrome plus the group floors no longer fit, the nav
+   * switches to fallback mode (see appSidebarScrollFallbackCreate) where the
+   * lists render at full height and the nav scrolls as a whole instead.
+   */
+  scrollable?: boolean
   /** Render the label as a drawer toggle that shows/hides the items. */
   collapsible?: boolean
   /** Initial drawer state when collapsible; defaults to closed. */

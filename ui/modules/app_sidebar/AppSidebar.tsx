@@ -13,23 +13,29 @@ import {
   For,
   type Element as JSXElement,
   omit,
+  onSettled,
   Show,
   untrack,
 } from "solid-js"
 import { ttt } from "#ui/i18n/ttt.js"
+import { AppAreaSwitcher } from "#ui/modules/app_sidebar/AppAreaSwitcher.jsx"
 import { AppSidebarAccentBar } from "#ui/modules/app_sidebar/AppSidebarAccentBar.jsx"
 import { AppSidebarAvatar } from "#ui/modules/app_sidebar/AppSidebarAvatar.jsx"
 import type { AppSidebarNavGroup } from "#ui/modules/app_sidebar/AppSidebarNavGroup.js"
 import type { AppSidebarNavItem } from "#ui/modules/app_sidebar/AppSidebarNavItem.js"
 import { appFlyoutDockCreate } from "#ui/modules/app_sidebar/appFlyoutDockCreate.js"
 import { appSidebarFilterGroups } from "#ui/modules/app_sidebar/appSidebarFilterGroups.js"
+import { appSidebarIndicatorCreate } from "#ui/modules/app_sidebar/appSidebarIndicatorCreate.js"
 import { appSidebarNavButtonClass } from "#ui/modules/app_sidebar/appSidebarNavButtonClass.js"
+import { appSidebarScrollFadeCreate } from "#ui/modules/app_sidebar/appSidebarScrollFadeCreate.js"
+import { appSidebarScrollFallbackCreate } from "#ui/modules/app_sidebar/appSidebarScrollFallbackCreate.js"
 import { createFlyoutState } from "#ui/modules/app_sidebar/createFlyoutState.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { SvgIconSidebar } from "#ui/static/icon/IconSidebar.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
+import "./AppSidebar.css"
 
 export interface AppSidebarProps extends MayHaveClass {
   /** true = icon-only rail. */
@@ -37,6 +43,12 @@ export interface AppSidebarProps extends MayHaveClass {
   logo: JSXElement
   brand: JSXElement
   groups: AppSidebarNavGroup[]
+  /** Switchable app areas (e.g. customer/admin); shown as segments, a dropdown or a rail flyout from two areas on. */
+  areas?: { id: string; label: string; icon: string }[]
+  activeArea?: string
+  onAreaChange?: (id: string) => void
+  /** Rendered inside the mobile drawer: the area switcher always uses segments. */
+  mobile?: boolean
   userName?: string
   userInitials?: string
   userAvatar?: JSXElement
@@ -71,6 +83,9 @@ const motion = "duration-500 ease-in-out motion-reduce:transition-none"
 export function AppSidebar(p: AppSidebarProps) {
   const isOpen = () => !p.collapsed.get()
   const menu = createFlyoutState()
+  const indicator = appSidebarIndicatorCreate()
+  // Explicit list-scroll vs nav-scroll mode; the rail always scrolls as a whole.
+  const scrollFallback = appSidebarScrollFallbackCreate({ enabled: isOpen })
   const [accountTrigger, setAccountTrigger] = createSignal<HTMLElement>()
   // Drawer state keyed by group label, so it survives `groups` being re-created on every update.
   const [drawerState, setDrawerState] = createSignal<Record<string, boolean>>({})
@@ -84,6 +99,16 @@ export function AppSidebar(p: AppSidebarProps) {
     p.collapsed.set(false)
     queueMicrotask(() => searchInput?.focus())
   }
+  // ⌘K / Ctrl+K jumps to the search field, expanding the rail if needed.
+  onSettled(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (p.searchable === false || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return
+      event.preventDefault()
+      openSearch()
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => document.removeEventListener("keydown", onKeyDown)
+  })
   // Resolve once so the menu keeps its state (e.g. selections) across close/reopen.
   const userMenu = children(() => p.userMenu)
   const fade = () => classArr("transition-opacity", motion, isOpen() ? "opacity-100" : "opacity-0")
@@ -128,6 +153,15 @@ export function AppSidebar(p: AppSidebarProps) {
         </button>
       </div>
 
+      <AppAreaSwitcher
+        areas={p.areas ?? []}
+        activeArea={p.activeArea}
+        onAreaChange={p.onAreaChange}
+        collapsed={!isOpen()}
+        mobile={p.mobile}
+        accentColor={p.accentColor}
+      />
+
       <Show when={p.searchable !== false}>
         <div data-app-sidebar-search="" class={"px-2 pt-1"}>
           <Collapsible open={isOpen()}>
@@ -156,8 +190,13 @@ export function AppSidebar(p: AppSidebarProps) {
 
       <nav
         tabindex={-1}
+        ref={(element) => {
+          indicator.containerRef(element)
+          scrollFallback.navRef(element)
+        }}
+        data-indicator-ready={indicator.ready() ? "" : undefined}
         class={classArr(
-          "flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2",
+          "app-sidebar-entries relative flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2",
           // A classic scrollbar would eat into the 48px icon rail and cover the icons; the rail still scrolls.
           !isOpen() && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
@@ -165,6 +204,7 @@ export function AppSidebar(p: AppSidebarProps) {
         <Show when={isSearching() && groups().length === 0}>
           <p class={"px-2 py-1 text-sm text-muted-foreground whitespace-nowrap"}>{ttt("No results")}</p>
         </Show>
+        <div aria-hidden="true" class="app-sidebar-indicator" style={indicator.style()} />
         <For each={groups()} keyed={groupKey}>
           {(group) => {
             const drawerOpen = () => isSearching() || (drawerState()[groupKey(group())] ?? group().defaultOpen ?? false)
@@ -179,9 +219,28 @@ export function AppSidebar(p: AppSidebarProps) {
             })
             const railGroupVisible = () => !isOpen() && !!group().collapsible && !drawerOpen()
             const labelClass = "px-2 pb-1 text-xs font-semibold text-muted-foreground whitespace-nowrap"
+            // A scrollable group stretches in expanded mode: fixed header, scrolling item
+            // list, fixed add row. Collapsed drawers and the icon rail render as normal groups.
+            const scrollableActive = () => isOpen() && !!group().scrollable
+            const listFade = appSidebarScrollFadeCreate()
             return (
-              <Collapsible open={isOpen() || group().items.length > 0 || !!group().addItem}>
-                <div class={"flex flex-col gap-0.5 pb-4"}>
+              <Collapsible
+                open={isOpen() || group().items.length > 0 || !!group().addItem}
+                class={
+                  // The floor (as min-height) only applies to open groups that show items; the
+                  // fallback helper writes the measured value back. min-h-0: the group is a nav
+                  // flex item and must shrink to its share.
+                  scrollableActive() && itemsVisible() && group().items.length > 0
+                    ? "app-sidebar-scroll-group min-h-0 flex-1"
+                    : "shrink-0"
+                }
+                contentClass={scrollableActive() ? "flex min-h-0 flex-1 flex-col" : undefined}
+              >
+                <div
+                  class={
+                    scrollableActive() ? "flex min-h-0 flex-1 flex-col gap-0.5 pb-4" : "flex flex-col gap-0.5 pb-4"
+                  }
+                >
                   <Show when={group().separator}>
                     <hr class={"mx-2 -mt-1 mb-3 border-t border-neutral-950/25 dark:border-neutral-50/30"} />
                   </Show>
@@ -199,18 +258,65 @@ export function AppSidebar(p: AppSidebarProps) {
                       <RailGroupButton group={group()} accentColor={p.accentColor} />
                     </Collapsible>
                   </Show>
-                  <Collapsible open={itemsVisible()}>
+                  <Collapsible
+                    open={itemsVisible()}
+                    class={scrollableActive() && itemsVisible() ? "min-h-0 flex-1" : undefined}
+                    contentClass={scrollableActive() ? "flex min-h-0 flex-1 flex-col" : undefined}
+                  >
                     <Show when={itemsMounted() || itemsVisible()}>
-                      <div class={"flex flex-col gap-0.5"}>
-                        <GroupItems
-                          group={group()}
-                          accentColor={p.accentColor}
-                          showLabels={isOpen()}
-                          labelClass={fade()}
-                        />
-                      </div>
+                      <Show
+                        when={scrollableActive()}
+                        fallback={
+                          <div class={"flex flex-col gap-0.5"}>
+                            <GroupItems
+                              group={group()}
+                              accentColor={p.accentColor}
+                              showLabels={isOpen()}
+                              labelClass={fade()}
+                            />
+                          </div>
+                        }
+                      >
+                        {/* -ml-2 pl-2: the list clips horizontally; keep the active accent bar inside its box. */}
+                        <div
+                          ref={listFade.scrollerRef}
+                          onScroll={listFade.handleScroll}
+                          data-scroll-list={""}
+                          class={
+                            "app-sidebar-scroll-list -ml-2 pl-2 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
+                          }
+                        >
+                          <GroupItems
+                            group={group()}
+                            accentColor={p.accentColor}
+                            showLabels={isOpen()}
+                            showAddItem={false}
+                            labelClass={fade()}
+                          />
+                        </div>
+                      </Show>
                     </Show>
                   </Collapsible>
+                  <Show when={scrollableActive()}>
+                    <Collapsible open={itemsVisible()}>
+                      <Show when={group().addItem}>
+                        {(add) => (
+                          <button
+                            type={"button"}
+                            onClick={() => add().onAdd()}
+                            data-nav-add={""}
+                            class={classArr(
+                              appSidebarNavButtonClass,
+                              "w-full shrink-0 text-neutral-500 dark:text-neutral-400",
+                            )}
+                          >
+                            <Icon path={add().icon ?? mdiPlus} class={"size-4"} />
+                            <span class={"truncate whitespace-nowrap"}>{add().label}</span>
+                          </button>
+                        )}
+                      </Show>
+                    </Collapsible>
+                  </Show>
                 </div>
               </Collapsible>
             )
@@ -219,7 +325,7 @@ export function AppSidebar(p: AppSidebarProps) {
         <Show when={!isSearching() && p.addGroup}>
           {(add) => (
             <>
-              <Collapsible open={isOpen()}>
+              <Collapsible open={isOpen()} class={"shrink-0"}>
                 <button
                   type={"button"}
                   data-nav-add-group={""}
@@ -236,7 +342,7 @@ export function AppSidebar(p: AppSidebarProps) {
                   <span class={"truncate"}>{add().label ?? ttt("New category")}</span>
                 </button>
               </Collapsible>
-              <Collapsible open={!isOpen()}>
+              <Collapsible open={!isOpen()} class={"shrink-0"}>
                 <button
                   type={"button"}
                   onClick={() => {
@@ -596,6 +702,12 @@ function NavItemButton(p: NavItemButtonProps) {
   const menu = createFlyoutState()
   // Memo for the same reason as canRename: read from the contextmenu handler.
   const hasMenu = createMemo(() => !p.title && (!!p.item.onRename || !!p.item.onDelete || !!p.draggable))
+  const progress = () => {
+    const value = p.item.progress
+    return value !== undefined && Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : undefined
+  }
+  const actionCount = () => (p.title ? 0 : (p.item.quickActions?.length ?? 0))
+  const trailingWidth = () => (hasMenu() ? 32 : 0) + actionCount() * 28
   const focusFirstMenuItem = () =>
     // The content mounts after the open state flips; wait a frame so the menu items exist.
     requestAnimationFrame(() =>
@@ -680,7 +792,12 @@ function NavItemButton(p: NavItemButtonProps) {
               p.onSelect?.()
             }}
             onDblClick={startEditing}
-            title={p.title}
+            title={
+              p.title && p.item.badge != null
+                ? `${p.title}, ${p.item.badge} ${ttt("new")}`
+                : (p.title ?? (progress() !== undefined ? `${p.item.label} · ${progress()} %` : undefined))
+            }
+            data-progress={!p.title && progress() !== undefined ? "" : undefined}
             onKeyDown={(event) => {
               if ((event.key === "Delete" || event.key === "Backspace") && p.item.onDelete) {
                 event.preventDefault()
@@ -697,7 +814,7 @@ function NavItemButton(p: NavItemButtonProps) {
               if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown"))
                 queueMicrotask(() => button?.focus())
             }}
-            aria-label={p.item.label}
+            aria-label={p.item.badge != null ? `${p.item.label}, ${p.item.badge} ${ttt("new")}` : p.item.label}
             data-nav-entry={""}
             aria-current={p.item.isActive ? "page" : undefined}
             aria-keyshortcuts={
@@ -708,13 +825,79 @@ function NavItemButton(p: NavItemButtonProps) {
             class={classArr(
               appSidebarNavButtonClass,
               "w-full min-w-0 aria-[current=page]:bg-black/5 dark:aria-[current=page]:bg-white/15",
-              hasMenu() && "pr-9",
             )}
+            style={trailingWidth() ? { "padding-right": `${trailingWidth() + 4}px` } : undefined}
           >
             <AppSidebarAccentBar active={!!p.item.isActive} accentColor={p.accentColor} />
-            <Icon path={p.item.icon} class={"size-4"} />
-            <span class={classArr("min-w-0 truncate whitespace-nowrap", p.labelClass)}>{p.item.label}</span>
+            <Icon path={p.item.icon} class={"size-4 shrink-0"} />
+            <span class={"min-w-0 flex-1 flex flex-col gap-[3px]"}>
+              <span class={classArr("truncate whitespace-nowrap", p.labelClass)}>{p.item.label}</span>
+              <Show when={!p.title && progress() !== undefined}>
+                <span
+                  role="progressbar"
+                  aria-label={`${p.item.label} ${ttt("Progress")}`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress()}
+                  class="app-sidebar-progress-track h-[3px] w-full shrink-0 overflow-hidden rounded-full"
+                >
+                  <span class="app-sidebar-progress block h-full rounded-full" style={{ width: `${progress()}%` }} />
+                </span>
+              </Show>
+            </span>
+            <Show when={p.item.badge != null}>
+              <span
+                aria-hidden="true"
+                class={classArr(
+                  p.title
+                    ? "absolute top-1 right-1 size-2 rounded-full"
+                    : classArr(
+                        "shrink-0 rounded-full px-1.5 text-xs font-semibold",
+                        progress() === undefined ? "ml-auto" : "ml-1",
+                      ),
+                  p.item.badgeTone === "alert"
+                    ? p.title
+                      ? "bg-orange-500"
+                      : "bg-orange-500/15 text-orange-800 dark:bg-orange-500/25 dark:text-orange-300"
+                    : p.title
+                      ? "bg-[var(--app-sidebar-accent,var(--color-blue-600))]"
+                      : "app-sidebar-badge-accent",
+                )}
+              >
+                {p.title ? undefined : p.item.badge}
+              </span>
+            </Show>
           </button>
+          <Show when={!p.title && actionCount() > 0}>
+            <div
+              class="absolute top-1 flex items-center gap-1 opacity-0 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100"
+              style={{ right: hasMenu() ? "32px" : "4px" }}
+            >
+              <For each={p.item.quickActions}>
+                {(action) => (
+                  <button
+                    type="button"
+                    draggable="false"
+                    aria-label={`${action.label} ${p.item.label}`}
+                    title={action.label}
+                    disabled={action.disabled}
+                    onPointerDown={(event) => {
+                      event.stopPropagation()
+                      pressOnTrigger = true
+                    }}
+                    onDragStart={(event) => {
+                      event.preventDefault()
+                      event.stopPropagation()
+                    }}
+                    onClick={() => action.onClick()}
+                    class="flex size-6 items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/15 disabled:opacity-40"
+                  >
+                    <Icon path={action.icon} class="size-4" />
+                  </button>
+                )}
+              </For>
+            </div>
+          </Show>
           <Show when={hasMenu()}>
             <Popover
               open={menu.open()}
@@ -743,8 +926,8 @@ function NavItemButton(p: NavItemButtonProps) {
                 aria-haspopup={"menu"}
                 class={classArr(
                   // focus-visible, not focus: flyouts auto-focus their first entry on a mouse open, which must not reveal the dots.
-                  "absolute right-1 top-1 size-6 flex items-center justify-center rounded cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
-                  p.item.isActive || menu.open() ? "opacity-100" : "opacity-0",
+                  "absolute right-1 top-1 size-6 flex items-center justify-center rounded cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
+                  menu.open() ? "opacity-100" : "opacity-0",
                 )}
               >
                 <Icon path={mdiDotsHorizontal} class={"size-4"} />
@@ -903,6 +1086,8 @@ function GroupItems(p: {
   group: AppSidebarNavGroup
   accentColor?: string
   showLabels: boolean
+  /** Hide the add row, e.g. when it stays fixed below a scrolling list. Defaults to true. */
+  showAddItem?: boolean
   labelClass?: string
   onSelect?: () => void
   onEditStart?: () => void
@@ -985,7 +1170,7 @@ function GroupItems(p: {
           />
         )}
       </For>
-      <Show when={p.showLabels && p.group.addItem}>
+      <Show when={p.showAddItem !== false && p.showLabels && p.group.addItem}>
         {(add) => (
           <button
             type={"button"}
@@ -1026,6 +1211,8 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
         onClick={flyout.onTriggerClick}
         title={p.group.label}
         aria-label={p.group.label}
+        data-nav-entry={""}
+        data-active={hasActive() ? "" : undefined}
         // Not while closing: the tile fades back in sync with the flyout's exit animation.
         data-flyout-open={flyout.open() && !flyout.closing() ? "" : undefined}
         class={classArr(
@@ -1078,7 +1265,11 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
   )
 }
 
-/** Sidebar search input with magnifier icon and clear button; Escape clears the query. */
+/** Platform label of the search shortcut; read lazily so prerender never touches navigator. */
+const shortcutLabel = () =>
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"
+
+/** Sidebar search input with magnifier icon, shortcut hint and clear button; Escape clears the query. */
 function SearchField(p: {
   ref: (el: HTMLInputElement) => void
   value: string
@@ -1111,7 +1302,19 @@ function SearchField(p: {
           "placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden", // look
         )}
       />
-      <Show when={p.value}>
+      <Show
+        when={p.value}
+        fallback={
+          <kbd
+            class={classArr(
+              "shrink-0 px-1.5 rounded font-sans text-[10px] leading-4 font-semibold", // layout
+              "border border-neutral-200 bg-white text-neutral-500 dark:border-white/10 dark:bg-white/10 dark:text-neutral-400", // look
+            )}
+          >
+            {shortcutLabel()}
+          </kbd>
+        }
+      >
         <button
           type={"button"}
           onClick={() => p.onInput("")}
@@ -1129,19 +1332,21 @@ function SearchField(p: {
 }
 
 /** Animates its child's height to/from 0 via the grid-rows 0fr/1fr trick. */
-function Collapsible(p: { open: boolean; children: JSXElement }) {
+function Collapsible(p: { open: boolean; class?: string; contentClass?: string; children: JSXElement }) {
   return (
     <div
       class={classArr(
-        "grid grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0", // layout
+        "grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0", // layout
         "transition-[grid-template-rows,opacity]",
         motion,
+        p.class,
       )}
       aria-hidden={p.open ? "false" : "true"}
       inert={!p.open}
     >
       {/* -mx-2 px-2: extend the clip box into the nav padding so the active accent bar is not cut off */}
-      <div class={"min-h-0 overflow-hidden -mx-2 px-2"}>{p.children}</div>
+      {/* overflow-clip is no scroll container, so min-w-0 must be explicit or wide content (search field) stretches the column. */}
+      <div class={classArr("min-w-0 min-h-0 overflow-clip -mx-2 px-2", p.contentClass)}>{p.children}</div>
     </div>
   )
 }
