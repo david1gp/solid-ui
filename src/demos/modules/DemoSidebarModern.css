@@ -135,6 +135,8 @@
 }
 
 .modern-shell .app-sidebar-separator {
+  /* The 12px clip margin above lets the line sit 4px higher, closer to the previous group. */
+  margin-top: -0.25rem;
   border-color: rgb(38 38 38 / 0.4);
 }
 
