@@ -23,9 +23,18 @@ export function modernAppShellStateCreate(p: {
   const slug = (value: string) => value.toLowerCase().replaceAll(" ", "-")
   let ready = false
   let pendingHash: string | undefined
+  // A route-less URL (e.g. Back to the initial page) shows the initial selection again.
+  const initial = untrack(() => ({ active: p.active, area: p.activeArea }))
+  const emptyHash = (hash: string) => hash === "" || hash === "#" || hash === "#/"
   const sync = () => {
     if (p.routing !== "hash" || typeof window === "undefined") return
     const hash = window.location.hash
+    if (emptyHash(hash)) {
+      pendingHash = undefined
+      if (initial.area && initial.area !== p.activeArea && p.onAreaChange) p.onAreaChange(initial.area)
+      if (initial.active !== p.active) p.onChange(initial.active)
+      return
+    }
     const route = modernAppShellHashParse(
       hash,
       untrack(() => p.groups),
@@ -80,6 +89,7 @@ export function modernAppShellStateCreate(p: {
         return
       }
       // Back/forward must not be overwritten while the restored props propagate.
+      if (emptyHash(window.location.hash) && active === initial.active && area === initial.area) return
       const route = modernAppShellHashParse(window.location.hash, groups, areas)
       if (route?.item === active && (!route.area || route.area === area)) return
       writeHash(active, area)
