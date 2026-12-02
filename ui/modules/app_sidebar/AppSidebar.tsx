@@ -271,10 +271,11 @@ export function AppSidebar(p: AppSidebarProps) {
                     }
                   >
                     <Show when={group().separator}>
-                      {/* No negative top margin: the group's collapsible clips at its top edge and would hide the line. */}
+                      {/* Centered: 16px above (previous group's pb-4) and below (mb-3.5 + label spacing). No negative top margin:
+                          the group's collapsible clips at its top edge and would hide the line. */}
                       <hr
                         class={
-                          "app-sidebar-separator shrink-0 mx-2 mb-3 border-t border-neutral-950/25 dark:border-neutral-50/30"
+                          "app-sidebar-separator shrink-0 mx-2 mb-3.5 border-t border-neutral-950/25 dark:border-neutral-50/30"
                         }
                       />
                     </Show>

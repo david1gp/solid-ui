@@ -135,8 +135,8 @@
 }
 
 .modern-shell .app-sidebar-separator {
-  /* The 12px clip margin above lets the line sit 4px higher, closer to the previous group. */
-  margin-top: -0.25rem;
+  /* Same 16px above and below as the flat look: the tighter group padding (8px) gets 8px on top. */
+  margin-top: 0.5rem;
   border-color: rgb(38 38 38 / 0.4);
 }
 
