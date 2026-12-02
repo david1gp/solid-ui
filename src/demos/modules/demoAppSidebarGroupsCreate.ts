@@ -40,6 +40,7 @@ export function demoAppSidebarGroupsCreate(p: {
         id,
         icon: p.projectIcon,
         label,
+        progress: id === "project-1" ? 65 : undefined,
         get isActive() {
           return isSelected(id)
         },
@@ -81,6 +82,9 @@ export function demoAppSidebarGroupsCreate(p: {
     items: [
       ...p.entries.map((entry) => ({
         ...entry,
+        badge: entry.label === "Protokolle" ? 3 : entry.label === "Projekte" ? 5 : undefined,
+        badgeTone: entry.label === "Protokolle" ? ("alert" as const) : ("accent" as const),
+        progress: entry.label === "ISO 27001" ? 68 : undefined,
         get isActive() {
           return isSelected(entry.label)
         },
@@ -96,6 +100,7 @@ export function demoAppSidebarGroupsCreate(p: {
       },
       {
         icon: p.settingsIcon,
+        id: p.settingsPageKey,
         label: `${p.settingsLabel} 4+`,
         get isActive() {
           return isSelected(p.settingsPageKey)
@@ -113,6 +118,7 @@ export function demoAppSidebarGroupsCreate(p: {
         label: category.label,
         separator: true,
         collapsible: true,
+        scrollable: true,
         // New categories start open so the first entry can be added right away.
         defaultOpen: category.id !== "projects",
         get autoEdit() {
