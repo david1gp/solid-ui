@@ -1,4 +1,751 @@
-/* ---------- Modern look: placeholder backdrop shapes (seen sharp in main, blurred behind the glass) ---------- */
+/*
+ * Glass look for the library AppShell / AppSidebar / AppSettings* components.
+ * All behavior comes from ui/modules/app_sidebar; this file only restyles it. Rules are scoped by
+ * `.modern-shell` (class on the AppShell root) and, for menus portaled out of the sidebar, by
+ * `.modern-popover` (AppSidebar `popoverClass`). Unlayered CSS overrides the Tailwind utilities.
+ */
+
+.modern-shell,
+.modern-popover {
+  --modern-accent: var(--app-sidebar-accent, #8b5cf6);
+  /* Vivid gradient: accent -> hue-shifted accent, slightly deepened. */
+  --modern-active-from: color-mix(in oklab, var(--modern-accent) 88%, black);
+  --modern-active-to: color-mix(in oklab, oklch(from var(--modern-accent) l c calc(h + 40)) 88%, black);
+  /* Label contrast: white on dark accents, near-black on light ones (yellow, green). */
+  --modern-active-ink: oklch(from var(--modern-accent) clamp(0.18, (0.7 - l) * 1000, 1) 0 0);
+  --modern-active-background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%),
+    linear-gradient(120deg, var(--modern-active-from), var(--modern-active-to));
+  --modern-active-shadow:
+    0 8px 22px -6px color-mix(in oklab, var(--modern-accent) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08);
+  --modern-hover: rgb(139 92 246 / 0.05);
+}
+
+.dark .modern-shell,
+.dark .modern-popover {
+  --modern-hover: rgb(255 255 255 / 0.06);
+}
+
+/* ---------- Page backdrop with soft accent glows ---------- */
+
+.modern-shell {
+  color: oklch(0.145 0 0);
+  background-color: #f6f5fb;
+  background-image:
+    radial-gradient(40rem 32rem at 0% 100%, color-mix(in oklab, var(--modern-accent) 22%, transparent), transparent 70%),
+    radial-gradient(36rem 28rem at 30% 45%, color-mix(in oklab, var(--modern-accent) 12%, transparent), transparent 70%);
+}
+
+.dark .modern-shell {
+  color: oklch(0.968 0.007 247.896);
+  background-color: #080a14;
+  background-image:
+    radial-gradient(40rem 32rem at 0% 100%, color-mix(in oklab, var(--modern-accent) 45%, transparent), transparent 70%),
+    radial-gradient(36rem 28rem at 30% 45%, color-mix(in oklab, var(--modern-accent) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, #0b0e1c, #070811);
+}
+
+/* ---------- Glass panels: sidebar and settings nav ---------- */
+
+.modern-shell :is(.app-sidebar, .app-settings-nav) {
+  position: relative;
+  z-index: 10;
+  color: oklch(0.145 0 0);
+  /* Opaque fallback first; translucent surfaces only when blur is supported. */
+  background: #f7f5fc;
+  border-right-color: rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset -1px 0 0 color-mix(in oklab, var(--modern-accent) 14%, transparent),
+    inset 1px 1px 0 rgb(255 255 255 / 0.9),
+    12px 0 40px -20px color-mix(in oklab, var(--modern-accent) 35%, transparent);
+}
+
+.dark .modern-shell :is(.app-sidebar, .app-settings-nav) {
+  color: oklch(0.968 0.007 247.896);
+  background: #141626;
+  border-right-color: color-mix(in oklab, var(--modern-accent) 40%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    inset -1px 0 0 color-mix(in oklab, var(--modern-accent) 25%, transparent);
+}
+
+@supports ((-webkit-backdrop-filter: blur(22px)) or (backdrop-filter: blur(22px))) {
+  .modern-shell :is(.app-sidebar, .app-settings-nav) {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.6));
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+  }
+
+  .dark .modern-shell :is(.app-sidebar, .app-settings-nav) {
+    background: linear-gradient(180deg, rgb(23 24 42 / 0.85), rgb(15 17 31 / 0.72));
+  }
+}
+
+.modern-shell .app-sidebar-brand {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.modern-shell [data-app-sidebar-toggle] {
+  border-radius: 0.5rem;
+  color: oklch(0.269 0 0);
+}
+
+.dark .modern-shell [data-app-sidebar-toggle] {
+  color: oklch(0.929 0.013 255.508);
+}
+
+.modern-shell [data-app-sidebar-toggle]:hover {
+  color: oklch(0.145 0 0);
+  background: var(--modern-hover);
+}
+
+.dark .modern-shell [data-app-sidebar-toggle]:hover {
+  color: #fff;
+}
+
+/* Slightly tighter rhythm; the right padding leaves room for the glass edge. */
+.modern-shell [data-app-sidebar-search] {
+  padding-top: 0;
+  padding-right: 7px;
+}
+
+.modern-shell .app-sidebar-entries {
+  padding: 0.25rem 7px 0.25rem 0.5rem;
+}
+
+.modern-shell .app-sidebar-group {
+  padding-bottom: 0.5rem;
+}
+
+/* Let the active entry's outer glow spill past the collapsible clip box instead of being cut. */
+.modern-shell .app-sidebar-clip {
+  overflow-clip-margin: 12px;
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-group-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: oklch(0.439 0 0);
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-group-label {
+  color: oklch(0.869 0.022 252.894 / 0.75);
+}
+
+.modern-shell .app-sidebar-separator {
+  border-color: rgb(38 38 38 / 0.4);
+}
+
+.dark .modern-shell .app-sidebar-separator {
+  border-color: rgb(226 232 240 / 0.45);
+}
+
+.modern-shell [data-nav-add-group] {
+  border-radius: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: oklch(0.556 0 0);
+  border-color: rgb(38 38 38 / 0.2);
+}
+
+.dark .modern-shell [data-nav-add-group] {
+  color: oklch(0.704 0.04 256.788);
+  border-color: rgb(226 232 240 / 0.2);
+}
+
+.modern-shell [data-nav-add-group]:hover {
+  color: oklch(0.145 0 0);
+  background: var(--modern-hover);
+  border-color: rgb(38 38 38 / 0.4);
+}
+
+.dark .modern-shell [data-nav-add-group]:hover {
+  color: oklch(0.929 0.013 255.508);
+  border-color: rgb(226 232 240 / 0.4);
+}
+
+/* ---------- Nav entries ---------- */
+
+:is(.modern-shell, .modern-popover) .app-sidebar-entry {
+  height: auto;
+  min-height: 2rem;
+  padding: 0.375rem 7px;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: oklch(0.269 0 0);
+  transition-property: background-color, border-color, box-shadow, color;
+  transition-duration: 200ms;
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-entry {
+  color: oklch(0.929 0.013 255.508);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.modern-shell, .modern-popover) .app-sidebar-entry {
+    transition: none;
+  }
+}
+
+/* Dark: add rows and the rail "+" tile stay muted (light keeps the entry color, as before). */
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-entry.app-sidebar-add {
+  color: oklch(0.704 0.04 256.788);
+}
+
+/* The flat look's accent bar is replaced by the gradient tile and its glowing marker. */
+:is(.modern-shell, .modern-popover) .app-sidebar-accent-bar {
+  display: none;
+}
+
+:is(.modern-shell, .modern-popover)
+  .app-sidebar-entry:not([aria-current="page"]):not([data-active]):not([data-flyout-open]):hover {
+  color: oklch(0.145 0 0);
+  background: rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 0 0 1px rgb(255 255 255 / 0.6);
+}
+
+.dark
+  :is(.modern-shell, .modern-popover)
+  .app-sidebar-entry:not([aria-current="page"]):not([data-active]):not([data-flyout-open]):hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-entry:is([aria-current="page"], [data-active]),
+.modern-shell :is(.app-area-segment, .app-area-option)[data-active],
+.modern-popover .app-area-option[data-active] {
+  color: var(--modern-active-ink);
+  border-color: color-mix(in oklab, var(--modern-accent) 70%, #fff);
+  background: var(--modern-active-background);
+  box-shadow: var(--modern-active-shadow);
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-entry:is([aria-current="page"], [data-active]),
+.dark .modern-shell :is(.app-area-segment, .app-area-option)[data-active],
+.dark .modern-popover .app-area-option[data-active] {
+  color: var(--modern-active-ink);
+  border-color: color-mix(in oklab, var(--modern-accent) 60%, #fff);
+  background: var(--modern-active-background);
+  box-shadow: var(--modern-active-shadow);
+}
+
+:is(.modern-shell, .modern-popover)
+  .app-sidebar-entry:is([aria-current="page"], [data-active])
+  .app-sidebar-entry-icon {
+  color: inherit;
+}
+
+:is(.modern-shell, .modern-popover)
+  .app-sidebar-entry:is([aria-current="page"], [data-active]):not([data-flyout-open])::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(var(--modern-accent), oklch(from var(--modern-accent) l c calc(h + 40)));
+  box-shadow: 0 0 10px var(--modern-accent);
+}
+
+.modern-shell .app-sidebar-editing {
+  background: var(--modern-hover);
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-rename {
+  border-radius: 0.375rem;
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-rename {
+  background: #080a16;
+}
+
+/* Stacked label + progress bar: tighter padding keeps the 34px row height. */
+:is(.modern-shell, .modern-popover) .app-sidebar-entry[data-progress] {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+/* ---------- Sliding active indicator: carries the gradient behind the transparent entry ---------- */
+
+.modern-shell .app-sidebar-indicator {
+  border: 1px solid color-mix(in oklab, var(--modern-accent) 70%, #fff);
+  border-radius: 0.5rem;
+  background: var(--modern-active-background);
+  box-shadow: var(--modern-active-shadow);
+}
+
+.dark .modern-shell .app-sidebar-indicator {
+  background: var(--modern-active-background);
+  border-color: color-mix(in oklab, var(--modern-accent) 60%, #fff);
+}
+
+.modern-shell
+  .app-sidebar-entries[data-indicator-ready]
+  .app-sidebar-entry:is([aria-current="page"], [data-active]):not([data-flyout-open]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Badges and progress ---------- */
+
+:is(.modern-shell, .modern-popover) .app-sidebar-badge-accent {
+  background: color-mix(in oklab, var(--modern-accent) 18%, transparent);
+  color: color-mix(in oklab, var(--modern-accent) 75%, black);
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-badge-accent {
+  background: color-mix(in oklab, var(--modern-accent) 18%, transparent);
+  color: color-mix(in oklab, var(--modern-accent) 60%, white);
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-progress {
+  background: linear-gradient(90deg, var(--modern-accent), oklch(from var(--modern-accent) l c calc(h + 40)));
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-progress-track {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-progress-track {
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* Badges and progress sit on the active gradient: switch to label-colored glass so they stay legible. */
+:is(.modern-shell, .modern-popover) .app-sidebar-entry:is([aria-current="page"], [data-active]) .app-sidebar-badge {
+  background: rgb(255 255 255 / 0.28);
+  color: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+:is(.modern-shell, .modern-popover)
+  .app-sidebar-entry:is([aria-current="page"], [data-active])
+  .app-sidebar-progress-track {
+  background: rgb(255 255 255 / 0.3);
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-entry:is([aria-current="page"], [data-active]) .app-sidebar-progress {
+  background: currentColor;
+}
+
+/* Rail dot on the active gradient tile: white with a soft ring so it does not vanish into the accent. */
+.modern-shell .app-sidebar-entry:is([aria-current="page"], [data-active]) .app-sidebar-badge-dot {
+  background: #fff;
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--modern-accent) 60%, black);
+}
+
+/* ---------- Rail flyout docked to its tile ---------- */
+/* The open rail tile becomes a tab of the flyout: same glass surface and border, open towards it. */
+
+.modern-shell .app-sidebar-entry[data-flyout-open] {
+  color: oklch(0.145 0 0);
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: none;
+  border-color: oklch(0.922 0 0);
+  border-right-color: transparent;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dark .modern-shell .app-sidebar-entry[data-flyout-open] {
+  color: #fff;
+  background: rgb(18 21 43 / 0.95);
+  border-color: rgb(255 255 255 / 0.1);
+  border-right-color: transparent;
+}
+
+/* Corners animate too, so tab <-> tile morphs in step with the flyout's 200ms enter/exit. */
+@media (prefers-reduced-motion: no-preference) {
+  .modern-shell .app-sidebar-rail-tile {
+    transition-property: background-color, border-color, box-shadow, color, border-radius;
+  }
+}
+
+.modern-popover [data-flyout-seam] {
+  background-color: rgb(255 255 255);
+}
+
+.dark .modern-popover [data-flyout-seam] {
+  background-color: rgb(18 21 43);
+}
+
+/* ---------- Menus, flyouts and dropdowns ---------- */
+
+.modern-popover {
+  color: oklch(0.145 0 0);
+  border-color: oklch(0.922 0 0);
+  background: rgb(255 255 255 / 0.95);
+  box-shadow:
+    0 20px 25px -5px rgb(46 16 101 / 0.1),
+    0 8px 10px -6px rgb(46 16 101 / 0.1);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.dark .modern-popover {
+  color: oklch(0.968 0.007 247.896);
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(18 21 43 / 0.95);
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.4),
+    0 8px 10px -6px rgb(0 0 0 / 0.4);
+}
+
+.modern-popover .app-sidebar-menu-item {
+  border-radius: 0.5rem;
+}
+
+.modern-popover .app-sidebar-menu-item:is(:hover, :focus) {
+  background: var(--modern-hover);
+}
+
+/* ---------- Search field ---------- */
+
+.modern-shell .app-sidebar-search-field {
+  height: auto;
+  min-height: 2rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.65);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 3px rgb(30 27 46 / 0.08);
+}
+
+.modern-shell .app-sidebar-search-field:focus-within {
+  border-color: var(--modern-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--modern-accent) 25%, transparent);
+}
+
+.modern-shell .app-sidebar-kbd {
+  border-radius: 0.375rem;
+}
+
+.dark .modern-shell .app-sidebar-kbd {
+  color: oklch(0.704 0.04 256.788);
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* Sunken glass inputs: sidebar search and page forms (dark only). */
+.dark .modern-shell main :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.dark .modern-shell .app-sidebar-search-field {
+  /* A subtle dark tint lets the underlying glow show through the glass. */
+  background: rgb(0 0 0 / 0.2);
+  backdrop-filter: blur(16px);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.dark .modern-shell main :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.dark .modern-shell .app-sidebar-search-field input {
+  color-scheme: dark;
+  color: inherit;
+}
+
+.dark .modern-shell :is(main, .app-sidebar-search-field) :is(input, textarea)::placeholder {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.dark .modern-shell main :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):hover,
+.dark .modern-shell .app-sidebar-search-field:hover {
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+.dark .modern-shell main :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus,
+.dark .modern-shell .app-sidebar-search-field:focus-within {
+  border-color: color-mix(in oklab, var(--modern-accent) 82%, #fff);
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.4),
+    0 0 0 1px color-mix(in oklab, var(--modern-accent) 35%, transparent),
+    0 0 8px color-mix(in oklab, var(--modern-accent) 45%, transparent);
+}
+
+.dark .modern-shell :is(main, .app-sidebar-search-field) input:-webkit-autofill {
+  -webkit-text-fill-color: oklch(0.968 0.007 247.896);
+  -webkit-box-shadow: inset 0 0 0 1000px #151220;
+}
+
+/* ---------- User footer as a glass card ---------- */
+
+.modern-shell .app-sidebar-footer {
+  margin: 0 4px 4px;
+  padding: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+.dark .modern-shell .app-sidebar-footer {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* Rail: 4px card margin + 1px border + 3px padding = 8px inset, centering the 32px avatar in 48px. */
+.modern-shell .app-sidebar[data-collapsed] .app-sidebar-footer {
+  padding: 0.25rem 0;
+}
+
+.modern-shell .app-sidebar[data-collapsed] .app-sidebar-user {
+  padding: 3px;
+}
+
+.modern-shell .app-sidebar-user {
+  border-radius: 0.5rem;
+}
+
+.dark .modern-shell .app-sidebar-user {
+  color: oklch(0.968 0.007 247.896);
+}
+
+.modern-shell .app-sidebar-user:is(:hover, [data-expanded]) {
+  background: var(--modern-hover);
+}
+
+.modern-shell .app-settings-nav-footer {
+  border-color: rgb(229 229 229 / 0.8);
+}
+
+.dark .modern-shell .app-settings-nav-footer {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+/* ---------- Area switcher ---------- */
+
+.modern-shell .app-area-segments {
+  border: 1px solid rgb(128 128 160 / 0.18);
+  border-radius: 0.75rem;
+  background: rgb(128 128 160 / 0.08);
+}
+
+.dark .modern-shell .app-area-segments {
+  background: rgb(128 128 160 / 0.08);
+}
+
+.modern-shell .app-area-segment {
+  padding: 0.35rem 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: inherit;
+}
+
+.dark .modern-shell .app-area-segment:not([data-active]) {
+  color: inherit;
+}
+
+.modern-shell .app-area-segment:not([data-active]):hover {
+  color: inherit;
+  background: rgb(128 128 160 / 0.12);
+}
+
+.modern-shell .app-area-select {
+  border: 1px solid rgb(128 128 160 / 0.18);
+  border-radius: 0.5rem;
+  background: rgb(128 128 160 / 0.08);
+}
+
+.modern-shell .app-area-select,
+.dark .modern-shell .app-area-select {
+  background: rgb(128 128 160 / 0.08);
+}
+
+:is(.modern-shell, .modern-popover) :is(.app-area-trigger, .app-area-option:not([data-active])):hover,
+.dark :is(.modern-shell, .modern-popover) :is(.app-area-trigger, .app-area-option:not([data-active])):hover {
+  background: rgb(128 128 160 / 0.12);
+}
+
+.modern-popover .app-area-option {
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+}
+
+:is(.modern-shell, .modern-popover) :is(.app-area-trigger, .app-area-option, .app-area-segment):focus-visible {
+  outline-color: var(--modern-accent);
+}
+
+/* ---------- Settings: overlay sidebar, cards and accent swatches ---------- */
+
+.modern-shell [data-app-settings-backdrop] {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.dark .modern-shell [data-app-settings-backdrop] {
+  background: rgb(5 6 13 / 0.5);
+}
+
+.modern-shell .app-settings-sidebar {
+  color: oklch(0.145 0 0);
+  background: rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.dark .modern-shell .app-settings-sidebar {
+  color: oklch(0.968 0.007 247.896);
+  background: rgb(14 17 34 / 0.9);
+}
+
+.modern-shell .app-settings-sidebar[aria-hidden="false"] {
+  border-right-color: rgb(229 229 229 / 0.8);
+  box-shadow: 0 25px 50px -12px rgb(46 16 101 / 0.2);
+}
+
+.dark .modern-shell .app-settings-sidebar[aria-hidden="false"] {
+  border-right-color: rgb(255 255 255 / 0.08);
+}
+
+.modern-shell .app-settings-sidebar h2 {
+  color: inherit;
+}
+
+.modern-shell .app-settings-close {
+  border-radius: 0.5rem;
+  color: oklch(0.556 0 0);
+}
+
+.dark .modern-shell .app-settings-close {
+  color: oklch(0.704 0.04 256.788);
+}
+
+.modern-shell .app-settings-close:hover {
+  color: oklch(0.145 0 0);
+  background: var(--modern-hover);
+}
+
+.dark .modern-shell .app-settings-close:hover {
+  color: #fff;
+}
+
+.modern-shell .app-settings-card {
+  border-color: rgb(229 229 229 / 0.8);
+  background: rgb(255 255 255 / 0.6);
+}
+
+.dark .modern-shell .app-settings-card {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.04);
+}
+
+.modern-shell .app-settings-avatar-ring {
+  --tw-ring-color: #fff;
+}
+
+.dark .modern-shell .app-settings-avatar-ring {
+  --tw-ring-color: #151830;
+}
+
+/* Accent swatches preview the real active-item look: gradient, gloss and a contrast-aware check mark. */
+.modern-shell .app-settings-swatch {
+  color: oklch(from var(--app-swatch) clamp(0.18, (0.7 - l) * 1000, 1) 0 0);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 55%),
+    linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--app-swatch) 88%, black),
+      color-mix(in oklab, oklch(from var(--app-swatch) l c calc(h + 40)) 88%, black)
+    );
+  box-shadow:
+    0 4px 12px -4px color-mix(in oklab, var(--app-swatch) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08);
+}
+
+:is(.modern-shell, .modern-popover) .app-sidebar-option-selected {
+  background: rgb(139 92 246 / 0.1);
+}
+
+.dark :is(.modern-shell, .modern-popover) .app-sidebar-option-selected {
+  background: rgb(167 139 250 / 0.15);
+}
+
+/* ---------- Mobile shell: glass header, floating tab bar and drawer ---------- */
+
+@media (max-width: 546px) {
+  .modern-shell :is(.app-shell-mobile-header, .app-shell-mobile-tabs) {
+    background: color-mix(in oklab, white 78%, var(--modern-accent) 4%);
+    border-color: rgb(255 255 255 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 8px 30px color-mix(in oklab, var(--modern-accent) 15%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+
+  .dark .modern-shell :is(.app-shell-mobile-header, .app-shell-mobile-tabs) {
+    background: color-mix(in oklab, #101323 85%, var(--modern-accent) 8%);
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 8px 30px color-mix(in oklab, var(--modern-accent) 20%, transparent);
+  }
+
+  .modern-shell .app-shell-mobile-header button {
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.3);
+  }
+
+  .modern-shell .app-shell-drawer-close {
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.3);
+  }
+
+  .dark .modern-shell :is(.app-shell-mobile-header button, .app-shell-drawer-close) {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .modern-shell .app-shell-mobile-tabs {
+    border-radius: 20px;
+  }
+
+  .modern-shell .app-shell-mobile-tabs button {
+    border-radius: 12px;
+  }
+
+  .modern-shell .app-shell-mobile-tabs button[aria-current="page"],
+  .dark .modern-shell .app-shell-mobile-tabs button[aria-current="page"] {
+    color: var(--modern-active-ink);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%),
+      linear-gradient(120deg, var(--modern-active-from), var(--modern-active-to));
+    box-shadow:
+      0 6px 16px -5px color-mix(in oklab, var(--modern-accent) 70%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+
+  /* The gradient tile marks the tab; the flat look's top bar is not needed. */
+  .modern-shell .app-shell-mobile-tabs button[aria-current="page"]::before {
+    content: none;
+  }
+
+  .modern-shell .app-shell-drawer-backdrop {
+    background: rgb(0 0 0 / 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .modern-shell :is(.app-shell-mobile-header, .app-shell-mobile-tabs) {
+      background: white;
+    }
+
+    .dark .modern-shell :is(.app-shell-mobile-header, .app-shell-mobile-tabs) {
+      background: #101323;
+    }
+  }
+}
+
+/* ---------- Placeholder backdrop shapes (seen sharp in main, blurred behind the glass) ---------- */
 
 .demo-sidebar-modern-shapes {
   position: absolute;
@@ -94,7 +841,7 @@
   body:has(.demo-sidebar-modern-page) [data-demo-floating-buttons] {
     bottom: calc(80px + env(safe-area-inset-bottom));
   }
-  body:has(.modern-shell-drawer-open) [data-demo-floating-buttons] {
+  body:has(.demo-sidebar-modern-page .app-shell-drawer-open) [data-demo-floating-buttons] {
     visibility: hidden;
   }
 }

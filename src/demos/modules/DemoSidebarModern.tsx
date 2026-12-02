@@ -22,29 +22,29 @@ import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWeb } from "@adaptive-ds/mdi/mdiWeb.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
 import { createRoot, For, type Element as JSXElement, Match, onSettled, Show, Switch } from "solid-js"
-import { ModernAppShell } from "#src/demos/modules/modern/ModernAppShell.jsx"
-import { ModernSettingsNav } from "#src/demos/modules/modern/ModernSettingsNav.jsx"
-import { ModernSettingsPanel } from "#src/demos/modules/modern/ModernSettingsPanel.jsx"
-import { ModernSettingsSidebar } from "#src/demos/modules/modern/ModernSettingsSidebar.jsx"
-import { ModernSidebarCssAvatar } from "#src/demos/modules/modern/ModernSidebarCssAvatar.jsx"
-import { ModernSidebarCssBanner } from "#src/demos/modules/modern/ModernSidebarCssBanner.jsx"
-import type { ModernSidebarUserMenuSection } from "#src/demos/modules/modern/ModernSidebarUserMenu.jsx"
 import { Input } from "#ui/input/input/Input.jsx"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { themeInit, themeSet, themeSignal } from "#ui/interactive/theme/themeSignal.js"
 import { themeVariant } from "#ui/interactive/theme/themeVariant.js"
 import { toastAdd } from "#ui/interactive/toast/toastAdd.js"
 import { toastDismiss } from "#ui/interactive/toast/toastDismiss.js"
+import { AppSettingsNav } from "#ui/modules/app_sidebar/AppSettingsNav.jsx"
+import { AppSettingsPanel } from "#ui/modules/app_sidebar/AppSettingsPanel.jsx"
+import { AppSettingsSidebar } from "#ui/modules/app_sidebar/AppSettingsSidebar.jsx"
+import { AppShell } from "#ui/modules/app_sidebar/AppShell.jsx"
+import { AppSidebarCssAvatar } from "#ui/modules/app_sidebar/AppSidebarCssAvatar.jsx"
+import { AppSidebarCssBanner } from "#ui/modules/app_sidebar/AppSidebarCssBanner.jsx"
+import type { AppSidebarUserMenuSection } from "#ui/modules/app_sidebar/AppSidebarUserMenu.jsx"
 import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
+import { demoAppSidebarAdminGroups } from "./demoAppSidebarAdminGroups.js"
 import {
-  type DemoSidebarModernCategory,
-  type DemoSidebarModernProject,
-  demoSidebarModernGroupsCreate,
-} from "./modern/demoSidebarModernGroupsCreate.js"
-import { demoSidebarModernAdminGroups } from "./modern/demoSidebarModernAdminGroups.js"
-import "./modern/DemoSidebarModern.css"
+  type DemoAppSidebarCategory,
+  type DemoAppSidebarProject,
+  demoAppSidebarGroupsCreate,
+} from "./demoAppSidebarGroupsCreate.js"
+import "./DemoSidebarModern.css"
 
 const entries = [
   { icon: mdiFolderMultipleOutline, label: "Projekte" },
@@ -194,17 +194,17 @@ export function DemoSidebarModern() {
   const initials = () => `${firstName.get().charAt(0)}${lastName.get().charAt(0)}`.toUpperCase()
   const settingsPage = createSignalObject<SettingsPageId>("profile")
   const settingsPageLabel = () => settingsPages.find((page) => page.id === settingsPage.get())?.label
-  const projects = createSignalObject<DemoSidebarModernProject[]>(
+  const projects = createSignalObject<DemoAppSidebarProject[]>(
     [1, 2, 3, 4, 5].map((n) => ({ id: `project-${n}`, label: `Projekt ${n}`, categoryId: "projects" })),
   )
-  const categories = createSignalObject<DemoSidebarModernCategory[]>([{ id: "projects", label: "Projekte" }])
+  const categories = createSignalObject<DemoAppSidebarCategory[]>([{ id: "projects", label: "Projekte" }])
   const newCategoryId = createSignalObject<string | undefined>(undefined)
   let nextCategory = 1
   const newProjectId = createSignalObject<string | undefined>(undefined)
   const projectById = (id: string) => projects.get().find((project) => project.id === id)
   const renameProject = (id: string, label: string) =>
     projects.set(projects.get().map((project) => (project.id === id ? { ...project, label } : project)))
-  const sections: ModernSidebarUserMenuSection[] = [
+  const sections: AppSidebarUserMenuSection[] = [
     {
       label: "Darstellung",
       icon: mdiPaletteOutline,
@@ -351,7 +351,7 @@ export function DemoSidebarModern() {
       }
     })
   }
-  const groups = demoSidebarModernGroupsCreate({
+  const groups = demoAppSidebarGroupsCreate({
     entries,
     settingsIcon: mdiCogOutline,
     projectIcon: mdiFolderOutline,
@@ -371,9 +371,9 @@ export function DemoSidebarModern() {
     deleteCategory,
   })
   return (
-    <ModernAppShell
-      class="demo-sidebar-modern-page"
-      style={{ "--modern-sidebar-accent": accentColor.get(), ...appFontScaleStyle(fontScale.get()) }}
+    <AppShell
+      class="modern-shell demo-sidebar-modern-page"
+      style={appFontScaleStyle(fontScale.get())}
       settingsOpen={settingsOpen}
       persistKey="demo-sidebar-modern-collapsed"
       routing="hash"
@@ -389,7 +389,7 @@ export function DemoSidebarModern() {
       }}
       groups={
         activeArea.get() === "admin"
-          ? demoSidebarModernAdminGroups.map((group) => ({
+          ? demoAppSidebarAdminGroups.map((group) => ({
               ...group,
               items: group.items.map((item) => ({
                 ...item,
@@ -414,13 +414,13 @@ export function DemoSidebarModern() {
         more: "Mehr",
       }}
       logo={
-        <span class="flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--modern-sidebar-accent)] shadow-[0_0_12px_-2px_var(--modern-sidebar-accent)]">
+        <span class="flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--app-sidebar-accent)] shadow-[0_0_12px_-2px_var(--app-sidebar-accent)]">
           C
         </span>
       }
       brand={
         <>
-          Atlas<span class="text-[var(--modern-sidebar-accent)]">.</span>
+          Atlas<span class="text-[var(--app-sidebar-accent)]">.</span>
         </>
       }
       backdrop={
@@ -435,32 +435,34 @@ export function DemoSidebarModern() {
       sidebarProps={{
         addGroup: activeArea.get() === "kunde" ? { label: "Neue Kategorie", onAdd: () => addCategory() } : undefined,
         accentColor: accentColor.get(),
+        // Menus and flyouts are portaled out of the shell; this class gives them the glass look too.
+        popoverClass: "modern-popover",
         userName: fullName(),
         userInitials: initials(),
-        userAvatar: <ModernSidebarCssAvatar />,
+        userAvatar: <AppSidebarCssAvatar />,
         onUserClick: () => settingsOpen.set(!settingsOpen.get()),
       }}
       sidebarExtra={
-        <ModernSettingsSidebar open={settingsOpen} title={settingsLabel} class={"modern-shell-settings"}>
-          <ModernSettingsPanel
+        <AppSettingsSidebar open={settingsOpen} title={settingsLabel} class={"app-shell-settings"}>
+          <AppSettingsPanel
             name={fullName()}
             email={email.get()}
-            userAvatar={<ModernSidebarCssAvatar />}
-            banner={<ModernSidebarCssBanner accentColor={accentColor.get()} />}
+            userAvatar={<AppSidebarCssAvatar />}
+            banner={<AppSidebarCssBanner accentColor={accentColor.get()} />}
             sections={sections}
             logoutLabel={"Abmelden"}
             logoutPlacement={"bottom"}
           />
-        </ModernSettingsSidebar>
+        </AppSettingsSidebar>
       }
       navigationExtra={
         <Show when={active() === settingsPageKey}>
-          <ModernSettingsNav
-            class={"modern-shell-settings-nav"}
+          <AppSettingsNav
+            class={"app-shell-settings-nav"}
             title={settingsLabel}
             name={fullName()}
             email={email.get()}
-            userAvatar={<ModernSidebarCssAvatar />}
+            userAvatar={<AppSidebarCssAvatar />}
             accentColor={accentColor.get()}
             items={settingsPages.map((page) => ({
               icon: page.icon,
@@ -481,13 +483,13 @@ export function DemoSidebarModern() {
           <>
             <h1 class={"text-2xl font-semibold mb-6"}>
               {projectById(active())?.label ??
-                demoSidebarModernAdminGroups[0]?.items.find((item) => item.id === active())?.label ??
+                demoAppSidebarAdminGroups[0]?.items.find((item) => item.id === active())?.label ??
                 active()}
             </h1>
             <p class={"demo-modern-placeholder text-muted-foreground"}>
               {projectById(active())
                 ? `Platzhalter für ${projectById(active())?.label}. Doppelklick oder F2 in der Sidebar zum Umbenennen.`
-                : `Noch keine ${demoSidebarModernAdminGroups[0]?.items.find((item) => item.id === active())?.label ?? active()} vorhanden.`}
+                : `Noch keine ${demoAppSidebarAdminGroups[0]?.items.find((item) => item.id === active())?.label ?? active()} vorhanden.`}
             </p>
           </>
         }
@@ -505,7 +507,7 @@ export function DemoSidebarModern() {
               <SettingsCard>
                 <div class={"flex items-center gap-4 pb-4 mb-4 border-b border-neutral-200 dark:border-white/10"}>
                   <div class={"size-16 shrink-0 rounded-full overflow-hidden"}>
-                    <ModernSidebarCssAvatar />
+                    <AppSidebarCssAvatar />
                   </div>
                   <div class={"flex flex-col gap-1 min-w-0"}>
                     <span class={"text-sm font-medium"}>Profilbild</span>
@@ -748,11 +750,11 @@ export function DemoSidebarModern() {
             </div>
           </Match>
           <Match when={settingsPage.get() === "appearance"}>
-            <ModernSettingsPanel class={"max-w-2xl"} sections={sections} />
+            <AppSettingsPanel class={"max-w-2xl"} sections={sections} />
           </Match>
         </Switch>
       </Show>
-    </ModernAppShell>
+    </AppShell>
   )
 }
 
