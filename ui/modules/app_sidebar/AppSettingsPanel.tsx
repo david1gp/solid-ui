@@ -91,7 +91,7 @@ function Card(p: { class?: string; compact?: boolean; children: JSXElement }) {
     <div
       class={classArr(
         p.compact ? "p-1" : "p-4",
-        "rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]",
+        "app-settings-card rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]",
         p.class,
       )}
     >
@@ -245,11 +245,12 @@ function Swatch(p: { option: AppSidebarUserMenuOption; selected: boolean; onClic
       style={{
         "background-color": p.option.color,
         "outline-color": p.option.color,
+        "--app-swatch": p.option.color,
         // Contrast-aware check mark: near-black on light accents (yellow, green), white otherwise.
         color: p.option.color ? `oklch(from ${p.option.color} clamp(0.18, (0.7 - l) * 1000, 1) 0 0)` : undefined,
       }}
       class={classArr(
-        "flex items-center justify-center size-8 rounded-lg cursor-pointer text-white", // layout, flat rounded square
+        "app-settings-swatch flex items-center justify-center size-8 rounded-lg cursor-pointer text-white", // layout, flat rounded square
         "outline-solid outline-offset-2 transition-[outline-width] duration-150 motion-reduce:transition-none", // ring
         // No opacity/filter on hover: it promotes a compositing layer and makes the surrounding text re-rasterize (visible jump).
         p.selected ? "outline-2" : "outline-0 hover:outline-2",

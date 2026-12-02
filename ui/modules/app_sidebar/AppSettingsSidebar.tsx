@@ -42,7 +42,7 @@ export function AppSettingsSidebar(p: AppSettingsSidebarProps) {
         inert={!isOpen()}
         onKeyDown={(e) => e.key === "Escape" && p.open.set(false)}
         class={classArr(
-          "absolute top-0 left-full z-40 h-full overflow-hidden", // layout
+          "app-settings-sidebar absolute top-0 left-full z-40 h-full overflow-hidden", // layout
           "bg-neutral-50 dark:bg-[#202124]", // background
           "transition-[width,opacity] w-80 aria-hidden:w-0 opacity-100 aria-hidden:opacity-0", // animation
           "aria-[hidden=false]:border-r aria-[hidden=false]:border-neutral-200 dark:aria-[hidden=false]:border-white/10 aria-[hidden=false]:shadow-xl",
@@ -61,7 +61,7 @@ export function AppSettingsSidebar(p: AppSettingsSidebarProps) {
               title={ttt("Close")}
               aria-label={ttt("Close")}
               class={classArr(
-                "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer", // layout
+                "app-settings-close flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer", // layout
                 "text-neutral-950 dark:text-neutral-50 hover:bg-black/5 dark:hover:bg-white/10", // hover
               )}
             >

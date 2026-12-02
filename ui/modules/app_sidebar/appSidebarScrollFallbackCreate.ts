@@ -1,4 +1,4 @@
-import { onCleanup } from "solid-js"
+import { onCleanup, untrack } from "solid-js"
 import { appSidebarScrollFallbackResolve } from "#ui/modules/app_sidebar/appSidebarScrollFallbackResolve.js"
 
 /** Rows kept visible per scrollable group before the nav falls back to scrolling as a whole. */
@@ -137,7 +137,8 @@ export function appSidebarScrollFallbackCreate(p: { enabled: () => boolean }): {
     scheduled = false
     if (!nav) return
     // Rail and other collapsed modes have no scrolling lists: the nav scrolls as a whole.
-    if (!p.enabled()) {
+    // Untracked: also runs synchronously from the nav ref callback, which is no tracking scope.
+    if (!untrack(p.enabled)) {
       cancelPendingActivation()
       apply(true, new Map())
       return

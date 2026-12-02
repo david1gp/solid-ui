@@ -1,9 +1,10 @@
 import { mdiChevronDown } from "@adaptive-ds/mdi/mdiChevronDown.js"
 import Popover from "@corvu-next/popover"
-import { For, Show } from "solid-js"
+import { For, Show, useContext } from "solid-js"
 import { ttt } from "#ui/i18n/ttt.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { appAreaSwitcherStateCreate } from "#ui/modules/app_sidebar/appAreaSwitcherStateCreate.js"
+import { appSidebarPopoverContext } from "#ui/modules/app_sidebar/appSidebarPopoverContext.js"
 
 export function AppAreaSwitcher(p: {
   areas: { id: string; label: string; icon: string }[]
@@ -14,9 +15,10 @@ export function AppAreaSwitcher(p: {
   accentColor?: string
 }) {
   const flyout = appAreaSwitcherStateCreate()
+  const styling = useContext(appSidebarPopoverContext)
   return (
     <Show when={p.areas.length >= 2}>
-      <div class="px-2">
+      <div class="app-area-switcher px-2">
         <Show
           when={!p.collapsed && (p.areas.length <= 3 || p.mobile)}
           fallback={
@@ -45,9 +47,7 @@ export function AppAreaSwitcher(p: {
               <Popover.Portal>
                 <Popover.Content
                   style={p.accentColor ? { "--app-sidebar-accent": p.accentColor } : undefined}
-                  class={
-                    "z-50 min-w-44 p-1 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]"
-                  }
+                  class={`app-sidebar-popover z-50 min-w-44 p-1 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124] ${styling.popoverClass() ?? ""}`}
                 >
                   <For each={p.areas}>
                     {(area) => (
