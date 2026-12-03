@@ -1,18 +1,10 @@
+import { onSettled } from "solid-js"
+import { dotFieldMount } from "#src/app/demos/dotFieldMount.js"
 import "./DotGridBackdrop.css"
 
-/** Enough 48px hover cells to cover a 4K viewport (80 × 45); extra cells are clipped. */
-const cells = Array.from({ length: 80 * 45 })
-
-/**
- * Viewport-pinned single-color dot pattern; dots near the pointer are pushed outward (pure CSS, `:hover` lenses).
- * Content wrappers that should let the pointer through to the dots need `data-dot-grid-passthrough`.
- */
+/** Viewport-pinned orange dot grid; dots are pushed away from the mouse and spring back (canvas, CSS fallback). */
 export function DotGridBackdrop() {
-  return (
-    <div aria-hidden="true" class={"dot-grid-backdrop"}>
-      {cells.map(() => (
-        <span />
-      ))}
-    </div>
-  )
+  let canvas: HTMLCanvasElement | undefined
+  onSettled(() => (canvas ? dotFieldMount(canvas) : undefined))
+  return <canvas ref={canvas} class={"dot-grid-backdrop"} />
 }

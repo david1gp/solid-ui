@@ -63,7 +63,6 @@ export function DemosOverview() {
       <DotGridBackdrop />
       <SiteNavHeader />
       <div
-        data-dot-grid-passthrough
         class={classArr(
           "flex flex-col items-center justify-center", // layout
           "bg-transparent", // background
@@ -72,7 +71,7 @@ export function DemosOverview() {
       >
         <div
           class={classArr(
-            "pointer-events-auto w-full max-w-5xl rounded-2xl border border-border/50 bg-background/60 px-6 py-4 shadow-xl backdrop-blur-xl dark:bg-[#222326]/60", // layout and surface
+            "w-full max-w-5xl rounded-2xl border border-border/50 bg-background/60 px-6 py-4 shadow-xl backdrop-blur-xl dark:bg-[#222326]/60", // layout and surface
           )}
         >
           <TabsTop
