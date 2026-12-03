@@ -127,7 +127,7 @@ export function demoAppSidebarGroupsCreate(p: {
         separator: true,
         collapsible: true,
         scrollable: true,
-        scrollListClass: "rounded-md bg-black/[0.04] dark:bg-white/[0.04]",
+        scrollListClass: "rounded-md bg-black/[0.06] dark:bg-black/30",
         // New categories start open so the first entry can be added right away.
         defaultOpen: category.id !== "projects",
         get autoEdit() {
