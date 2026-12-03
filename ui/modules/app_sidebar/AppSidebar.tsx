@@ -293,68 +293,75 @@ export function AppSidebar(p: AppSidebarProps) {
                         <RailGroupButton group={group()} accentColor={p.accentColor} />
                       </Collapsible>
                     </Show>
-                    <Collapsible
-                      open={itemsVisible()}
-                      class={scrollableActive() && itemsVisible() ? "min-h-0 flex-1" : undefined}
-                      contentClass={scrollableActive() ? "flex min-h-0 flex-1 flex-col" : undefined}
+                    <div
+                      class={
+                        scrollableActive() && group().scrollListClass
+                          ? classArr("flex min-h-0 flex-col", itemsVisible() && "flex-1", group().scrollListClass)
+                          : "contents"
+                      }
                     >
-                      <Show when={itemsMounted() || itemsVisible()}>
-                        <Show
-                          when={scrollableActive()}
-                          fallback={
+                      <Collapsible
+                        open={itemsVisible()}
+                        class={scrollableActive() && itemsVisible() ? "min-h-0 flex-1" : undefined}
+                        contentClass={scrollableActive() ? "flex min-h-0 flex-1 flex-col" : undefined}
+                      >
+                        <Show when={itemsMounted() || itemsVisible()}>
+                          <Show
+                            when={scrollableActive()}
+                            fallback={
+                              <div
+                                class={classArr("flex flex-col gap-0.5", group().scrollable && group().scrollListClass)}
+                              >
+                                <GroupItems
+                                  group={group()}
+                                  accentColor={p.accentColor}
+                                  showLabels={isOpen()}
+                                  labelClass={fade()}
+                                />
+                              </div>
+                            }
+                          >
+                            {/* -ml-2 pl-2: the list clips horizontally; keep the active accent bar inside its box. */}
                             <div
-                              class={classArr("flex flex-col gap-0.5", group().scrollable && group().scrollListClass)}
+                              ref={listFade.scrollerRef}
+                              onScroll={listFade.handleScroll}
+                              data-scroll-list={""}
+                              class={classArr(
+                                "app-sidebar-scroll-list -ml-2 pl-2 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto",
+                              )}
                             >
                               <GroupItems
                                 group={group()}
                                 accentColor={p.accentColor}
                                 showLabels={isOpen()}
+                                showAddItem={false}
                                 labelClass={fade()}
                               />
                             </div>
-                          }
-                        >
-                          {/* -ml-2 pl-2: the list clips horizontally; keep the active accent bar inside its box. */}
-                          <div
-                            ref={listFade.scrollerRef}
-                            onScroll={listFade.handleScroll}
-                            data-scroll-list={""}
-                            class={classArr(
-                              "app-sidebar-scroll-list -ml-2 pl-2 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto",
-                              group().scrollListClass,
-                            )}
-                          >
-                            <GroupItems
-                              group={group()}
-                              accentColor={p.accentColor}
-                              showLabels={isOpen()}
-                              showAddItem={false}
-                              labelClass={fade()}
-                            />
-                          </div>
-                        </Show>
-                      </Show>
-                    </Collapsible>
-                    <Show when={scrollableActive()}>
-                      <Collapsible open={itemsVisible()}>
-                        <Show when={group().addItem}>
-                          {(add) => (
-                            <button
-                              type={"button"}
-                              onClick={() => add().onAdd()}
-                              data-nav-add={""}
-                              class={classArr(
-                                appSidebarNavButtonClass,
-                                "app-sidebar-add w-full shrink-0 text-neutral-500 dark:text-neutral-400",
-                              )}
-                            >
-                              <Icon path={add().icon ?? mdiPlus} class={"size-4"} />
-                              <span class={"truncate whitespace-nowrap"}>{add().label}</span>
-                            </button>
-                          )}
+                          </Show>
                         </Show>
                       </Collapsible>
-                    </Show>
+                      <Show when={scrollableActive()}>
+                        <Collapsible open={itemsVisible()}>
+                          <Show when={group().addItem}>
+                            {(add) => (
+                              <button
+                                type={"button"}
+                                onClick={() => add().onAdd()}
+                                data-nav-add={""}
+                                class={classArr(
+                                  appSidebarNavButtonClass,
+                                  "app-sidebar-add w-full shrink-0 text-neutral-500 dark:text-neutral-400",
+                                )}
+                              >
+                                <Icon path={add().icon ?? mdiPlus} class={"size-4"} />
+                                <span class={"truncate whitespace-nowrap"}>{add().label}</span>
+                              </button>
+                            )}
+                          </Show>
+                        </Collapsible>
+                      </Show>
+                    </div>
                   </div>
                 </Collapsible>
               )
