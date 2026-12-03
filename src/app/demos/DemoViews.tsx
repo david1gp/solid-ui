@@ -36,6 +36,9 @@ const fullscreenDemos = new Set([
   "Footer-Modern",
 ])
 
+/** Component demos shown over the calm (subtle) dot grid backdrop. */
+const dotBackdropDemos = new Set(["DemoIcons", "DemoCard"])
+
 /** Display labels overriding the name derived from the demo key (prefix "Demo" stripped). */
 const demoDisplayNames: Record<string, string> = {
   DemoAppSidebar: "Sidebar-Simple",
@@ -266,6 +269,9 @@ export function DemoComponent(props: { category: string; compName: string }) {
   })
   return (
     <LayoutWrapperDemo title={props.compName}>
+      <Show when={dotBackdropDemos.has(props.compName)}>
+        <DotGridBackdrop fixed />
+      </Show>
       <Show when={fullscreenDemos.has(props.compName)} fallback={<SiteNavHeader />}>
         <HomeButtonFloating />
       </Show>
