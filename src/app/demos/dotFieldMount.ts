@@ -1,28 +1,32 @@
 /** Dot spacing in CSS px; must match `--dot-grid-gap` in DotGridBackdrop.css (static fallback). */
 const gap = 24
-/** Pointer influence radius in CSS px. */
-const radius = 150
-/** Outward push per frame at the pointer, falling off linearly to 0 at `radius`. */
-const pushStrength = 0.55
 /** Spring pulling a dot back to its grid position. */
 const spring = 0.022
 /** Velocity kept per frame (lower = more damping). */
 const friction = 0.8
 /** Dot radius in CSS px. */
 const dotRadius = 1.6
-/** Glow blur radius around each dot in CSS px. */
-const glowBlur = 5
-/** Half size of the pre-rendered dot sprite (dot + glow) in CSS px. */
-const spriteHalf = dotRadius + glowBlur * 1.5
+
+export interface DotFieldOptions {
+  /** Pointer influence radius in CSS px. */
+  radius: number
+  /** Outward push per frame at the pointer, falling off linearly to 0 at `radius`. */
+  pushStrength: number
+  /** Glow blur radius around each dot in CSS px. */
+  glowBlur: number
+}
 
 /**
  * Draws the orange dot grid over the whole `canvas` box (fixed viewport or a container) and pushes dots away from
  * the mouse; they spring back.
  * The frame loop runs only while dots move (a resting mouse keeps its dent without redrawing). Returns a cleanup function.
  */
-export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
+export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOptions): () => void {
   const ctx = canvas.getContext("2d")
   if (!ctx) return () => {}
+  const { radius, pushStrength, glowBlur } = options
+  /** Half size of the pre-rendered dot sprite (dot + glow) in CSS px. */
+  const spriteHalf = dotRadius + glowBlur * 1.5
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   let width = 0
@@ -60,8 +64,12 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
     draw()
   }
 
-  function readColor() {
-    color = getComputedStyle(canvas).color
+  /** Reads the dot color (CSS `color`, may follow a page accent); returns whether it changed. */
+  function readColor(): boolean {
+    const next = getComputedStyle(canvas).color
+    if (next === color) return false
+    color = next
+    return true
   }
 
   function spriteRender() {
@@ -130,7 +138,8 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   }
 
   function wake() {
-    if (!frame && !reducedMotion && !document.hidden) frame = requestAnimationFrame(loop)
+    if (frame || reducedMotion || document.hidden) return
+    frame = requestAnimationFrame(loop)
   }
 
   function onPointerMove(event: PointerEvent) {
@@ -160,13 +169,18 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
     resizeTimer = window.setTimeout(resize, 150)
   })
 
-  // Theme switch toggles `.dark` on <html>; repaint in the new dot color.
+  // Theme switch (`.dark` on <html>) or a page accent change (inline `--app-sidebar-accent` etc.) can change the
+  // dot color; repaint only when the resolved color actually differs.
   const themeObserver = new MutationObserver(() => {
-    readColor()
+    if (!readColor()) return
     spriteRender()
     draw()
   })
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["class", "style"],
+  })
 
   readColor()
   resize()

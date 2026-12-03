@@ -1,11 +1,13 @@
 /*
- * Orange dot grid behind demo pages. The canvas (dotFieldMount.ts) draws the dots and pushes them away from the
- * mouse; until it is ready (or without JS) the same grid is shown as a static CSS background.
- * `color` is the dot color the canvas reads.
+ * Dot grid behind demo pages. The canvas (dotFieldMount.ts) draws the dots and pushes them away from the mouse;
+ * until it is ready (or without JS) the same grid is shown as a static CSS background.
+ * The canvas reads its dot color from CSS `color`: `--dot-grid-color` if a page sets one (e.g. its accent),
+ * otherwise the variant default (neutral gray, or the site accent for the showcase variant).
  */
 
 .dot-grid-backdrop {
   --dot-grid-gap: 24px;
+  --dot-grid-default: rgb(82 82 91 / 0.32);
 
   position: absolute;
   inset: 0;
@@ -14,11 +16,20 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  color: rgb(249 115 22 / 0.55);
+  color: var(--dot-grid-color, var(--dot-grid-default));
 }
 
 .dark .dot-grid-backdrop {
-  color: rgb(251 146 60 / 0.75);
+  --dot-grid-default: rgb(212 212 216 / 0.3);
+}
+
+/* Site accent (#5f5fd3, as on the index tabs). */
+.dot-grid-backdrop-showcase {
+  --dot-grid-default: rgb(95 95 211 / 0.5);
+}
+
+.dark .dot-grid-backdrop-showcase {
+  --dot-grid-default: rgb(145 145 240 / 0.7);
 }
 
 /* Viewport-pinned variant for scrolling pages such as the demo index. */
@@ -26,14 +37,13 @@
   position: fixed;
 }
 
-/* Static fallback: glowing dots on multiples of the gap, matching the canvas grid. */
+/* Static fallback: dots with a faint halo on multiples of the gap, matching the canvas grid. */
 .dot-grid-backdrop:not([data-ready]) {
-  /* Core dot plus a faint halo, approximating the canvas glow. */
   background-image: radial-gradient(
     circle at center,
     currentColor 1.6px,
-    color-mix(in srgb, currentColor 35%, transparent) 2.4px,
-    transparent 6px
+    color-mix(in srgb, currentColor 25%, transparent) 2.4px,
+    transparent 4.5px
   );
   background-size: var(--dot-grid-gap) var(--dot-grid-gap);
   background-position: calc(var(--dot-grid-gap) / -2) calc(var(--dot-grid-gap) / -2);

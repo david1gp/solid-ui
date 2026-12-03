@@ -59,7 +59,7 @@ export function DemosOverview() {
   const options = ["overview", "howto", ...categories]
   return (
     <LayoutWrapperDemo title={"demos"}>
-      <DotGridBackdrop fixed />
+      <DotGridBackdrop fixed variant={"showcase"} />
       <SiteNavHeader />
       <div
         class={classArr(
@@ -197,7 +197,7 @@ export function DemosCategory(props: { category: string }) {
   })
   return (
     <LayoutWrapperDemo title={props.category}>
-      <DotGridBackdrop fixed />
+      <DotGridBackdrop fixed variant={"showcase"} />
       <SiteNavHeader />
       <div
         class={classArr(

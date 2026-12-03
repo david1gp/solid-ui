@@ -8,6 +8,8 @@
 .modern-shell,
 .modern-popover {
   --modern-accent: var(--app-sidebar-accent, #8b5cf6);
+  /* Backdrop dots (DotGridBackdrop) follow the accent. */
+  --dot-grid-color: color-mix(in srgb, var(--modern-accent) 45%, transparent);
   /* Vivid gradient: accent -> hue-shifted accent, slightly deepened. */
   --modern-active-from: color-mix(in oklab, var(--modern-accent) 88%, black);
   --modern-active-to: color-mix(in oklab, oklch(from var(--modern-accent) l c calc(h + 40)) 88%, black);
