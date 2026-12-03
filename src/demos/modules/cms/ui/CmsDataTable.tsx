@@ -182,7 +182,7 @@ export function CmsDataTable<T>(props: CmsDataTableProps<T>) {
           </tbody>
         </table>
         <Show when={state.pageRows().length === 0}>
-          <p class="p-4 text-gray-500">{state.labels().noResults}</p>
+          <p class="p-4 text-gray-500 dark:text-gray-400">{state.labels().noResults}</p>
         </Show>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2">

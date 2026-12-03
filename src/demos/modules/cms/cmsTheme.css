@@ -25,13 +25,23 @@
   filter: blur(var(--cms-background-blur, 0px));
 }
 
-.dark [data-cms-background]:not([data-cms-background="plain"])::before {
+[data-cms-background]:not([data-cms-background="plain"])::before {
   background-image:
     linear-gradient(
-      rgb(0 0 0 / calc(0.45 + var(--cms-background-overlay, 0) * 0.55)),
-      rgb(0 0 0 / calc(0.45 + var(--cms-background-overlay, 0) * 0.55))
+      rgb(var(--cms-scrim-color) / var(--cms-scrim-alpha)),
+      rgb(var(--cms-scrim-color) / var(--cms-scrim-alpha))
     ),
     var(--cms-background-image, none);
+}
+
+[data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-strong {
+  color: var(--cms-on-bg-strong);
+}
+[data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-muted {
+  color: var(--cms-on-bg-muted);
+}
+[data-cms-root][data-cms-background="image"] :is(.cms-on-bg-strong, .cms-on-bg-muted) {
+  text-shadow: var(--cms-on-bg-shadow);
 }
 
 [data-cms-surface]:not([data-cms-surface="solid"]) .cms-surface,
@@ -102,4 +112,21 @@
   border-color: color-mix(in srgb, var(--cms-surface-border) 65%, transparent);
   -webkit-backdrop-filter: blur(var(--cms-glass-blur, 12px));
   backdrop-filter: blur(var(--cms-glass-blur, 12px));
+}
+
+[data-cms-root][data-cms-background]:not([data-cms-background="plain"])[data-cms-surface="glass"]
+  :is(.cms-card, .cms-tile) {
+  background-color: color-mix(
+    in srgb,
+    var(--cms-surface-color) max(90%, var(--cms-glass-opacity, 0.8) * 100%),
+    transparent
+  );
+}
+
+[data-cms-root][data-cms-surface="glass"] :is(header, aside).cms-surface {
+  background-color: color-mix(
+    in srgb,
+    var(--cms-surface-color) max(90%, var(--cms-glass-opacity, 0.8) * 100%),
+    transparent
+  );
 }

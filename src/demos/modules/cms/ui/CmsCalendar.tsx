@@ -56,7 +56,7 @@ export function CmsCalendar<T>(props: Props<T>) {
         <div class="grid min-w-[35rem] grid-cols-7">
           <For each={days().slice(0, 7)}>
             {(day) => (
-              <div class="p-2 text-xs text-neutral-500">
+              <div class="p-2 text-xs text-neutral-600 dark:text-neutral-400">
                 {new Intl.DateTimeFormat(locale(), { weekday: "short" }).format(day)}
               </div>
             )}

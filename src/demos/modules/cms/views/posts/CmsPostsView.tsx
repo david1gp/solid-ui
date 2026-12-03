@@ -311,11 +311,11 @@ export function CmsPostsView(p: { id?: string }) {
   const open = (post: Post) => cmsNavigate("posts", post.id)
   const cardPost = (post: Post) => (
     <button type="button" class="w-full text-left" onClick={() => open(post)}>
-      <strong class="block">{post.title}</strong>
-      <span class="mt-1 block text-xs text-neutral-500">
+      <strong class="block dark:text-neutral-100">{post.title}</strong>
+      <span class="mt-1 block text-xs text-neutral-600 dark:text-neutral-300">
         {status(post)} · {new Intl.DateTimeFormat(cmsLocale.get()).format(new Date(`${post.date}T12:00:00`))}
       </span>
-      <span class="mt-2 block text-sm text-neutral-500">{post.excerpt}</span>
+      <span class="mt-2 block text-sm text-neutral-600 dark:text-neutral-300">{post.excerpt}</span>
     </button>
   )
   const confirmAction = (next: { id: string; kind: "delete" | "archive" | "restore" }) => {
@@ -367,7 +367,7 @@ export function CmsPostsView(p: { id?: string }) {
                   {(v) => (
                     <button
                       type="button"
-                      class={tabClass(view() === v[0])}
+                      class={`${tabClass(view() === v[0])} ${view() === v[0] ? "" : "cms-on-bg-muted"}`}
                       aria-pressed={view() === v[0] ? "true" : "false"}
                       onClick={() => setView(v[0])}
                     >

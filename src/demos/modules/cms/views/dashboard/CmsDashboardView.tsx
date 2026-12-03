@@ -12,7 +12,7 @@ export function CmsDashboardView(_props: { id?: string }) {
       <div class="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(280px,0.4fr)]">
         <div class="min-w-0 space-y-8">
           <header>
-            <h1 class="text-2xl font-semibold tracking-tight">{state.text().welcome}</h1>
+            <h1 class="cms-on-bg-strong text-2xl font-semibold tracking-tight">{state.text().welcome}</h1>
           </header>
           <div class="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)]">
             <CmsDashboardSiteInfoCard state={state} />

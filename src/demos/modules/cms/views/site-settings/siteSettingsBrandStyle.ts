@@ -1,6 +1,7 @@
+import { siteSettingsBackgroundScrim } from "./siteSettingsBackgroundScrim.js"
 import type { SiteSettings } from "./siteSettingsSchema.js"
 
-export function siteSettingsBrandStyle(brand: SiteSettings["brand"]) {
+export function siteSettingsBrandStyle(brand: SiteSettings["brand"], appMode: "light" | "dark" = "light") {
   const rgb = [1, 3, 5].map((index) => Number.parseInt(brand.primaryColor.slice(index, index + 2), 16) / 255)
   const luminance = rgb
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
@@ -14,6 +15,7 @@ export function siteSettingsBrandStyle(brand: SiteSettings["brand"]) {
   }[brand.font]
   const { theme } = brand
   const background = theme.background
+  const scrim = siteSettingsBackgroundScrim(brand, appMode)
   const image =
     background.kind === "gradient"
       ? `linear-gradient(${background.gradientAngle}deg, ${background.gradientFrom}, ${background.gradientTo})`
@@ -38,6 +40,11 @@ export function siteSettingsBrandStyle(brand: SiteSettings["brand"]) {
     "--cms-background-image": image,
     "--cms-background-color": background.kind === "plain" ? "transparent" : background.color,
     "--cms-background-overlay": String(background.overlayOpacity),
+    "--cms-scrim-alpha": String(scrim.alpha),
+    "--cms-scrim-color": scrim.lightInk ? "0 0 0" : "255 255 255",
+    "--cms-on-bg-strong": scrim.strong,
+    "--cms-on-bg-muted": scrim.muted,
+    "--cms-on-bg-shadow": scrim.lightInk ? "0 1px 3px #000" : "0 1px 3px #fff",
     "--cms-background-blur": `${background.blur}px`,
     "--cms-accent": brand.primaryColor,
     "--cms-accent-foreground": luminance > 0.179 ? "#000000" : "#ffffff",
