@@ -25,6 +25,11 @@
   filter: blur(var(--cms-background-blur, 0px));
 }
 
+/* "Punkte" background: the background color (::before) with the DotGridBackdrop canvas on top, tinted with the accent. */
+[data-cms-root][data-cms-background="dots"] {
+  --dot-grid-color: color-mix(in srgb, var(--cms-accent) 45%, transparent);
+}
+
 [data-cms-background]:not([data-cms-background="plain"])::before {
   background-image:
     linear-gradient(

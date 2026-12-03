@@ -412,7 +412,7 @@ export function DemoCMS() {
         data-cms-shadow={siteSettingsStore.siteSettingsDraft().brand.theme.shadow}
         data-cms-density={siteSettingsStore.siteSettingsDraft().brand.theme.density}
       >
-        <Show when={siteSettingsStore.siteSettingsDraft().brand.theme.background.kind === "plain"}>
+        <Show when={["plain", "dots"].includes(siteSettingsStore.siteSettingsDraft().brand.theme.background.kind)}>
           <DotGridBackdrop />
         </Show>
         <Show when={!(active() === settingsPageKey && mobile())}>

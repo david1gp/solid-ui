@@ -60,6 +60,7 @@ export function siteSettingsBrandingStateCreate() {
         color: "Farbe",
         gradient: "Verlauf",
         image: "Bild",
+        dots: "Punkte",
       }
       return t(value, labels[value] ?? value)
     },

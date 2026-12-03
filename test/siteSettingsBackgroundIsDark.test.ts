@@ -120,3 +120,15 @@ test("ink selection handles pastel, dark colors, and unknown images", () => {
   expect(image.lightInk).toBe(true)
   expect(image.alpha).toBeLessThanOrEqual(0.6)
 })
+
+test("dots background uses its background color for palette and paints it", () => {
+  const brand = structuredClone(siteSettingsDefaults.brand)
+  const bg = brand.theme.background
+  bg.kind = "dots"
+  bg.color = "#f3f4f6"
+  expect(siteSettingsBackgroundIsDark(brand)).toBe(false)
+  expect(siteSettingsBrandStyle(brand)["--cms-background-color"]).toBe("#f3f4f6")
+  expect(siteSettingsBrandStyle(brand)["--cms-background-image"]).toBe("none")
+  bg.color = "#0f172a"
+  expect(siteSettingsBackgroundIsDark(brand)).toBe(true)
+})

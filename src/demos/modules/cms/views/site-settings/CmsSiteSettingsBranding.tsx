@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { cmsButtonClass } from "../../ui/cmsButtonClass.js"
 import { siteSettingsBrandingStateCreate } from "./siteSettingsBrandingStateCreate.js"
 import { siteSettingsBrandStyle } from "./siteSettingsBrandStyle.js"
@@ -309,10 +310,12 @@ export function CmsSiteSettingsBranding() {
               class="block w-full rounded border px-3 py-2"
               value={state.brand().theme.background.kind}
               onChange={(e) =>
-                state.updateBackground({ kind: e.currentTarget.value as "plain" | "color" | "gradient" | "image" })
+                state.updateBackground({
+                  kind: e.currentTarget.value as "plain" | "color" | "gradient" | "image" | "dots",
+                })
               }
             >
-              <For each={["plain", "color", "gradient", "image"]}>
+              <For each={["plain", "color", "dots", "gradient", "image"]}>
                 {(v) => <option value={v}>{state.option(v)}</option>}
               </For>
             </select>
@@ -423,6 +426,9 @@ export function CmsSiteSettingsBranding() {
           }}
           class="rounded-xl border p-6"
         >
+          <Show when={state.brand().theme.background.kind === "dots"}>
+            <DotGridBackdrop />
+          </Show>
           <div class="cms-card max-w-md space-y-3 p-5 text-neutral-900 dark:text-neutral-100">
             <Show when={state.brand().logoUrl}>
               <img

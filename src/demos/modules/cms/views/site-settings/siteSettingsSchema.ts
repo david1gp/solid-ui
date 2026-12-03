@@ -40,7 +40,7 @@ export const siteSettingsSchema = v.object({
       v.object({
         surface: v.picklist(["solid", "outline", "elevated", "glass"]),
         background: v.object({
-          kind: v.picklist(["plain", "color", "gradient", "image"]),
+          kind: v.picklist(["plain", "color", "gradient", "image", "dots"]),
           color: v.pipe(v.string(), v.regex(/^#[0-9a-fA-F]{6}$/)),
           gradientFrom: v.pipe(v.string(), v.regex(/^#[0-9a-fA-F]{6}$/)),
           gradientTo: v.pipe(v.string(), v.regex(/^#[0-9a-fA-F]{6}$/)),
