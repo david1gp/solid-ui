@@ -14,7 +14,7 @@ export function DemoLoaders(p: MayHaveClass) {
   //     return <LoaderSpin4Square class={p.class} />
   // }
   return (
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-12 p-4 py-8">
       <LoaderShuffle9Squares class={p.class} />
       <LoaderShuffle4Dots class={p.class} />
       <LoaderSpin4Square class={p.class} />

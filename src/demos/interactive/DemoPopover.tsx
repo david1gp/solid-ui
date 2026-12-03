@@ -6,7 +6,7 @@ import { CorvuPopoverIcon } from "#ui/interactive/popover/CorvuPopoverIcon.jsx"
 
 export function DemoPopover() {
   return (
-    <div class="p-4">
+    <div class="mx-auto max-w-3xl p-4 py-6">
       <h1 class="text-3xl font-bold mb-6">Popover Demo</h1>
       <div class="space-y-8">
         <section>
@@ -34,7 +34,7 @@ export function DemoPopover() {
         </section>
         <section>
           <h2 class="text-2xl font-bold mb-4">Alignment</h2>
-          <div class="grid grid-cols-3 gap-4">
+          <div class="grid max-w-md grid-cols-3 gap-4">
             <div class="flex flex-col items-start gap-2">
               <span class="text-sm text-muted-foreground">Start</span>
               <BasicPopover />

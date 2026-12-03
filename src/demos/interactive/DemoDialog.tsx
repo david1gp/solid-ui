@@ -3,14 +3,12 @@ import { LongContent } from "#src/demos/interactive/LongContent.jsx"
 import { buttonVariant } from "#ui/interactive/button/buttonCva.js"
 import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 import { CorvuDialogIcon } from "#ui/interactive/dialog/CorvuDialogIcon.jsx"
-import { classesGridCols4xl } from "#ui/static/grid/classesGridCols.js"
-import { classArr } from "#ui/utils/classArr.js"
 
 export function DemoDialog() {
   return (
-    <div class="p-4">
+    <div class="mx-auto max-w-3xl p-4 py-6">
       <h1 class="text-3xl font-bold mb-6">Dialog Demo</h1>
-      <div class={classArr(classesGridCols4xl, "gap-4")}>
+      <div class="grid gap-8 sm:grid-cols-2">
         <SimpleDialogDemo />
         <NestedDialogDemo />
         <LongContentDialogDemo />

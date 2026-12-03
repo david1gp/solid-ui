@@ -8,11 +8,13 @@ export function DemoBadge() {
 
   return (
     <PageWrapper>
-      <h2 class="text-2xl font-bold mb-4">Badge Variants</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {variants.map((variant) => (
-          <Badge variant={variant}>{variant.charAt(0).toUpperCase() + variant.slice(1)}</Badge>
-        ))}
+      <div class="mx-auto max-w-3xl py-4">
+        <h2 class="text-2xl font-bold mb-4">Badge Variants</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {variants.map((variant) => (
+            <Badge variant={variant}>{variant.charAt(0).toUpperCase() + variant.slice(1)}</Badge>
+          ))}
+        </div>
       </div>
     </PageWrapper>
   )

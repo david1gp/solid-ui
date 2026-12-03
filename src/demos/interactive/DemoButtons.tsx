@@ -21,9 +21,9 @@ import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
 export function DemoButtons() {
   return (
-    <div class="p-4">
+    <div class="mx-auto max-w-7xl p-4 py-6">
       <h1 class="text-3xl font-bold mb-6">Buttons Demo</h1>
-      <div class="space-y-8">
+      <div class="space-y-10">
         <ButtonVariantsDemo />
         <ButtonIconComponentsDemo />
         <ButtonIconDemo />
