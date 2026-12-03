@@ -30,6 +30,35 @@
   --dot-grid-color: color-mix(in srgb, var(--cms-accent) 45%, transparent);
 }
 
+/*
+ * Dots only belong in the gaps: CMS cards and tiles get an opaque fill. Unlayered on purpose, so it also overrides
+ * translucent utility fills like `dark:bg-neutral-900/60`. Other surfaces (outline, elevated, glass) style these
+ * themselves below.
+ */
+[data-cms-root][data-cms-background="dots"][data-cms-surface="solid"] :is(.cms-card, .cms-tile) {
+  background-color: var(--cms-surface-color);
+}
+[data-cms-root][data-cms-background="dots"][data-cms-surface="solid"] :is(button.cms-card, button.cms-tile):hover {
+  background-color: color-mix(in srgb, var(--cms-surface-color) 92%, var(--cms-surface-border));
+}
+
+/*
+ * Pills, buttons, fields and bordered panels without their own fill. In the components layer, so any explicit
+ * `bg-*` utility (accent pills, selected states, hover colors) still wins.
+ */
+@layer components {
+  [data-cms-root][data-cms-background="dots"]
+    :is(
+      [class*="rounded"][class*="border"],
+      button[class*="border"],
+      select,
+      textarea,
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])
+    ) {
+    background-color: var(--cms-surface-color);
+  }
+}
+
 [data-cms-background]:not([data-cms-background="plain"])::before {
   background-image:
     linear-gradient(
