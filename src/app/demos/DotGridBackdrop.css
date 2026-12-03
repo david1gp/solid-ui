@@ -1,0 +1,82 @@
+/*
+ * Single-color dot pattern behind the demo index. Pure CSS interaction:
+ * the backdrop is a grid of 48px hover cells, each centered on a dot. The hovered cell shows a round "lens"
+ * that repaints the dots with a larger tile size around that center, so nearby dots slide away from the pointer.
+ * The lens grows and fades back via transitions, leaving a soft wake while the pointer moves.
+ */
+
+.dot-grid-backdrop {
+  --dot-grid-gap: 24px;
+  --dot-grid-gap-pushed: 34px;
+  --dot-grid-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --dot-grid-dots: radial-gradient(circle at center, var(--dot-grid-color) 1.25px, transparent 1.9px);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, calc(var(--dot-grid-gap) * 2));
+  grid-auto-rows: calc(var(--dot-grid-gap) * 2);
+  background-image: var(--dot-grid-dots);
+  background-size: var(--dot-grid-gap) var(--dot-grid-gap);
+  /* Dots sit on multiples of the gap, so every cell center (gap + 2·gap·n) is a dot. */
+  background-position: calc(var(--dot-grid-gap) / -2) calc(var(--dot-grid-gap) / -2);
+}
+
+.dot-grid-backdrop > span {
+  position: relative;
+}
+
+.dot-grid-backdrop > span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  /* Opaque page color hides the static dots underneath; the tile centered on the lens is a dot. */
+  background-color: var(--background);
+  background-image: var(--dot-grid-dots);
+  background-size: var(--dot-grid-gap) var(--dot-grid-gap);
+  background-position: center;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  transition:
+    opacity 0.6s ease-out,
+    background-size 0.6s ease-out;
+}
+
+.dot-grid-backdrop > span:hover {
+  z-index: 1;
+}
+
+.dot-grid-backdrop > span:hover::before {
+  opacity: 1;
+  background-size: var(--dot-grid-gap-pushed) var(--dot-grid-gap-pushed);
+  transition-duration: 0.25s;
+}
+
+/*
+ * The backdrop paints at z-index -1, below body and the layout wrappers, which would otherwise swallow the hover.
+ * Let the pointer through them; real content opts back in (siblings, other body children, pointer-events-auto).
+ */
+body:has(.dot-grid-backdrop),
+:has(> .dot-grid-backdrop) {
+  pointer-events: none;
+}
+
+body:has(.dot-grid-backdrop) > :not(:has(> .dot-grid-backdrop)),
+.dot-grid-backdrop,
+.dot-grid-backdrop ~ :not([data-dot-grid-passthrough]) {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-grid-backdrop > span::before {
+    display: none;
+  }
+}

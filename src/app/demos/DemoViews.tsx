@@ -1,6 +1,7 @@
 import { dynamic } from "@solidjs/web"
 import { type Component, createMemo, createSignal, Errored, For, Loading, onSettled, Show } from "solid-js"
 import { DemoShapesBackdrop } from "#src/app/demos/DemoShapesBackdrop.jsx"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { demoGroupsCreate } from "#src/app/demos/demoGroupsCreate.js"
 import { demoList } from "#src/app/demos/demoList.js"
 import { demosOverviewStateCreate } from "#src/app/demos/demosOverviewStateCreate.js"
@@ -59,9 +60,10 @@ export function DemosOverview() {
   const options = ["overview", "howto", ...categories]
   return (
     <LayoutWrapperDemo title={"demos"}>
-      <DemoShapesBackdrop fixed />
+      <DotGridBackdrop />
       <SiteNavHeader />
       <div
+        data-dot-grid-passthrough
         class={classArr(
           "flex flex-col items-center justify-center", // layout
           "bg-transparent", // background
@@ -70,7 +72,7 @@ export function DemosOverview() {
       >
         <div
           class={classArr(
-            "w-full max-w-5xl rounded-2xl border border-border/50 bg-background/60 px-6 py-4 shadow-xl backdrop-blur-xl dark:bg-[#222326]/60", // layout and surface
+            "pointer-events-auto w-full max-w-5xl rounded-2xl border border-border/50 bg-background/60 px-6 py-4 shadow-xl backdrop-blur-xl dark:bg-[#222326]/60", // layout and surface
           )}
         >
           <TabsTop
