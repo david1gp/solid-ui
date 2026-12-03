@@ -88,7 +88,7 @@ function Card(p: { class?: string; compact?: boolean; children: JSXElement }) {
     <div
       class={classArr(
         p.compact ? "p-1" : "p-4",
-        "rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]",
+        "cms-tile rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]",
         p.class,
       )}
     >

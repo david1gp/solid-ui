@@ -1,3 +1,6 @@
+import { siteSettingsStore } from "#src/demos/modules/cms/views/site-settings/siteSettingsStore.js"
+import { siteSettingsBrandStyle } from "#src/demos/modules/cms/views/site-settings/siteSettingsBrandStyle.js"
+import { siteSettingsBackgroundIsDark } from "#src/demos/modules/cms/views/site-settings/siteSettingsBackgroundIsDark.js"
 import { mdiAccountCogOutline } from "@adaptive-ds/mdi/mdiAccountCogOutline.js"
 import { mdiBrightnessAuto } from "@adaptive-ds/mdi/mdiBrightnessAuto.js"
 import { mdiCameraOutline } from "@adaptive-ds/mdi/mdiCameraOutline.js"
@@ -56,6 +59,7 @@ import { cmsNavigation } from "./cms/shell/cmsNavigation.js"
 import { cmsNavigationSync } from "./cms/shell/cmsNavigationSync.js"
 import { cmsViewRegistry } from "./cms/shell/cmsViewRegistry.js"
 import { CmsSaveBar } from "./cms/ui/CmsSaveBar.js"
+import "./cms/cmsTheme.css"
 
 const t = (de: string, en: string) => (cmsLocale.get() === "de" ? de : en)
 const settingsLabel = () => t("Einstellungen", "Settings")
@@ -100,7 +104,7 @@ export function DemoCMS() {
     return () => window.removeEventListener("keydown", closeOnEscape)
   })
   const { collapsed, motionReady } = demoCmsMobileCollapseCreate(settingsOpen)
-  const accentColor = createSignalObject(accentColors[0]!.color)
+  const accentColor = () => siteSettingsStore.siteSettingsDraft().brand.primaryColor
   const fontScale = createSignalObject(1)
   const initial = {
     firstName: "Max",
@@ -249,9 +253,15 @@ export function DemoCMS() {
         ...c,
         label: c.label[cmsLocale.get()],
         get selected() {
-          return accentColor.get() === c.color
+          return accentColor() === c.color
         },
-        onClick: () => accentColor.set(c.color),
+        onClick: () => {
+          siteSettingsStore.updateDraft((current) => ({
+            ...current,
+            brand: { ...current.brand, primaryColor: c.color },
+          }))
+          siteSettingsStore.save()
+        },
       })),
     },
     {
@@ -386,32 +396,68 @@ export function DemoCMS() {
       }
     >
       <div
-        class={"relative isolate flex h-dvh w-full shrink-0 overflow-clip bg-background dark:bg-[#222326]"}
-        style={appFontScaleStyle(fontScale.get())}
+        class={`relative isolate flex h-dvh w-full shrink-0 overflow-clip bg-background dark:bg-[#222326] dark:text-neutral-100 ${siteSettingsBackgroundIsDark(siteSettingsStore.siteSettingsDraft().brand) ? "dark" : ""}`}
+        style={{
+          ...appFontScaleStyle(fontScale.get()),
+          ...siteSettingsBrandStyle(siteSettingsStore.siteSettingsDraft().brand),
+          color: siteSettingsBackgroundIsDark(siteSettingsStore.siteSettingsDraft().brand) ? "#f5f5f5" : undefined,
+          "--color-muted-foreground": siteSettingsBackgroundIsDark(siteSettingsStore.siteSettingsDraft().brand)
+            ? "oklch(0.83 0 0)"
+            : undefined,
+        }}
         data-viewport-shell
+        data-cms-root
+        data-cms-surface={siteSettingsStore.siteSettingsDraft().brand.theme.surface}
+        data-cms-background={siteSettingsStore.siteSettingsDraft().brand.theme.background.kind}
+        data-cms-shadow={siteSettingsStore.siteSettingsDraft().brand.theme.shadow}
+        data-cms-density={siteSettingsStore.siteSettingsDraft().brand.theme.density}
       >
-        <DemoShapesBackdrop />
+        <Show when={siteSettingsStore.siteSettingsDraft().brand.theme.background.kind === "plain"}>
+          <DemoShapesBackdrop />
+        </Show>
         <Show when={!(active() === settingsPageKey && mobile())}>
           <div class={`relative flex shrink-0 ${motionReady() ? "" : "[&_*]:!transition-none"}`}>
             <CmsSidebar
               collapsed={collapsed}
               logo={
-                <span
-                  class={
-                    "flex items-center justify-center size-6 rounded-md bg-black text-white text-sm font-bold dark:bg-white dark:text-black"
+                <Show
+                  when={siteSettingsStore.siteSettingsDraft().brand.logoUrl}
+                  fallback={
+                    <span class="flex size-6 items-center justify-center rounded-md bg-black text-sm font-bold text-white dark:bg-white dark:text-black">
+                      C
+                    </span>
                   }
                 >
-                  C
-                </span>
+                  <>
+                    <img
+                      class={
+                        siteSettingsStore.siteSettingsDraft().brand.logoDarkUrl
+                          ? "size-6 object-contain dark:hidden"
+                          : "size-6 object-contain"
+                      }
+                      src={siteSettingsStore.siteSettingsDraft().brand.logoUrl}
+                      alt=""
+                    />
+                    <Show when={siteSettingsStore.siteSettingsDraft().brand.logoDarkUrl}>
+                      <img
+                        class="hidden size-6 object-contain dark:block"
+                        src={siteSettingsStore.siteSettingsDraft().brand.logoDarkUrl}
+                        alt=""
+                      />
+                    </Show>
+                  </>
+                </Show>
               }
               brand={
-                <>
-                  Atlas<span class={"text-blue-600"}>.</span>
-                </>
+                siteSettingsStore.siteSettingsDraft().company.name || (
+                  <>
+                    Atlas<span class="text-[var(--cms-accent)]">.</span>
+                  </>
+                )
               }
               groups={groups()}
               searchPlaceholder={cmsShellText[cmsLocale.get()].search}
-              accentColor={accentColor.get()}
+              accentColor={accentColor()}
               userName={fullName()}
               userInitials={initials()}
               userAvatar={<CmsSidebarCssAvatar />}
@@ -439,7 +485,7 @@ export function DemoCMS() {
                 name={fullName()}
                 email={email.get()}
                 userAvatar={<CmsSidebarCssAvatar />}
-                banner={<CmsSidebarCssBanner accentColor={accentColor.get()} />}
+                banner={<CmsSidebarCssBanner accentColor={accentColor()} />}
                 sections={sections()}
                 logoutLabel={t("Abmelden", "Sign out")}
                 logoutPlacement={"bottom"}
@@ -454,7 +500,7 @@ export function DemoCMS() {
             name={fullName()}
             email={email.get()}
             userAvatar={<CmsSidebarCssAvatar />}
-            accentColor={accentColor.get()}
+            accentColor={accentColor()}
             items={settingsPages.map((page) => ({
               icon: page.icon,
               label: page.label[cmsLocale.get()],
@@ -467,11 +513,7 @@ export function DemoCMS() {
           />
         </Show>
         <div
-          class="flex min-w-0 flex-1 flex-col overflow-y-auto scroll-pt-16 bg-white dark:bg-[#222326]"
-          style={{
-            "--app-sidebar-accent": accentColor.get(),
-            "--dashboard-accent": "var(--app-sidebar-accent, var(--color-blue-600))",
-          }}
+          class={`flex min-w-0 flex-1 flex-col overflow-y-auto scroll-pt-16 ${siteSettingsStore.siteSettingsDraft().brand.theme.background.kind === "plain" ? "bg-white dark:bg-[#222326]" : ""}`}
         >
           <CmsShellHeader
             group={cmsShellText[cmsLocale.get()][view().group]}
@@ -913,7 +955,9 @@ export function DemoCMS() {
 
 function SettingsCard(p: { children: JSXElement }) {
   return (
-    <div class={"p-4 rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]"}>
+    <div
+      class={"cms-tile p-4 rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]"}
+    >
       {p.children}
     </div>
   )

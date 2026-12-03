@@ -24,6 +24,7 @@ import { CmsMediaView } from "../views/media/CmsMediaView.js"
 import { CmsNotificationsView } from "../views/notifications/CmsNotificationsView.js"
 import { CmsPostsView } from "../views/posts/CmsPostsView.js"
 import { CmsRolesView } from "../views/roles/CmsRolesView.js"
+import { CmsSiteSettingsView } from "../views/site-settings/CmsSiteSettingsView.js"
 import { CmsSystemStatusView } from "../views/system-status/CmsSystemStatusView.js"
 import { CmsTrashView } from "../views/trash/CmsTrashView.js"
 import { CmsUsersView } from "../views/users/CmsUsersView.js"
@@ -57,6 +58,13 @@ export const cmsViewRegistry = {
     icon: mdiTextBoxOutline,
     label: { de: "Inhaltstypen", en: "Content types" },
     component: CmsContentTypesView,
+    layout: "app",
+  },
+  "site-settings": {
+    group: "management",
+    icon: mdiCogOutline,
+    label: { de: "Website-Einstellungen", en: "Site settings" },
+    component: CmsSiteSettingsView,
     layout: "app",
   },
   users: {

@@ -82,7 +82,7 @@ export function CmsSidebar(p: CmsSidebarProps) {
     <aside
       style={p.accentColor ? { "--app-sidebar-accent": p.accentColor } : undefined}
       class={classArr(
-        "flex flex-col shrink-0 h-full overflow-hidden", // layout
+        "cms-surface flex flex-col shrink-0 h-full overflow-hidden", // layout
         "bg-neutral-50 dark:bg-[#202124]", // background
         "border-r border-neutral-200 dark:border-white/10", // border
         "transition-[width]", // animation
