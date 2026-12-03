@@ -16,7 +16,7 @@ export function CmsDashboardAlertIcon(props: {
           ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400"
           : props.type === "error"
             ? "bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-400"
-            : "bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400"
+            : "bg-[var(--cms-accent-soft)] text-[var(--cms-accent)]"
       }`}
     >
       <Icon

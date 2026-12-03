@@ -108,7 +108,7 @@ export function CmsDataTable<T>(props: CmsDataTableProps<T>) {
           </For>
         </div>
       </Show>
-      <div class="w-full max-w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/60">
+      <div class="cms-tile w-full max-w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/60">
         <table class="w-full min-w-max text-left">
           <thead>
             <tr class="border-b border-gray-200 dark:border-neutral-800">

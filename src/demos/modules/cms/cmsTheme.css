@@ -1,0 +1,105 @@
+/* Theme tokens are scoped to the CMS shell, never the surrounding docs site. */
+[data-cms-root] {
+  --cms-surface-color: #fff;
+  --cms-surface-border: #e5e7eb;
+}
+
+.dark [data-cms-root],
+.dark[data-cms-root] {
+  --cms-surface-color: #171717;
+  --cms-surface-border: #262626;
+}
+
+[data-cms-root]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--cms-background-blur, 0px));
+  pointer-events: none;
+  background-color: var(--cms-background-color, transparent);
+  background-image:
+    linear-gradient(rgb(0 0 0 / var(--cms-background-overlay, 0)), rgb(0 0 0 / var(--cms-background-overlay, 0))),
+    var(--cms-background-image, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--cms-background-blur, 0px));
+}
+
+.dark [data-cms-background]:not([data-cms-background="plain"])::before {
+  background-image:
+    linear-gradient(
+      rgb(0 0 0 / calc(0.45 + var(--cms-background-overlay, 0) * 0.55)),
+      rgb(0 0 0 / calc(0.45 + var(--cms-background-overlay, 0) * 0.55))
+    ),
+    var(--cms-background-image, none);
+}
+
+[data-cms-surface]:not([data-cms-surface="solid"]) .cms-surface,
+[data-cms-surface]:not([data-cms-surface="solid"]) .cms-card,
+[data-cms-surface]:not([data-cms-surface="solid"]) .cms-tile {
+  background-color: var(--cms-surface-color);
+  border-color: var(--cms-surface-border);
+}
+
+[data-cms-root] .cms-surface {
+  border-style: solid;
+}
+
+[data-cms-root] aside.cms-surface {
+  border-right-width: var(--cms-border-width, 1px);
+}
+
+[data-cms-root] header.cms-surface {
+  border-bottom-width: var(--cms-border-width, 1px);
+}
+
+[data-cms-root] .cms-card,
+[data-cms-root] .cms-tile {
+  border-width: var(--cms-border-width, 1px);
+  border-style: solid;
+}
+
+[data-cms-root] .cms-card,
+[data-cms-root] .cms-tile {
+  border-radius: var(--cms-radius-card, 1rem);
+}
+
+[data-cms-shadow]:not([data-cms-shadow="none"]) .cms-card,
+[data-cms-shadow]:not([data-cms-shadow="none"]) .cms-tile {
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--cms-shadow);
+}
+
+[data-cms-density]:not([data-cms-density="comfortable"]) .cms-card {
+  padding: calc(1.25rem * var(--cms-space));
+}
+[data-cms-density]:not([data-cms-density="comfortable"]) .cms-tile.p-5 {
+  padding: calc(1.25rem * var(--cms-space));
+}
+[data-cms-density]:not([data-cms-density="comfortable"]) .cms-tile :is(th, td) {
+  padding: calc(0.75rem * var(--cms-space));
+}
+
+[data-cms-surface]:not([data-cms-surface="solid"]) button.cms-card:hover,
+[data-cms-surface]:not([data-cms-surface="solid"]) button.cms-tile:hover {
+  background-color: color-mix(in srgb, var(--cms-surface-color) 92%, var(--cms-surface-border));
+}
+
+[data-cms-root] .cms-control {
+  border-radius: var(--cms-radius-control, 0.5rem);
+  border-width: var(--cms-border-width, 1px);
+}
+
+[data-cms-root][data-cms-surface="glass"] .cms-surface,
+[data-cms-root][data-cms-surface="glass"] .cms-card,
+[data-cms-root][data-cms-surface="glass"] .cms-tile {
+  background-color: color-mix(
+    in srgb,
+    var(--cms-surface-color) calc(var(--cms-glass-opacity, 0.8) * 100%),
+    transparent
+  );
+  border-color: color-mix(in srgb, var(--cms-surface-border) 65%, transparent);
+  -webkit-backdrop-filter: blur(var(--cms-glass-blur, 12px));
+  backdrop-filter: blur(var(--cms-glass-blur, 12px));
+}

@@ -9,7 +9,7 @@ export function CmsDashboardAlertsCard(props: {
 }) {
   return (
     <section
-      class="min-w-0 rounded-2xl border border-gray-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900/60"
+      class="min-w-0 cms-tile rounded-2xl border border-gray-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900/60"
       style={props.accentColor ? { "--dashboard-accent": props.accentColor } : undefined}
     >
       <div class="flex items-center justify-between gap-3">

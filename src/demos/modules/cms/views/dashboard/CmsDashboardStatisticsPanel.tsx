@@ -7,7 +7,7 @@ export function CmsDashboardStatisticsPanel(props: {
 }) {
   return (
     <section
-      class="rounded-2xl border border-gray-200 bg-gray-50/70 p-5 pb-20 dark:border-neutral-800 dark:bg-neutral-900/70 sm:p-6"
+      class="cms-tile rounded-2xl border border-gray-200 bg-gray-50/70 p-5 pb-20 dark:border-neutral-800 dark:bg-neutral-900/70 sm:p-6"
       style={props.accentColor ? { "--dashboard-accent": props.accentColor } : undefined}
       aria-labelledby="dashboard-statistics-title"
     >
