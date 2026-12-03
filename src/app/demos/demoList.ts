@@ -150,11 +150,6 @@ const DemoPopover = lazy(async () => {
   return { default: c.DemoPopover }
 })
 
-const DemoLists = lazy(async () => {
-  const c = await import("#src/demos/interactive/DemoLists.jsx")
-  return { default: c.DemoLists }
-})
-
 const DemoDetailsDialog = lazy(async () => {
   const c = await import("#src/demos/interactive/DemoDetailsDialog.jsx")
   return { default: c.DemoDetailsDialog }
@@ -283,7 +278,6 @@ export const demoList = {
     DemoTabs: DemoTabs,
     DemoLinks: DemoLinks,
     DemoPopover: DemoPopover,
-    DemoLists: DemoLists,
     DemoDetailsDialog: DemoDetailsDialog,
     DemoDialog: DemoDialog,
   },
