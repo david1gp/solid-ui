@@ -18,12 +18,18 @@
 }
 
 .dark .dot-grid-backdrop {
-  color: rgb(251 146 60 / 0.6);
+  color: rgb(251 146 60 / 0.75);
 }
 
-/* Static fallback: dots on multiples of the gap, matching the canvas grid. */
+/* Static fallback: glowing dots on multiples of the gap, matching the canvas grid. */
 .dot-grid-backdrop:not([data-ready]) {
-  background-image: radial-gradient(circle at center, currentColor 1.6px, transparent 2.3px);
+  /* Core dot plus a faint halo, approximating the canvas glow. */
+  background-image: radial-gradient(
+    circle at center,
+    currentColor 1.6px,
+    color-mix(in srgb, currentColor 35%, transparent) 2.4px,
+    transparent 6px
+  );
   background-size: var(--dot-grid-gap) var(--dot-grid-gap);
   background-position: calc(var(--dot-grid-gap) / -2) calc(var(--dot-grid-gap) / -2);
 }

@@ -10,6 +10,10 @@ const spring = 0.022
 const friction = 0.8
 /** Dot radius in CSS px. */
 const dotRadius = 1.6
+/** Glow blur radius around each dot in CSS px. */
+const glowBlur = 5
+/** Half size of the pre-rendered dot sprite (dot + glow) in CSS px. */
+const spriteHalf = dotRadius + glowBlur * 1.5
 
 /**
  * Draws the orange dot grid on `canvas` (fixed, full viewport) and pushes dots away from the mouse; they spring back.
@@ -26,11 +30,15 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   let positions = new Float32Array(0)
   let velocities = new Float32Array(0)
   let color = ""
+  let dpr = 1
+  /** Pre-rendered glowing dot; drawImage per dot is far cheaper than shadowBlur on every frame. */
+  const sprite = document.createElement("canvas")
   const pointer = { x: 0, y: 0, active: false }
   let frame = 0
 
   function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    dpr = Math.min(2, window.devicePixelRatio || 1)
+    spriteRender()
     width = window.innerWidth
     height = window.innerHeight
     canvas.width = Math.round(width * dpr)
@@ -53,6 +61,24 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
 
   function readColor() {
     color = getComputedStyle(canvas).color
+  }
+
+  function spriteRender() {
+    const size = Math.ceil(spriteHalf * 2 * dpr)
+    sprite.width = size
+    sprite.height = size
+    const sctx = sprite.getContext("2d")
+    if (!sctx) return
+    sctx.scale(dpr, dpr)
+    sctx.fillStyle = color
+    sctx.shadowColor = color
+    sctx.shadowBlur = glowBlur * dpr
+    sctx.beginPath()
+    sctx.arc(spriteHalf, spriteHalf, dotRadius, 0, Math.PI * 2)
+    sctx.fill()
+    // Second pass without shadow keeps the core crisp on top of the halo.
+    sctx.shadowColor = "transparent"
+    sctx.fill()
   }
 
   /** Advances the simulation one frame; returns whether any dot is still moving. */
@@ -87,15 +113,10 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   function draw() {
     if (!ctx) return
     ctx.clearRect(0, 0, width, height)
-    ctx.fillStyle = color
-    ctx.beginPath()
+    const size = spriteHalf * 2
     for (let i = 0; i < positions.length; i += 2) {
-      const x = positions[i]!
-      const y = positions[i + 1]!
-      ctx.moveTo(x + dotRadius, y)
-      ctx.arc(x, y, dotRadius, 0, Math.PI * 2)
+      ctx.drawImage(sprite, positions[i]! - spriteHalf, positions[i + 1]! - spriteHalf, size, size)
     }
-    ctx.fill()
   }
 
   function loop() {
@@ -133,6 +154,7 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   // Theme switch toggles `.dark` on <html>; repaint in the new dot color.
   const themeObserver = new MutationObserver(() => {
     readColor()
+    spriteRender()
     draw()
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
