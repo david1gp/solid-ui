@@ -1,15 +1,16 @@
 /*
- * Single-color dot pattern behind the demo index. Pure CSS interaction:
- * the backdrop is a grid of 48px hover cells, each centered on a dot. The hovered cell shows a round "lens"
- * that repaints the dots with a larger tile size around that center, so nearby dots slide away from the pointer.
- * The lens grows and fades back via transitions, leaving a soft wake while the pointer moves.
+ * Orange dot pattern behind the demo index, pure CSS interaction modeled on the "Orbit" canvas field
+ * (dots within ~150px of the pointer are pushed outward and swirl a little, then spring back).
+ * The backdrop is a grid of 48px hover cells, each centered on a dot. The hovered cell shows two stacked hard-edged
+ * round lenses (::before outer, ::after inner) that repaint the dots with a larger tile size around that center and
+ * rotate them: dots slide away from the pointer, much stronger near it. Transitions grow the lenses in and spring them
+ * back (overshooting easing) when the pointer moves on, leaving a wake that settles into the static grid.
  */
 
 .dot-grid-backdrop {
   --dot-grid-gap: 24px;
-  --dot-grid-gap-pushed: 34px;
-  --dot-grid-color: color-mix(in oklab, var(--foreground) 28%, transparent);
-  --dot-grid-dots: radial-gradient(circle at center, var(--dot-grid-color) 1.25px, transparent 1.9px);
+  --dot-grid-color: color-mix(in oklab, #f97316 55%, transparent);
+  --dot-grid-dots: radial-gradient(circle at center, var(--dot-grid-color) 1.6px, transparent 2.3px);
 
   position: fixed;
   inset: 0;
@@ -24,40 +25,70 @@
   background-position: calc(var(--dot-grid-gap) / -2) calc(var(--dot-grid-gap) / -2);
 }
 
+.dark .dot-grid-backdrop {
+  --dot-grid-color: color-mix(in oklab, #fb923c 60%, transparent);
+}
+
 .dot-grid-backdrop > span {
   position: relative;
 }
 
-.dot-grid-backdrop > span::before {
+.dot-grid-backdrop > span::before,
+.dot-grid-backdrop > span::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 220px;
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 9999px;
   pointer-events: none;
   opacity: 0;
-  /* Opaque page color hides the static dots underneath; the tile centered on the lens is a dot. */
+  /* Opaque page color hides the dots underneath; the tile centered on the lens is a dot, so at rest it matches. */
   background-color: var(--background);
   background-image: var(--dot-grid-dots);
   background-size: var(--dot-grid-gap) var(--dot-grid-gap);
   background-position: center;
-  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  /* Tiny feather so dots cut by the rim fade instead of showing as hard half-dots. */
+  mask-image: radial-gradient(closest-side, #000 calc(100% - 4px), transparent);
+  /* Leaving: spring back (overshoot) while still visible, then hide once identical to the static grid (no ghosting). */
   transition:
-    opacity 0.6s ease-out,
-    background-size 0.6s ease-out;
+    opacity 0s linear 1s,
+    background-size 1s cubic-bezier(0.34, 1.8, 0.5, 1),
+    rotate 1s cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+/* Outer lens: wide, gentle push that fades out toward its rim. */
+.dot-grid-backdrop > span::before {
+  width: 240px;
+}
+
+/* Inner lens: strong push and swirl right around the pointer; dots between the lenses get swallowed (pile-up gap). */
+.dot-grid-backdrop > span::after {
+  width: 110px;
 }
 
 .dot-grid-backdrop > span:hover {
   z-index: 1;
 }
 
-.dot-grid-backdrop > span:hover::before {
+.dot-grid-backdrop > span:hover::before,
+.dot-grid-backdrop > span:hover::after {
   opacity: 1;
-  background-size: var(--dot-grid-gap-pushed) var(--dot-grid-gap-pushed);
-  transition-duration: 0.25s;
+  transition:
+    opacity 0s,
+    background-size 0.35s cubic-bezier(0.2, 0.8, 0.3, 1),
+    rotate 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.dot-grid-backdrop > span:hover::before {
+  background-size: 25.6px 25.6px;
+  rotate: 4deg;
+}
+
+.dot-grid-backdrop > span:hover::after {
+  background-size: 35px 35px;
+  rotate: 14deg;
 }
 
 /*
@@ -76,7 +107,8 @@ body:has(.dot-grid-backdrop) > :not(:has(> .dot-grid-backdrop)),
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-grid-backdrop > span::before {
+  .dot-grid-backdrop > span::before,
+  .dot-grid-backdrop > span::after {
     display: none;
   }
 }
