@@ -27,7 +27,7 @@ export function CmsMediaLibrary() {
         <span class={cmsIconCircleClass}>
           <Icon path={mdiFolderMultipleOutline} class="size-5" />
         </span>
-        <span>{state.text().drop}</span>
+        <span class="cms-on-bg-strong">{state.text().drop}</span>
         <span class={cmsPrimaryButtonClass}>{state.text().upload}</span>
         <input
           class="sr-only"
@@ -52,7 +52,8 @@ export function CmsMediaLibrary() {
             {(folder) => (
               <button
                 type="button"
-                class={`block w-full rounded-lg px-3 py-2 text-left text-sm ${state.folder() === folder.value ? "bg-[color-mix(in_oklab,var(--dashboard-accent)_12%,transparent)] font-medium text-[var(--dashboard-accent)]" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
+                aria-pressed={state.folder() === folder.value ? "true" : "false"}
+                class={`block w-full rounded-lg px-3 py-2 text-left text-sm ${state.folder() === folder.value ? "cms-selected-label bg-[color-mix(in_oklab,var(--dashboard-accent)_12%,transparent)] font-medium text-[var(--dashboard-accent)]" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
                 onClick={() => state.changeFolder(folder.value)}
               >
                 {folder.label}
@@ -64,7 +65,8 @@ export function CmsMediaLibrary() {
               <div class="group flex items-center">
                 <button
                   type="button"
-                  class={`min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left text-sm ${state.folder() === name ? "bg-[color-mix(in_oklab,var(--dashboard-accent)_12%,transparent)] font-medium text-[var(--dashboard-accent)]" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
+                  aria-pressed={state.folder() === name ? "true" : "false"}
+                  class={`min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left text-sm ${state.folder() === name ? "cms-selected-label bg-[color-mix(in_oklab,var(--dashboard-accent)_12%,transparent)] font-medium text-[var(--dashboard-accent)]" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"}`}
                   onClick={() => state.changeFolder(name)}
                 >
                   {name}

@@ -48,8 +48,8 @@ export function CmsApiKeysView(_props: { id?: string }) {
     <div class="space-y-6">
       <header class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 class="text-2xl font-semibold">{text[cmsLocale.get()].title}</h1>
-          <p class="mt-1 text-sm text-neutral-500">{text[cmsLocale.get()].description}</p>
+          <h1 class="cms-on-bg-strong text-2xl font-semibold">{text[cmsLocale.get()].title}</h1>
+          <p class="cms-on-bg-muted mt-1 text-sm text-neutral-500">{text[cmsLocale.get()].description}</p>
         </div>
         <button
           class="rounded-xl bg-neutral-900 px-4 py-2 text-sm text-white dark:bg-neutral-100 dark:text-neutral-900"
@@ -64,19 +64,19 @@ export function CmsApiKeysView(_props: { id?: string }) {
           {(key) => (
             <div class="flex flex-wrap items-center justify-between gap-3 p-4">
               <div>
-                <p class="font-medium">
+                <p class="cms-on-bg-strong font-medium">
                   {key.name}{" "}
-                  <span class="ml-2 text-xs font-normal text-neutral-500">
+                  <span class="cms-on-bg-muted ml-2 text-xs font-normal text-neutral-500">
                     {key.revoked ? text[cmsLocale.get()].revoked : text[cmsLocale.get()].active}
                   </span>
                 </p>
                 <p
-                  class="mt-1 font-mono text-sm text-neutral-500"
+                  class="cms-on-bg-muted mt-1 font-mono text-sm text-neutral-500"
                   aria-label={`${text[cmsLocale.get()].key}: ${key.suffix}`}
                 >
                   •••• •••• •••• {key.suffix}
                 </p>
-                <p class="mt-1 text-xs text-neutral-500">
+                <p class="cms-on-bg-muted mt-1 text-xs text-neutral-500">
                   {text[cmsLocale.get()].created}:{" "}
                   {new Intl.DateTimeFormat(cmsLocale.get() === "de" ? "de-DE" : "en-US", {
                     dateStyle: "medium",
@@ -86,7 +86,7 @@ export function CmsApiKeysView(_props: { id?: string }) {
               </div>
               <button
                 type="button"
-                class={buttonClass}
+                class={`cms-on-bg-strong cms-on-bg-hover ${buttonClass}`}
                 disabled={key.revoked}
                 onClick={() => state.setRevokeId(key.id)}
               >

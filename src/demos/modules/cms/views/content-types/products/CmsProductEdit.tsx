@@ -20,7 +20,7 @@ export function CmsProductEdit(props: { product: ReturnType<typeof cmsProducts.g
     <div>
       <button
         type="button"
-        class="mb-5 text-sm font-medium text-[var(--dashboard-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+        class="cms-on-bg-strong cms-on-bg-focus mb-5 text-sm font-medium text-[var(--dashboard-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
         onClick={state.back}
       >
         ← Artikel / Article

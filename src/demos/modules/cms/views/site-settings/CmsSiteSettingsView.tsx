@@ -87,7 +87,7 @@ export function CmsSiteSettingsView() {
         actions={
           <>
             <Show when={siteSettingsStore.isDirty()}>
-              <span class="text-sm text-amber-700 dark:text-amber-300">{t().dirty}</span>
+              <span class="cms-on-bg-strong text-sm text-amber-700 dark:text-amber-300">{t().dirty}</span>
             </Show>
             <button
               type="button"
@@ -105,7 +105,7 @@ export function CmsSiteSettingsView() {
             </button>
             <details class="relative">
               <summary class={`${cmsButtonClass} cursor-pointer list-none`}>{t().more} ▾</summary>
-              <div class="cms-surface absolute right-0 z-20 mt-2 grid min-w-52 gap-1 rounded-xl border p-2 shadow-lg">
+              <div class="cms-surface cms-overlay absolute right-0 z-20 mt-2 grid min-w-52 gap-1 rounded-xl border bg-white p-2 shadow-lg dark:bg-neutral-900">
                 <button
                   type="button"
                   class="rounded-lg px-3 py-2 text-left text-sm hover:bg-neutral-500/10"
@@ -145,7 +145,7 @@ export function CmsSiteSettingsView() {
               type="button"
               role="tab"
               aria-selected={tab() === item ? "true" : "false"}
-              class={`whitespace-nowrap border-b-2 px-4 py-3 text-sm ${tab() === item ? "border-[var(--cms-accent)] font-semibold" : "border-transparent"}`}
+              class={`cms-on-bg-strong whitespace-nowrap border-b-2 px-4 py-3 text-sm ${tab() === item ? "cms-on-bg-indicator border-[var(--cms-accent)] font-semibold" : "border-transparent"}`}
               onClick={() => setTab(item)}
             >
               {t()[item]}

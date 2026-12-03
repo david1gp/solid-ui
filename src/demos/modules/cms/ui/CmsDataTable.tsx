@@ -96,7 +96,7 @@ export function CmsDataTable<T>(props: CmsDataTableProps<T>) {
       </div>
       <Show when={state.selectedRows().length > 0}>
         <div class="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 p-3 dark:border-gray-700">
-          <span>
+          <span class="cms-on-bg-strong">
             {state.selectedRows().length} {state.labels().selected}
           </span>
           <For each={props.bulkActions}>
@@ -187,7 +187,7 @@ export function CmsDataTable<T>(props: CmsDataTableProps<T>) {
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <label class="flex items-center gap-2">
-          {state.labels().pageSize}
+          <span class="cms-on-bg-strong">{state.labels().pageSize}</span>
           <select
             class={cmsInputClass}
             value={state.pageSize()}
@@ -200,7 +200,7 @@ export function CmsDataTable<T>(props: CmsDataTableProps<T>) {
           <button type="button" class={cmsButtonClass} disabled={state.page() <= 1} onClick={state.previous}>
             {state.labels().previous}
           </button>
-          <span>
+          <span class="cms-on-bg-strong">
             {state.labels().page} {state.page()} / {state.pageCount()}
           </span>
           <button

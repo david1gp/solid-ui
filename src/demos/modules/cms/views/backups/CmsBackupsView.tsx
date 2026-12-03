@@ -39,7 +39,7 @@ const text = {
 const primary =
   "rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
 const secondary =
-  "rounded-xl border border-neutral-300 px-3 py-2 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+  "cms-on-bg-strong cms-on-bg-hover rounded-xl border border-neutral-300 px-3 py-2 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
 
 export function CmsBackupsView(_props: { id?: string }) {
   const state = cmsBackupsStateCreate()
@@ -56,18 +56,21 @@ export function CmsBackupsView(_props: { id?: string }) {
       />
       <Show when={state.restored.get()}>
         {(date) => (
-          <p role="status" class="rounded-xl border border-neutral-200 p-3 text-sm dark:border-neutral-800">
+          <p
+            role="status"
+            class="cms-on-bg-strong rounded-xl border border-neutral-200 p-3 text-sm dark:border-neutral-800"
+          >
             {text[cmsLocale.get()].restored}{" "}
             {new Intl.DateTimeFormat(cmsLocale.get(), { dateStyle: "medium", timeStyle: "short" }).format(date())}.
           </p>
         )}
       </Show>
       <section class="min-w-0 max-w-full rounded-2xl border border-neutral-200 p-4 dark:border-neutral-800">
-        <h2 class="mb-4 text-lg font-semibold">{text[cmsLocale.get()].list}</h2>
+        <h2 class="cms-on-bg-strong mb-4 text-lg font-semibold">{text[cmsLocale.get()].list}</h2>
         <div class="w-full max-w-full overflow-x-auto">
           <table class="w-full min-w-max text-left text-sm">
             <thead>
-              <tr class="text-neutral-500">
+              <tr class="cms-on-bg-muted text-neutral-500">
                 <th class="border-b border-neutral-200 p-2 font-medium dark:border-neutral-800">
                   {text[cmsLocale.get()].date}
                 </th>
@@ -79,7 +82,7 @@ export function CmsBackupsView(_props: { id?: string }) {
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="cms-on-bg-strong">
               <For each={state.backups.get()}>
                 {(backup) => (
                   <tr>

@@ -40,6 +40,22 @@
 [data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-muted {
   color: var(--cms-on-bg-muted);
 }
+[data-cms-root]:not([data-cms-background="plain"]) .cms-selected-label {
+  color: inherit;
+  box-shadow: inset 3px 0 currentColor;
+}
+[data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-indicator {
+  border-bottom-color: currentColor;
+}
+[data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-focus:focus-visible {
+  outline-color: currentColor;
+}
+[data-cms-root]:not([data-cms-background="plain"]) .cms-background-panel {
+  background-color: var(--cms-surface-color);
+}
+[data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-hover:hover {
+  background-color: color-mix(in srgb, var(--cms-on-bg-strong) 10%, transparent);
+}
 [data-cms-root][data-cms-background="image"] :is(.cms-on-bg-strong, .cms-on-bg-muted) {
   text-shadow: var(--cms-on-bg-shadow);
 }
@@ -115,7 +131,7 @@
 }
 
 [data-cms-root][data-cms-background]:not([data-cms-background="plain"])[data-cms-surface="glass"]
-  :is(.cms-card, .cms-tile) {
+  :is(.cms-card, .cms-tile, .cms-overlay) {
   background-color: color-mix(
     in srgb,
     var(--cms-surface-color) max(90%, var(--cms-glass-opacity, 0.8) * 100%),

@@ -31,7 +31,7 @@ export function CmsSystemStatusView(_props: { id?: string }) {
         <p class="font-medium text-emerald-800 dark:text-emerald-200">● {t().operational}</p>
         <p class="mt-1 text-sm text-emerald-700 dark:text-emerald-300">{t().note}</p>
       </div>
-      <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800">
+      <div class="cms-background-panel rounded-2xl border border-neutral-200 dark:border-neutral-800">
         <h2 class="border-b border-neutral-200 p-4 font-semibold dark:border-neutral-800">{t().services}</h2>
         <For each={t().names}>
           {(name) => (

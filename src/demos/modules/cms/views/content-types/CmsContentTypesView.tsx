@@ -117,7 +117,7 @@ export function CmsContentTypesView(props: { id?: string }) {
           {(item) => (
             <>
               <button
-                class="mb-5 text-sm font-medium text-[var(--dashboard-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+                class="cms-on-bg-strong cms-on-bg-focus mb-5 text-sm font-medium text-[var(--dashboard-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
                 type="button"
                 onClick={() => cmsNavigate("content-types")}
               >
@@ -143,7 +143,7 @@ export function CmsContentTypesView(props: { id?: string }) {
                         type="button"
                         role="tab"
                         aria-selected={state.tab() === value ? "true" : "false"}
-                        class={`border-b-2 pb-3 text-sm ${state.tab() === value ? "border-[var(--dashboard-accent)] font-semibold text-[var(--dashboard-accent)]" : "border-transparent font-medium text-gray-500 hover:text-[var(--dashboard-accent)] dark:text-neutral-400"}`}
+                        class={`border-b-2 pb-3 text-sm ${state.tab() === value ? "cms-on-bg-strong cms-on-bg-indicator border-[var(--dashboard-accent)] font-semibold text-[var(--dashboard-accent)]" : "cms-on-bg-muted border-transparent font-medium text-gray-500 hover:text-[var(--dashboard-accent)] dark:text-neutral-400"}`}
                         onClick={() => state.tabSet(value)}
                       >
                         {label}

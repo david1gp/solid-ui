@@ -367,7 +367,7 @@ export function CmsPostsView(p: { id?: string }) {
                   {(v) => (
                     <button
                       type="button"
-                      class={`${tabClass(view() === v[0])} ${view() === v[0] ? "" : "cms-on-bg-muted"}`}
+                      class={`${tabClass(view() === v[0])} ${view() === v[0] ? "cms-on-bg-strong cms-on-bg-indicator" : "cms-on-bg-muted"}`}
                       aria-pressed={view() === v[0] ? "true" : "false"}
                       onClick={() => setView(v[0])}
                     >

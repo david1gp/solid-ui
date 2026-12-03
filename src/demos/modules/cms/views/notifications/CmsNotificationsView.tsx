@@ -20,7 +20,7 @@ export function CmsNotificationsView(_props: { id?: string }) {
           <button
             type="button"
             disabled={state.store.unreadCount() === 0}
-            class="rounded-xl border border-neutral-300 px-4 py-2 text-sm disabled:opacity-40 dark:border-neutral-700"
+            class="cms-on-bg-strong rounded-xl border border-neutral-300 px-4 py-2 text-sm disabled:opacity-40 dark:border-neutral-700"
             onClick={state.store.markAllRead}
           >
             {state.t().allRead}
@@ -41,10 +41,10 @@ export function CmsNotificationsView(_props: { id?: string }) {
           )}
         </For>
       </div>
-      <p role="status" class="mb-2 text-sm text-emerald-700 dark:text-emerald-400">
+      <p role="status" class="cms-on-bg-strong mb-2 text-sm text-emerald-700 dark:text-emerald-400">
         {state.feedback()}
       </p>
-      <div class="divide-y divide-neutral-200 rounded-2xl border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+      <div class="cms-background-panel divide-y divide-neutral-200 rounded-2xl border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
         <Show
           when={state.items().length > 0}
           fallback={

@@ -26,7 +26,7 @@ export function CmsEventEdit(props: { event: ReturnType<typeof cmsEvents.get>[nu
     <div>
       <button
         type="button"
-        class="mb-5 text-sm font-medium text-[var(--dashboard-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+        class="cms-on-bg-strong cms-on-bg-focus mb-5 text-sm font-medium text-[var(--dashboard-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
         onClick={state.back}
       >
         ← Veranstaltung / Event

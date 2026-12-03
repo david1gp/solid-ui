@@ -26,7 +26,7 @@ const texts = {
   },
 }
 const button =
-  "rounded-xl border border-neutral-300 px-3 py-2 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+  "cms-on-bg-strong cms-on-bg-hover rounded-xl border border-neutral-300 px-3 py-2 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
 export function CmsTrashView(_props: { id?: string }) {
   const t = () => texts[cmsLocale.get()]
   const [action, setAction] = createSignal<{ id: string; kind: "restore" | "delete" }>()
@@ -34,12 +34,12 @@ export function CmsTrashView(_props: { id?: string }) {
   return (
     <div>
       <PageHeader title={t().title} description={t().description} />
-      <Show when={deleted().length} fallback={<p class="text-sm text-neutral-500">{t().empty}</p>}>
+      <Show when={deleted().length} fallback={<p class="cms-on-bg-muted text-sm text-neutral-500">{t().empty}</p>}>
         <div class="space-y-3">
           <For each={deleted()}>
             {(post) => (
               <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-200 p-4 dark:border-neutral-700">
-                <span class="font-medium">{post.title}</span>
+                <span class="cms-on-bg-strong font-medium">{post.title}</span>
                 <div class="flex gap-2">
                   <button class={button} onClick={() => setAction({ id: post.id, kind: "restore" })}>
                     {t().restore}
