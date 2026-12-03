@@ -294,6 +294,7 @@ export function AppSidebar(p: AppSidebarProps) {
                       </Collapsible>
                     </Show>
                     <div
+                      data-scroll-tile={scrollableActive() && group().scrollListClass ? "" : undefined}
                       class={
                         scrollableActive() && group().scrollListClass
                           ? classArr("flex min-h-0 flex-col", itemsVisible() && "flex-1", group().scrollListClass)

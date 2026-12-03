@@ -3,6 +3,8 @@ import { appSidebarScrollFallbackResolve } from "#ui/modules/app_sidebar/appSide
 
 /** Rows kept visible per scrollable group before the nav falls back to scrolling as a whole. */
 const floorRows = 2
+/** A tile reserves its add row too, so allow it to shrink to one project row. */
+const tileFloorRows = 1
 
 /** A false→true edge waits out running transitions this long before showing the nav scrollbar. */
 const activateGraceMs = 550
@@ -18,7 +20,7 @@ const activateDeadlineMs = 1200
  * render at full height and the nav scrolls as a whole, as before.
  *
  * The decision uses mode-independent heights (fixed chrome plus one floor
- * per open group that actually shows items: chrome plus about two rows),
+ * per open group that actually shows items: chrome plus one or two rows),
  * so switching modes cannot oscillate once the layout settles. Each open
  * group's floor is written back as its `min-height`, so several scrollable
  * groups share the remaining space without ever overflowing the nav.
@@ -92,9 +94,10 @@ export function appSidebarScrollFallbackCreate(p: { enabled: () => boolean }): {
     // layout's scrollHeight rounds up while rects do not.
     const chrome = Math.ceil(group.getBoundingClientRect().height - list.getBoundingClientRect().height)
     const content = Math.ceil(list.firstElementChild?.getBoundingClientRect().height ?? list.scrollHeight)
+    const minimumRows = list.closest("[data-scroll-tile]") ? tileFloorRows : floorRows
     const first = rows[0]?.getBoundingClientRect()
-    const last = rows[Math.min(rows.length, floorRows) - 1]?.getBoundingClientRect()
-    const floorList = first && last && rows.length >= floorRows ? Math.ceil(last.bottom - first.top) : content
+    const last = rows[Math.min(rows.length, minimumRows) - 1]?.getBoundingClientRect()
+    const floorList = first && last && rows.length >= minimumRows ? Math.ceil(last.bottom - first.top) : content
     return chrome + Math.min(content, floorList)
   }
 
