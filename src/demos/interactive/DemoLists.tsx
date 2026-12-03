@@ -1,3 +1,4 @@
+import { siteUrl } from "#src/lib/seo.js"
 import { BulletLinks } from "#ui/interactive/list/BulletLinks.jsx"
 import { BulletLinksO } from "#ui/interactive/list/BulletLinksO.jsx"
 import { toastAdd } from "#ui/interactive/toast/toastAdd.js"
@@ -19,7 +20,7 @@ export function DemoLists() {
 }
 
 function BasicBulletLinksDemo() {
-  const urls = ["https://example.com/page1", "https://example.com/page2", "https://example.com/page3"]
+  const urls = [`${siteUrl}/page1`, `${siteUrl}/page2`, `${siteUrl}/page3`]
 
   return (
     <div>
@@ -30,7 +31,7 @@ function BasicBulletLinksDemo() {
 }
 
 function BulletLinksWithDisplayDemo() {
-  const urls = ["https://example.com/about", "https://example.com/contact", "https://example.com/services"]
+  const urls = [`${siteUrl}/about`, `${siteUrl}/contact`, `${siteUrl}/services`]
   const display = ["About Us", "Contact", "Our Services"]
 
   return (
@@ -42,7 +43,7 @@ function BulletLinksWithDisplayDemo() {
 }
 
 function BulletLinksWithCustomClassesDemo() {
-  const urls = ["https://example.com/docs", "https://example.com/api", "https://example.com/support"]
+  const urls = [`${siteUrl}/docs`, `${siteUrl}/api`, `${siteUrl}/support`]
 
   return (
     <div>
@@ -59,10 +60,10 @@ function BulletLinksWithCustomClassesDemo() {
 
 function BulletLinksOObjectDemo() {
   const urlObject = {
-    Home: "https://example.com/",
-    Blog: "https://example.com/blog",
-    Portfolio: "https://example.com/portfolio",
-    Resume: "https://example.com/resume",
+    Home: `${siteUrl}/`,
+    Blog: `${siteUrl}/blog`,
+    Portfolio: `${siteUrl}/portfolio`,
+    Resume: `${siteUrl}/resume`,
   }
 
   return (
@@ -74,7 +75,7 @@ function BulletLinksOObjectDemo() {
 }
 
 function BulletLinksWithClickDemo() {
-  const urls = ["https://example.com/link1", "https://example.com/link2", "https://example.com/link3"]
+  const urls = [`${siteUrl}/link1`, `${siteUrl}/link2`, `${siteUrl}/link3`]
 
   const handleClick = () => {
     toastAdd({
