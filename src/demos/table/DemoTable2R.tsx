@@ -15,20 +15,26 @@ import { createPseudoRandomSec, type PseudoRandom } from "#utils/ran/createPseud
 
 export function DemoTable2R() {
   return (
-    <>
-      <ButtonIcon variant={buttonVariant.ghost} icon={formModeIcon.add} onClick={addData}>
-        Add entry
-      </ButtonIcon>
-      <ButtonIcon variant={buttonVariant.ghost} icon={mdiMagicStaff} onClick={regenerateData}>
-        Re-Generate
-      </ButtonIcon>
-      <Table2R
-        {...state}
-        desktopClasses={{
-          data: "px-3 py-2",
-        }}
-      />
-    </>
+    <div class="mx-auto max-w-7xl p-4 py-6">
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap gap-2">
+          <ButtonIcon variant={buttonVariant.ghost} icon={formModeIcon.add} onClick={addData}>
+            Add entry
+          </ButtonIcon>
+          <ButtonIcon variant={buttonVariant.ghost} icon={mdiMagicStaff} onClick={regenerateData}>
+            Re-Generate
+          </ButtonIcon>
+        </div>
+        <div class="overflow-x-auto">
+          <Table2R
+            {...state}
+            desktopClasses={{
+              data: "px-3 py-2",
+            }}
+          />
+        </div>
+      </div>
+    </div>
   )
 }
 

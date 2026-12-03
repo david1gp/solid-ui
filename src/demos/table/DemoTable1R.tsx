@@ -5,13 +5,17 @@ import { createPseudoRandomSec, type PseudoRandom } from "#utils/ran/createPseud
 
 export function DemoTable1R() {
   return (
-    <Table1R
-      rows={generateRows()}
-      columns={createTableColumns()}
-      desktopClasses={{
-        data: "px-3 py-2",
-      }}
-    />
+    <div class="mx-auto max-w-7xl p-4 py-6">
+      <div class="overflow-x-auto">
+        <Table1R
+          rows={generateRows()}
+          columns={createTableColumns()}
+          desktopClasses={{
+            data: "px-3 py-2",
+          }}
+        />
+      </div>
+    </div>
   )
 }
 

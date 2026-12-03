@@ -17,25 +17,29 @@ export function DemoTablePagination() {
   const entriesPerPageId = "entriesPerPage"
   const currentPageId = "currentPage"
   return (
-    <>
-      <div class={"grid grid-cols-[max-content_1fr_max-content] gap-2"}>
-        <H>entries</H>
-        <label for={entriesId}>entries</label>
-        <NumberInputS
-          id={entriesId}
-          valueSignal={entriesSignal}
-          min={0}
-          max={1_000}
-          incrDecrAmount={10}
-          incrDecrAmountMajor={100}
-        />
-        <label for={entriesPerPageId}>entries per page</label>
-        <NumberInputS id={entriesPerPageId} valueSignal={entriesPerPageSignal} min={0} max={100} />
-        <label for={currentPageId}>current page</label>
-        <NumberInputS id={currentPageId} valueSignal={currentPageSignal} min={0} max={100} />
+    <div class="mx-auto max-w-7xl p-4 py-6">
+      <div class="flex flex-col items-start gap-6">
+        <div class={"grid w-full max-w-lg grid-cols-[max-content_minmax(0,1fr)] items-center gap-2"}>
+          <div class="col-span-2">
+            <H>entries</H>
+          </div>
+          <label for={entriesId}>entries</label>
+          <NumberInputS
+            id={entriesId}
+            valueSignal={entriesSignal}
+            min={0}
+            max={1_000}
+            incrDecrAmount={10}
+            incrDecrAmountMajor={100}
+          />
+          <label for={entriesPerPageId}>entries per page</label>
+          <NumberInputS id={entriesPerPageId} valueSignal={entriesPerPageSignal} min={0} max={100} />
+          <label for={currentPageId}>current page</label>
+          <NumberInputS id={currentPageId} valueSignal={currentPageSignal} min={0} max={100} />
+        </div>
+        <AtomizedTablePagination />
       </div>
-      <AtomizedTablePagination />
-    </>
+    </div>
   )
 }
 
@@ -59,7 +63,7 @@ function AtomizedTablePagination() {
 function TablePagination(p: TablePaginationProps) {
   const texts = p.texts ?? tablePaginationTextDefault
   return (
-    <div class={"flex flex-wrap justify-center md:justify-between gap-2"}>
+    <div class={"flex flex-wrap items-center gap-2"}>
       <TablePaginationInfo
         entries={p.entries}
         entriesPerPage={p.entriesPerPage}
