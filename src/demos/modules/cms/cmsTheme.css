@@ -50,6 +50,9 @@
 [data-cms-root]:not([data-cms-background="plain"]) .cms-on-bg-focus:focus-visible {
   outline-color: currentColor;
 }
+[data-cms-root]:not([data-cms-background="plain"]) [aria-pressed="true"] .cms-filter-count {
+  opacity: 1;
+}
 [data-cms-root]:not([data-cms-background="plain"]) .cms-background-panel {
   background-color: var(--cms-surface-color);
 }
@@ -131,7 +134,8 @@
 }
 
 [data-cms-root][data-cms-background]:not([data-cms-background="plain"])[data-cms-surface="glass"]
-  :is(.cms-card, .cms-tile, .cms-overlay) {
+  :is(.cms-card, .cms-tile),
+[data-cms-root][data-cms-surface="glass"] .cms-overlay {
   background-color: color-mix(
     in srgb,
     var(--cms-surface-color) max(90%, var(--cms-glass-opacity, 0.8) * 100%),

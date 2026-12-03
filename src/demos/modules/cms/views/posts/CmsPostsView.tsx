@@ -220,7 +220,7 @@ function PostForm(p: { post?: Post; create: boolean }) {
           {(label, i) => (
             <button
               type="button"
-              class={tabClass(step() === i())}
+              class={`${tabClass(step() === i())} ${step() === i() ? "cms-on-bg-strong cms-on-bg-indicator" : "cms-on-bg-muted"}`}
               aria-current={step() === i() ? "step" : undefined}
               onClick={() => setStep(i())}
             >
@@ -229,7 +229,7 @@ function PostForm(p: { post?: Post; create: boolean }) {
           )}
         </For>
       </div>
-      <p class="text-xs text-neutral-500">{dirty() ? (saved() ? t().saved : t().changes) : ""}</p>
+      <p class="cms-on-bg-muted text-xs text-neutral-500">{dirty() ? (saved() ? t().saved : t().changes) : ""}</p>
       <Show
         when={step() === 0}
         fallback={
@@ -569,7 +569,7 @@ export function CmsPostsView(p: { id?: string }) {
                   {(v) => (
                     <button
                       type="button"
-                      class={tabClass(tab() === v[0])}
+                      class={`${tabClass(tab() === v[0])} ${tab() === v[0] ? "cms-on-bg-strong cms-on-bg-indicator" : "cms-on-bg-muted"}`}
                       aria-pressed={tab() === v[0] ? "true" : "false"}
                       onClick={() => setTab(v[0])}
                     >

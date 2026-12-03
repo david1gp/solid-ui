@@ -34,9 +34,9 @@ export function CmsNotificationsView(_props: { id?: string }) {
               type="button"
               aria-pressed={state.filter() === filter.id ? "true" : "false"}
               onClick={() => state.setFilter(filter.id)}
-              class={`shrink-0 rounded-lg px-3 py-2 text-sm ${state.filter() === filter.id ? "bg-[var(--dashboard-accent)] text-white" : "bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"}`}
+              class={`shrink-0 rounded-lg px-3 py-2 text-sm ${state.filter() === filter.id ? "bg-[var(--dashboard-accent)] text-[var(--cms-accent-foreground,#fff)]" : "bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"}`}
             >
-              {filter.label} <span class="ml-1 opacity-75">{filter.count}</span>
+              {filter.label} <span class="cms-filter-count ml-1 opacity-75">{filter.count}</span>
             </button>
           )}
         </For>
