@@ -4,6 +4,8 @@ export interface AppSidebarNavItem {
   id?: string
   /** MDI path string. */
   icon: string
+  /** Optional classes for the entry icon, e.g. light and dark color utilities. */
+  iconClass?: string
   label: string
   /** Compact label for the mobile bottom bar; falls back to `label`. */
   shortLabel?: string

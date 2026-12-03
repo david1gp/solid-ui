@@ -20,6 +20,8 @@ export interface AppSidebarNavGroup {
    * lists render at full height and the nav scrolls as a whole instead.
    */
   scrollable?: boolean
+  /** Additional classes on the expanded item list, including in scroll fallback mode. */
+  scrollListClass?: string
   /** Render the label as a drawer toggle that shows/hides the items. */
   collapsible?: boolean
   /** Initial drawer state when collapsible; defaults to closed. */

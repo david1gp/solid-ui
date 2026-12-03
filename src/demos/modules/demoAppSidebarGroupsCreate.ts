@@ -26,6 +26,13 @@ export function demoAppSidebarGroupsCreate(p: {
   renameCategory: (id: string, label: string) => void
   deleteCategory: (id: string) => void
 }): () => AppSidebarNavGroup[] {
+  const projectIconClasses: Record<string, string> = {
+    "project-1": "text-blue-600 dark:text-blue-400",
+    "project-2": "text-emerald-600 dark:text-emerald-400",
+    "project-3": "text-violet-600 dark:text-violet-400",
+    "project-4": "text-amber-700 dark:text-amber-400",
+    "project-5": "text-rose-600 dark:text-rose-400",
+  }
   let nextProject = 6
   const select = (id: string) => {
     p.setActive(id)
@@ -39,6 +46,7 @@ export function demoAppSidebarGroupsCreate(p: {
       const item: AppSidebarNavItem = {
         id,
         icon: p.projectIcon,
+        iconClass: projectIconClasses[id],
         label,
         progress: id === "project-1" ? 65 : undefined,
         get isActive() {
@@ -119,6 +127,7 @@ export function demoAppSidebarGroupsCreate(p: {
         separator: true,
         collapsible: true,
         scrollable: true,
+        scrollListClass: "rounded-md bg-black/[0.04] dark:bg-white/[0.04]",
         // New categories start open so the first entry can be added right away.
         defaultOpen: category.id !== "projects",
         get autoEdit() {

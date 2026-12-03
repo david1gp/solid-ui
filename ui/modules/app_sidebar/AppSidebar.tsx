@@ -302,7 +302,9 @@ export function AppSidebar(p: AppSidebarProps) {
                         <Show
                           when={scrollableActive()}
                           fallback={
-                            <div class={"flex flex-col gap-0.5"}>
+                            <div
+                              class={classArr("flex flex-col gap-0.5", group().scrollable && group().scrollListClass)}
+                            >
                               <GroupItems
                                 group={group()}
                                 accentColor={p.accentColor}
@@ -317,9 +319,10 @@ export function AppSidebar(p: AppSidebarProps) {
                             ref={listFade.scrollerRef}
                             onScroll={listFade.handleScroll}
                             data-scroll-list={""}
-                            class={
-                              "app-sidebar-scroll-list -ml-2 pl-2 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
-                            }
+                            class={classArr(
+                              "app-sidebar-scroll-list -ml-2 pl-2 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto",
+                              group().scrollListClass,
+                            )}
                           >
                             <GroupItems
                               group={group()}
@@ -873,7 +876,7 @@ function NavItemButton(p: NavItemButtonProps) {
             style={trailingWidth() ? { "padding-right": `${trailingWidth() + 4}px` } : undefined}
           >
             <AppSidebarAccentBar active={!!p.item.isActive} accentColor={p.accentColor} />
-            <Icon path={p.item.icon} class={"app-sidebar-entry-icon size-4 shrink-0"} />
+            <Icon path={p.item.icon} class={classArr("app-sidebar-entry-icon size-4 shrink-0", p.item.iconClass)} />
             <span class={"min-w-0 flex-1 flex flex-col gap-[3px]"}>
               <span class={classArr("truncate whitespace-nowrap", p.labelClass)}>{p.item.label}</span>
               <Show when={!p.title && progress() !== undefined}>
@@ -1053,7 +1056,7 @@ function NavItemButton(p: NavItemButtonProps) {
         class={classArr(appSidebarNavButtonClass, "app-sidebar-editing cursor-text bg-black/5 dark:bg-white/15")}
       >
         <AppSidebarAccentBar active={!!p.item.isActive} accentColor={p.accentColor} />
-        <Icon path={p.item.icon} class={"app-sidebar-entry-icon size-4 shrink-0"} />
+        <Icon path={p.item.icon} class={classArr("app-sidebar-entry-icon size-4 shrink-0", p.item.iconClass)} />
         <input
           ref={(el) => {
             queueMicrotask(() => {
