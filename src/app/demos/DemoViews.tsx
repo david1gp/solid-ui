@@ -1,6 +1,5 @@
 import { dynamic } from "@solidjs/web"
 import { type Component, createMemo, createSignal, Errored, For, Loading, onSettled, Show } from "solid-js"
-import { DemoShapesBackdrop } from "#src/app/demos/DemoShapesBackdrop.jsx"
 import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { demoGroupsCreate } from "#src/app/demos/demoGroupsCreate.js"
 import { demoList } from "#src/app/demos/demoList.js"
@@ -60,7 +59,7 @@ export function DemosOverview() {
   const options = ["overview", "howto", ...categories]
   return (
     <LayoutWrapperDemo title={"demos"}>
-      <DotGridBackdrop />
+      <DotGridBackdrop fixed />
       <SiteNavHeader />
       <div
         class={classArr(
@@ -198,7 +197,7 @@ export function DemosCategory(props: { category: string }) {
   })
   return (
     <LayoutWrapperDemo title={props.category}>
-      <DemoShapesBackdrop fixed />
+      <DotGridBackdrop fixed />
       <SiteNavHeader />
       <div
         class={classArr(

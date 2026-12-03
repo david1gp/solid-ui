@@ -1,4 +1,4 @@
-import { DemoShapesBackdrop } from "#src/app/demos/DemoShapesBackdrop.jsx"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { DemoAppSidebarShell } from "./DemoAppSidebarShell.jsx"
 import { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
 import "./DemoAppSidebar.css"
@@ -25,7 +25,7 @@ export function DemoAppSidebar() {
           Atlas<span class={"text-blue-600"}>.</span>
         </>
       }
-      backdrop={<DemoShapesBackdrop />}
+      backdrop={<DotGridBackdrop />}
       cardClass={"border-neutral-200 bg-neutral-50 dark:border-white/5 dark:bg-[#292A2D]"}
       saveBarClass={"bg-background/80 dark:bg-[#222326]/80"}
     />

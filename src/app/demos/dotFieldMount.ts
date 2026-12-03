@@ -16,7 +16,8 @@ const glowBlur = 5
 const spriteHalf = dotRadius + glowBlur * 1.5
 
 /**
- * Draws the orange dot grid on `canvas` (fixed, full viewport) and pushes dots away from the mouse; they spring back.
+ * Draws the orange dot grid over the whole `canvas` box (fixed viewport or a container) and pushes dots away from
+ * the mouse; they spring back.
  * The frame loop runs only while dots move (a resting mouse keeps its dent without redrawing). Returns a cleanup function.
  */
 export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
@@ -39,8 +40,8 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1)
     spriteRender()
-    width = window.innerWidth
-    height = window.innerHeight
+    width = canvas.clientWidth
+    height = canvas.clientHeight
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(height * dpr)
     ctx?.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -134,8 +135,16 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
 
   function onPointerMove(event: PointerEvent) {
     if (event.pointerType !== "mouse") return
-    pointer.x = event.clientX
-    pointer.y = event.clientY
+    const rect = canvas.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    // Far outside the canvas (e.g. a container backdrop elsewhere on the page): nothing to push.
+    if (x < -radius || y < -radius || x > rect.width + radius || y > rect.height + radius) {
+      if (pointer.active) onPointerLeave()
+      return
+    }
+    pointer.x = x
+    pointer.y = y
     pointer.active = true
     wake()
   }
@@ -146,10 +155,10 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   }
 
   let resizeTimer = 0
-  function onResize() {
+  const resizeObserver = new ResizeObserver(() => {
     clearTimeout(resizeTimer)
     resizeTimer = window.setTimeout(resize, 150)
-  }
+  })
 
   // Theme switch toggles `.dark` on <html>; repaint in the new dot color.
   const themeObserver = new MutationObserver(() => {
@@ -162,7 +171,7 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
   readColor()
   resize()
   canvas.dataset.ready = ""
-  window.addEventListener("resize", onResize)
+  resizeObserver.observe(canvas)
   if (!reducedMotion) {
     window.addEventListener("pointermove", onPointerMove, { passive: true })
     document.documentElement.addEventListener("pointerleave", onPointerLeave)
@@ -173,7 +182,7 @@ export function dotFieldMount(canvas: HTMLCanvasElement): () => void {
     cancelAnimationFrame(frame)
     clearTimeout(resizeTimer)
     themeObserver.disconnect()
-    window.removeEventListener("resize", onResize)
+    resizeObserver.disconnect()
     window.removeEventListener("pointermove", onPointerMove)
     document.documentElement.removeEventListener("pointerleave", onPointerLeave)
     window.removeEventListener("blur", onPointerLeave)

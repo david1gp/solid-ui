@@ -1,3 +1,4 @@
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { DemoAppSidebarShell } from "./DemoAppSidebarShell.jsx"
 import { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
 import "./DemoSidebarModern.css"
@@ -23,15 +24,7 @@ export function DemoSidebarModern() {
           Atlas<span class="text-[var(--app-sidebar-accent)]">.</span>
         </>
       }
-      backdrop={
-        <div aria-hidden="true" class="demo-sidebar-modern-shapes">
-          <span class="demo-sidebar-modern-shape-violet" />
-          <span class="demo-sidebar-modern-shape-amber" />
-          <span class="demo-sidebar-modern-shape-teal" />
-          <span class="demo-sidebar-modern-shape-magenta" />
-          <span class="demo-sidebar-modern-shape-cyan" />
-        </div>
-      }
+      backdrop={<DotGridBackdrop />}
       cardClass={"border-neutral-200/80 bg-white/70 backdrop-blur-xl dark:border-white/[0.08] dark:bg-white/[0.04]"}
       placeholderClass={"demo-modern-placeholder"}
     />

@@ -1,5 +1,5 @@
 /*
- * Orange dot grid behind the demo index. The canvas (dotFieldMount.ts) draws the dots and pushes them away from the
+ * Orange dot grid behind demo pages. The canvas (dotFieldMount.ts) draws the dots and pushes them away from the
  * mouse; until it is ready (or without JS) the same grid is shown as a static CSS background.
  * `color` is the dot color the canvas reads.
  */
@@ -7,7 +7,7 @@
 .dot-grid-backdrop {
   --dot-grid-gap: 24px;
 
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   display: block;
@@ -19,6 +19,11 @@
 
 .dark .dot-grid-backdrop {
   color: rgb(251 146 60 / 0.75);
+}
+
+/* Viewport-pinned variant for scrolling pages such as the demo index. */
+.dot-grid-backdrop-fixed {
+  position: fixed;
 }
 
 /* Static fallback: glowing dots on multiples of the gap, matching the canvas grid. */

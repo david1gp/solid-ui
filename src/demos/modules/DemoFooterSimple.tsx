@@ -1,4 +1,4 @@
-import { FooterSimpleBackdrop } from "#src/demos/modules/footerSimple/backdrop/FooterSimpleBackdrop.jsx"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { FooterSimple } from "#src/demos/modules/footerSimple/FooterSimple.jsx"
 import { FooterSimpleNewsletter } from "#src/demos/modules/footerSimple/FooterSimpleNewsletter.jsx"
 import { footerSimpleDemoColumns } from "#src/demos/modules/footerSimple/footerSimpleDemoColumns.js"
@@ -9,7 +9,7 @@ import { footerSimpleDemoSocialLinks } from "#src/demos/modules/footerSimple/foo
 export function DemoFooterSimple() {
   return (
     <div class={"relative isolate flex min-h-dvh w-full flex-col bg-background text-foreground dark:bg-[#222326]"}>
-      <FooterSimpleBackdrop />
+      <DotGridBackdrop />
       <main class={"flex-1 min-h-[60dvh] p-8"}>
         <h1 class={"text-2xl font-semibold mb-6"}>Footer-Simple</h1>
         <p class={"text-muted-foreground"}>Platzhalter für den Seiteninhalt. Der Footer befindet sich unten.</p>

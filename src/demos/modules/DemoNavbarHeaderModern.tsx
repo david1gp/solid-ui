@@ -1,4 +1,4 @@
-import { NavbarHeaderModernBackdrop } from "#src/demos/modules/navbarHeaderModern/backdrop/NavbarHeaderModernBackdrop.jsx"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { demoNavbarHeaderModernStateCreate } from "#src/demos/modules/navbarHeaderModern/demoNavbarHeaderModernStateCreate.js"
 import { NavbarHeaderModernLogo } from "#src/demos/modules/navbarHeaderModern/logo/NavbarHeaderModernLogo.jsx"
 import { NavbarHeaderModern } from "#src/demos/modules/navbarHeaderModern/NavbarHeaderModern.jsx"
@@ -10,7 +10,7 @@ export function DemoNavbarHeaderModern() {
   const state = demoNavbarHeaderModernStateCreate()
   return (
     <div class={"relative isolate min-h-screen bg-background text-foreground"}>
-      <NavbarHeaderModernBackdrop />
+      <DotGridBackdrop />
       <NavbarHeaderModern
         logo={
           <div ref={state.attachLogo}>

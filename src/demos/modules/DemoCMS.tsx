@@ -28,7 +28,7 @@ import {
   Switch,
   untrack,
 } from "solid-js"
-import { DemoShapesBackdrop } from "#src/app/demos/DemoShapesBackdrop.jsx"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { CmsSettingsNav } from "#src/demos/modules/cms/CmsSettingsNav.jsx"
 import { CmsSettingsPanel } from "#src/demos/modules/cms/CmsSettingsPanel.jsx"
 import { CmsSidebar } from "#src/demos/modules/cms/CmsSidebar.jsx"
@@ -413,7 +413,7 @@ export function DemoCMS() {
         data-cms-density={siteSettingsStore.siteSettingsDraft().brand.theme.density}
       >
         <Show when={siteSettingsStore.siteSettingsDraft().brand.theme.background.kind === "plain"}>
-          <DemoShapesBackdrop />
+          <DotGridBackdrop />
         </Show>
         <Show when={!(active() === settingsPageKey && mobile())}>
           <div class={`relative flex shrink-0 ${motionReady() ? "" : "[&_*]:!transition-none"}`}>

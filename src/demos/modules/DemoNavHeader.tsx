@@ -1,4 +1,4 @@
-import { DemoShapesBackdrop } from "#src/app/demos/DemoShapesBackdrop.jsx"
+import { DotGridBackdrop } from "#src/app/demos/DotGridBackdrop.jsx"
 import { AppSidebarCssAvatar } from "#ui/modules/app_sidebar/AppSidebarCssAvatar.jsx"
 import { AppSidebarUserMenu } from "#ui/modules/app_sidebar/AppSidebarUserMenu.jsx"
 import { NavHeader } from "#ui/modules/nav_header/NavHeader.jsx"
@@ -9,7 +9,7 @@ export function DemoNavHeader() {
   const state = demoNavHeaderStateCreate()
   return (
     <div class={"relative isolate min-h-screen bg-background text-foreground"}>
-      <DemoShapesBackdrop />
+      <DotGridBackdrop />
       <NavHeader
         logo={
           <div ref={state.attachLogo}>
