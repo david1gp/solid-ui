@@ -21,7 +21,7 @@ export function DemoNumberInput() {
   }
 
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-2xl py-6">
       <div class="space-y-8">
         <div class="space-y-4">
           <h2 class="text-lg font-semibold">NumberInputS with onInput prop</h2>

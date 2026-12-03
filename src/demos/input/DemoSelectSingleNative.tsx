@@ -13,7 +13,7 @@ export function DemoSelectSingleNative() {
   const _valueText = (value: string) => `Option ${value}`
 
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-2xl py-6">
       <SelectSingleNative valueSignal={singleValueSignal} getOptions={getOptions} valueText={demoGetTextValue} />
     </PageWrapper>
   )

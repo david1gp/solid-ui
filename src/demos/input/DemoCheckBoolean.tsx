@@ -8,7 +8,7 @@ const booleanBothValueSignal = createSignalObject<boolean>(false)
 
 export function DemoCheckBoolean() {
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-2xl py-6">
       <div class="space-y-6">
         <CheckBooleanSingle
           id="DemoBooleanCheck"

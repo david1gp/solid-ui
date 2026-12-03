@@ -9,7 +9,7 @@ const singleValueSignal = createSignalObject<string>("")
 
 export function DemoSwitchSingle() {
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-3xl py-6">
       <SwitchSingle valueSignal={singleValueSignal} getOptions={() => options100} valueText={demoGetTextValue} />
     </PageWrapper>
   )

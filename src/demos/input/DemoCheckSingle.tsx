@@ -9,7 +9,7 @@ const singleValueSignal = createSignalObject<string>("")
 
 export function DemoCheckSingle() {
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-3xl py-6">
       <CheckSingle
         id="DemoSingleCheck"
         valueSignal={singleValueSignal}

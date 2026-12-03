@@ -9,7 +9,7 @@ const multiValueSignal = createSignalObject<string[]>([])
 
 export function DemoSelectMultiple() {
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-2xl py-6">
       <SelectMultiple
         id="DemoMultiSelect"
         valueSignal={multiValueSignal}

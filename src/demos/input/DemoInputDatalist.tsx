@@ -30,7 +30,7 @@ const fruitEmojis: Record<string, string> = {
 
 export function DemoInputDatalist() {
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-2xl py-6">
       <div class="space-y-8">
         <BasicFruitsDatalist />
         <CustomFruitEmojiDatalist />

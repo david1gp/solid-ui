@@ -9,7 +9,7 @@ const multiValueSignal = createSignalObject<string[]>([])
 
 export function DemoCheckMultiple() {
   return (
-    <PageWrapper>
+    <PageWrapper innerClass="max-w-3xl py-6">
       <CheckMultiple
         id="DemoMultiCheck2"
         valueSignal={multiValueSignal}

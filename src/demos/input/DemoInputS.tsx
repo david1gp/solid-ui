@@ -13,7 +13,7 @@ export function DemoInputS() {
   }
 
   return (
-    <div class="p-4 space-y-4">
+    <div class="mx-auto max-w-2xl px-4 py-6 space-y-4">
       <h2 class="text-lg font-semibold">InputS with onInput prop</h2>
       <p>Type in the input below and check console - the signal should be updated even when onInput is provided</p>
 
