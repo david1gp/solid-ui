@@ -46,7 +46,9 @@ export function siteSettingsBackgroundScrim(brand: SiteSettings["brand"], appMod
     )
   } else colors = [parse(background.color)]
   const average = colors.reduce((sum, color) => sum + luminance(color), 0) / colors.length
-  const isDark = appMode === "dark" || background.kind === "image" || (background.kind !== "plain" && average < 0.16)
+  // "dots" sits on the theme background like "plain": no own color, no scrim.
+  const themed = background.kind === "plain" || background.kind === "dots"
+  const isDark = appMode === "dark" || background.kind === "image" || (!themed && average < 0.16)
   const cap = background.kind === "image" ? 0.6 : 0.4
   let darkAlpha = alphaFor(colors, false, cap)
   let lightAlpha = alphaFor(colors, true, cap)
@@ -62,7 +64,7 @@ export function siteSettingsBackgroundScrim(brand: SiteSettings["brand"], appMod
       : isDark
         ? lightAlpha !== undefined || darkAlpha === undefined
         : darkAlpha === undefined && lightAlpha !== undefined)
-  const baseAlpha = background.kind === "plain" ? 0 : ((lightInk ? lightAlpha : darkAlpha) ?? cap)
+  const baseAlpha = themed ? 0 : ((lightInk ? lightAlpha : darkAlpha) ?? cap)
   const overlay = Math.max(0, Math.min(1, background.overlayOpacity))
   return {
     isDark,

@@ -38,7 +38,9 @@ export function siteSettingsBrandStyle(brand: SiteSettings["brand"], appMode: "l
     "--cms-glass-blur": `${theme.glassBlur}px`,
     "--cms-glass-opacity": String(theme.glassOpacity),
     "--cms-background-image": image,
-    "--cms-background-color": background.kind === "plain" ? "transparent" : background.color,
+    // "plain" and "dots" follow the app theme background (light/dark); "dots" only adds the dot grid on top.
+    "--cms-background-color":
+      background.kind === "plain" || background.kind === "dots" ? "transparent" : background.color,
     "--cms-background-overlay": String(background.overlayOpacity),
     "--cms-scrim-alpha": String(scrim.alpha),
     "--cms-scrim-color": scrim.lightInk ? "0 0 0" : "255 255 255",
