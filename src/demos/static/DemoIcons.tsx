@@ -104,7 +104,7 @@ function Panel(p: {
   return (
     <details
       id={p.id}
-      class="group/panel rounded-lg border border-border bg-card"
+      class="group/panel rounded-lg border border-border bg-background"
       open={p.state.isOpen(p.id)}
       onToggle={(event) => p.state.panelToggled(p.id, event.currentTarget.open)}
     >
@@ -142,7 +142,7 @@ function IconTile(p: { item: IconDemoItem; state: DemoIconsState }) {
       type="button"
       title={`Import kopieren:\n${iconDemoItemImportLine(p.item)}`}
       aria-label={`${p.item.label} (${p.item.name}) – Import kopieren`}
-      class="group relative flex flex-col items-center gap-2 rounded-lg border border-border bg-card px-2 py-4 text-center transition-colors hover:border-foreground/30 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring cursor-pointer"
+      class="group relative flex flex-col items-center gap-2 rounded-lg border border-border bg-background px-2 py-4 text-center transition-colors hover:border-foreground/30 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring cursor-pointer"
       onClick={() => p.state.copyImport(p.item)}
     >
       <Icon
