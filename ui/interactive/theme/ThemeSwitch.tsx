@@ -1,3 +1,4 @@
+import { ttt } from "#ui/i18n/ttt.js"
 import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
 import { themeSwitchStateCreate } from "#ui/interactive/theme/themeSwitchStateCreate.js"
@@ -18,8 +19,8 @@ export function ThemeSwitch(p: ThemeSwitchProps) {
       type={"button"}
       role={"switch"}
       aria-checked={state.isDark() ? "true" : "false"}
-      aria-label={p.label ?? "Dark mode"}
-      title={p.label ?? "Dark mode"}
+      aria-label={p.label ?? ttt("Dark mode")}
+      title={p.label ?? ttt("Dark mode")}
       onClick={state.toggle}
       class={classArr(
         "relative inline-flex h-7 w-13 shrink-0 cursor-pointer items-center rounded-full p-0.5", // layout

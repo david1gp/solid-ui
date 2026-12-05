@@ -1,4 +1,5 @@
 export const tttDictionaryDe: Record<string, string> = {
+  "Dark mode": "Dunkelmodus",
   Add: "Hinzufügen",
   "Add entry": "Eintrag hinzufügen",
   Area: "Bereich",
