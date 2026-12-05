@@ -30,7 +30,7 @@ export function CheckBooleanSingle(p: CheckBooleanSingleProps) {
     <div
       id={p.id}
       class={cn(
-        "group border border-input",
+        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]", // surface
         "px-2 py-2",
         "ring-offset-background",
         "rounded-md",

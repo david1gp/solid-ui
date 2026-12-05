@@ -39,8 +39,8 @@ export function SwitchSingle(p: SwitchSingleProps) {
       class={classArr(
         "flex flex-wrap gap-2",
         // "grid gap-2 rounded-md p-2",
-        filled && "bg-white dark:bg-background", // bg
-        filled && "border border-slate-200 dark:border-neutral-700", // border
+        filled && "bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]", // bg
+        filled && "border border-input", // border
         p.class,
       )}
     >

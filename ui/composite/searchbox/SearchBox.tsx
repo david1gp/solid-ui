@@ -133,7 +133,7 @@ function SearchInput(p: { searchQuerySignal: SignalObject<string>; placeholder?:
           placeholder={p.placeholder ?? "Search..."}
           value={p.searchQuerySignal.get()}
           onInput={(e) => p.searchQuerySignal.set(e.currentTarget.value)}
-          class="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-neutral-800 border border-gray-200 dark:border-neutral-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white dark:focus:bg-neutral-900 transition-all text-gray-900 dark:text-neutral-100 placeholder:text-gray-400 dark:placeholder:text-neutral-500"
+          class="w-full pl-11 pr-4 py-3.5 bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)] border border-input rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-900 dark:text-neutral-100 placeholder:text-gray-400 dark:placeholder:text-neutral-500"
         />
       </div>
     </div>
@@ -157,7 +157,7 @@ function FilterDropdown(p: { filter: SearchFilterEntry; isActive: boolean; onSel
               value={filterQuery()}
               onInput={(e) => setFilterQuery(e.currentTarget.value)}
               placeholder={`Search ${p.filter.label}`}
-              class="h-10 w-full rounded-xl border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 px-3 text-sm text-slate-900 dark:text-neutral-100 outline-none transition focus:border-emerald-300 dark:focus:border-emerald-600 focus:bg-white dark:focus:bg-neutral-900 placeholder:text-slate-400 dark:placeholder:text-neutral-500"
+              class="h-10 w-full rounded-xl border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)] px-3 text-sm text-slate-900 dark:text-neutral-100 outline-none transition focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder:text-slate-400 dark:placeholder:text-neutral-500"
             />
           </div>
         </div>

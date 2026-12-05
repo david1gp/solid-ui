@@ -19,30 +19,35 @@ interface CheckboxProps extends MayHaveClass, MayHaveChildren, MayHaveDisabled, 
 export function Checkbox(p: CheckboxProps) {
   const rest = omit(p, "id", "checked", "onChange", "disabled", "class", "children")
   return (
-    <div class={cn("flex items-start gap-1", p.class)}>
+    <label
+      class={cn(
+        "flex items-start gap-1", // layout
+        "cursor-pointer", // interaction
+        p.disabled && classesDisabledDirectly, // disabled state
+        p.class,
+      )}
+    >
       <input
         id={p.id}
         type="checkbox"
         checked={p.checked}
         onChange={(e) => p.onChange(e.currentTarget.checked)}
-        class="sr-only invisible"
+        class="peer sr-only"
         disabled={p.disabled}
         aria-describedby={p.id ? `${p.id}-error` : undefined}
         {...rest}
       />
-      <label
-        for={p.id}
+      <span
+        aria-hidden="true"
         class={cn(
-          "flex items-start gap-1", // layout (box + text)
-          "cursor-pointer", // interaction
-          p.disabled && classesDisabledDirectly, // disabled state
+          "size-6",
+          "flex items-center justify-center",
+          "peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500",
         )}
       >
-        <span aria-hidden="true" class={cn("size-6", "flex items-center justify-center")}>
-          <Icon path={p.checked ? mdiCheckboxMarked : mdiCheckboxBlankOutline} class="size-6 text-current" />
-        </span>
-        {p.children}
-      </label>
-    </div>
+        <Icon path={p.checked ? mdiCheckboxMarked : mdiCheckboxBlankOutline} class="size-6 text-current" />
+      </span>
+      {p.children}
+    </label>
   )
 }
