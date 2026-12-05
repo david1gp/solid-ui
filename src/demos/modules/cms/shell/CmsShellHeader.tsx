@@ -28,7 +28,7 @@ export function CmsShellHeader(p: { group: string; title: string; locale: "de" |
           <Show when={cmsNotificationsStore.unreadCount() > 0}>
             <span
               aria-hidden="true"
-              class="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold leading-4 text-white"
+              class="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold leading-4 text-white"
             >
               {cmsNotificationsStore.unreadCount()}
             </span>

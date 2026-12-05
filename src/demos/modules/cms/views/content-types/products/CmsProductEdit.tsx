@@ -36,14 +36,14 @@ export function CmsProductEdit(props: { product: ReturnType<typeof cmsProducts.g
             </Show>
             <div class="absolute inset-x-[6.06cqw] bottom-[6.06cqw]">
               <p
-                class={`line-clamp-1 text-[7.27cqw] font-extrabold leading-[1.2] ${state.name() ? "text-white" : "text-white/50"}`}
+                class={`line-clamp-1 text-2xl font-extrabold leading-[1.2] ${state.name() ? "text-white" : "text-white/50"}`}
               >
                 {state.name() || "Produktname"}
               </p>
               <Show when={state.subtitle()}>
-                <p class="mt-[1.21cqw] line-clamp-2 text-[4.24cqw] leading-[1.3] text-[#d6dde3]">{state.subtitle()}</p>
+                <p class="mt-[1.21cqw] line-clamp-2 text-sm leading-[1.3] text-[#d6dde3]">{state.subtitle()}</p>
               </Show>
-              <div class="mt-[2.42cqw] flex items-center gap-[2.12cqw] text-[3.94cqw] text-[#d6dde3]">
+              <div class="mt-[2.42cqw] flex items-center gap-[2.12cqw] text-xs text-[#d6dde3]">
                 <span
                   aria-hidden="true"
                   class={`size-[2.12cqw] shrink-0 rounded-full ${cmsProductStockStatus(state.quantity()).dotClass}`}
@@ -52,10 +52,10 @@ export function CmsProductEdit(props: { product: ReturnType<typeof cmsProducts.g
               </div>
               <div class="mt-[4.85cqw] flex items-center justify-between border-t border-white/[.14] pt-[4.24cqw]">
                 <div>
-                  <p class="whitespace-nowrap text-[8.48cqw] font-extrabold leading-none text-white">
+                  <p class="whitespace-nowrap text-2xl font-extrabold leading-none text-white">
                     {cmsProductPriceFormat(Number(state.price()) || 0)}
                   </p>
-                  <p class="mt-[1.21cqw] text-[3.33cqw] text-[#9fb0b8]">inkl. MwSt.</p>
+                  <p class="mt-[1.21cqw] text-xs text-[#9fb0b8]">inkl. MwSt.</p>
                 </div>
                 <span
                   aria-hidden="true"

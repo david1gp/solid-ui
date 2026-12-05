@@ -10,7 +10,7 @@ export function FooterModern() {
         <FooterModernBackdrop />
         <div class={"mx-auto flex w-full max-w-6xl flex-col items-center text-center"}>
           <p class={"mb-5 text-xs font-semibold tracking-[0.25em] uppercase text-muted-foreground"}>Release-Notizen</p>
-          <h2 class={"text-balance text-[clamp(2.25rem,4vw,3.4rem)] leading-[1.08] font-medium tracking-[-0.04em]"}>
+          <h2 class={"text-balance text-4xl leading-[1.08] font-medium tracking-[-0.04em]"}>
             Neue Bausteine, direkt ins Postfach.
           </h2>
           <p class={"mt-6 max-w-lg text-base leading-relaxed text-muted-foreground"}>

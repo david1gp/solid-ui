@@ -1373,7 +1373,7 @@ function SearchField(p: {
         fallback={
           <kbd
             class={classArr(
-              "app-sidebar-kbd shrink-0 px-1.5 rounded font-sans text-[10px] leading-4 font-semibold", // layout
+              "app-sidebar-kbd shrink-0 px-1.5 rounded font-sans text-xs leading-4 font-semibold", // layout
               "border border-neutral-200 bg-white text-neutral-500 dark:border-white/10 dark:bg-white/10 dark:text-neutral-400", // look
             )}
           >

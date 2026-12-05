@@ -18,7 +18,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
         <div class="flex border-b border-neutral-300 bg-neutral-100 dark:border-black/60 dark:bg-[#111315]">
           <div class="flex h-12 w-[58px] shrink-0 flex-col items-center justify-center border-r border-neutral-300 text-neutral-500 dark:border-black/60">
             <Icon path={mdiClockOutline} class="size-4" />
-            <span class="text-[9px]">MEZ</span>
+            <span class="text-xs">MEZ</span>
           </div>
           <For each={props.state.days()}>
             {(cell, index) => (
@@ -48,7 +48,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
           </For>
         </div>
         <div class="flex min-h-10 border-b border-neutral-300 dark:border-black/60">
-          <div class="w-[58px] shrink-0 border-r border-neutral-300 px-1 pt-2 text-[10px] text-neutral-500 dark:border-black/60">
+          <div class="w-[58px] shrink-0 border-r border-neutral-300 px-1 pt-2 text-xs text-neutral-500 dark:border-black/60">
             Ganztägig
           </div>
           <For each={props.state.days()}>
@@ -77,7 +77,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
               <For each={state.segments()}>
                 {(segment) => (
                   <div
-                    class={`absolute inset-x-0 flex items-center justify-end pr-1 text-right tabular-nums text-neutral-500 dark:text-neutral-400 ${segment.collapsed ? "bg-neutral-100 text-[9px] dark:bg-neutral-800" : "text-xs font-medium"}`}
+                    class={`absolute inset-x-0 flex items-center justify-end pr-1 text-right tabular-nums text-neutral-500 dark:text-neutral-400 ${segment.collapsed ? "bg-neutral-100 text-xs dark:bg-neutral-800" : "text-xs font-medium"}`}
                     style={{ top: `${segment.top}px`, height: segment.collapsed ? `${segment.height}px` : "auto" }}
                   >
                     <Show when={segment.collapsed || state.hourLabelVisible(segment.top)}>
@@ -151,14 +151,14 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
                           <span class="block size-2 rounded-[2px]" style={{ background: item.task.color }} />
                           <span
                             role="tooltip"
-                            class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max rounded bg-neutral-900 px-2 py-1 text-[10px] text-white"
+                            class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max rounded bg-neutral-900 px-2 py-1 text-xs text-white"
                           >
                             Kategorie {kalenderCategoryOf(item.task.title).name} · {item.task.name}
                           </span>
                         </span>
                         <div class="pointer-events-none truncate pr-3 text-xs font-medium">
                           {item.task.title}{" "}
-                          <span class="text-[9px] font-normal text-neutral-500 dark:text-neutral-400">
+                          <span class="text-xs font-normal text-neutral-500 dark:text-neutral-400">
                             {item.task.meta}
                           </span>
                         </div>

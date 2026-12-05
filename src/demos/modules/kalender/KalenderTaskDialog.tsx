@@ -76,7 +76,7 @@ export function KalenderTaskDialog(props: { state: State }) {
               <KalenderTimeField label="Ende" value={form.end()} onChange={form.endChange} />
             </div>
             <Show when={form.durationLabel()}>
-              <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Dauer: {form.durationLabel()}</p>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Dauer: {form.durationLabel()}</p>
             </Show>
           </div>
         </Show>

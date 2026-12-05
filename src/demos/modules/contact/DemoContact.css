@@ -144,7 +144,7 @@
   }
 
   .contact-heading h1 {
-    font-size: var(--text-title);
+    font-size: var(--text-3xl);
     line-height: 1.16;
     letter-spacing: var(--tracking-title);
     font-weight: var(--font-weight-heading);
@@ -153,7 +153,7 @@
   .contact-heading p {
     margin-top: 9px;
     color: var(--text-muted);
-    font-size: var(--text-body);
+    font-size: var(--text-sm);
   }
 
   .form-stack {
@@ -176,7 +176,7 @@
   label,
   .field-label {
     color: var(--text);
-    font-size: var(--text-label);
+    font-size: var(--text-sm);
     font-weight: var(--font-weight-label);
   }
 
@@ -291,7 +291,7 @@
     align-items: flex-start;
     gap: 9px;
     color: var(--text-muted);
-    font-size: var(--text-label);
+    font-size: var(--text-sm);
     font-weight: var(--font-weight-soft);
     user-select: none;
   }
@@ -365,7 +365,7 @@
     box-shadow: 0 8px 22px rgba(20, 22, 25, 0.15);
     color: var(--primary-text);
     cursor: pointer;
-    font-size: var(--text-body);
+    font-size: var(--text-sm);
     font-weight: var(--font-weight-button);
     transition:
       transform var(--transition),
@@ -517,7 +517,7 @@
   }
 
   .success h1 {
-    font-size: var(--text-title-success);
+    font-size: var(--text-3xl);
     line-height: 1.16;
     letter-spacing: var(--tracking-display);
     font-weight: var(--font-weight-heading);
@@ -531,7 +531,7 @@
     max-width: 380px;
     margin-bottom: 10px;
     color: var(--text-muted);
-    font-size: var(--text-body);
+    font-size: var(--text-sm);
   }
 
   .secondary-button:hover {
@@ -600,7 +600,7 @@
     }
 
     .contact-heading h1 {
-      font-size: var(--text-title-mobile);
+      font-size: var(--text-3xl);
     }
 
     .contact-heading p {

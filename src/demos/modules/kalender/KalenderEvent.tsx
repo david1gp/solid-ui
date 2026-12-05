@@ -33,25 +33,23 @@ export function KalenderEvent(props: { cell: Cell; state: State }) {
               <span class="block size-2.5 rounded-[2px]" style={{ background: task().color }} />
               <span
                 role="tooltip"
-                class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max max-w-40 rounded bg-neutral-900 px-2 py-1 text-[10px] text-white shadow-lg dark:bg-white dark:text-neutral-900"
+                class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max max-w-40 rounded bg-neutral-900 px-2 py-1 text-xs text-white shadow-lg dark:bg-white dark:text-neutral-900"
               >
                 Kategorie {kalenderCategoryOf(task().title).name} · {task().name}
               </span>
             </span>
             <div class="pointer-events-none relative">
               <div class="truncate pr-3 text-xs font-medium">{task().title}</div>
-              <div class="truncate text-[9px] text-neutral-500 dark:text-neutral-400">{task().meta}</div>
+              <div class="truncate text-xs text-neutral-500 dark:text-neutral-400">{task().meta}</div>
               <Show when={task().people.length > 0}>
-                <div class="truncate text-[9px] text-violet-600 dark:text-violet-300">
-                  mit {task().people.join(", ")}
-                </div>
+                <div class="truncate text-xs text-violet-600 dark:text-violet-300">mit {task().people.join(", ")}</div>
               </Show>
             </div>
           </div>
           <Show when={props.cell.tasks.length > 1}>
             <CorvuPopover
               variant="none"
-              class="px-0 py-0.5 text-[10px] hover:underline"
+              class="px-0 py-0.5 text-xs hover:underline"
               buttonChildren={
                 <span>
                   <span class="text-violet-500">●</span> {props.cell.tasks.length - 1} weitere
@@ -85,11 +83,9 @@ export function KalenderEvent(props: { cell: Cell; state: State }) {
                       />
                       <div>
                         <div class="text-xs font-medium">{event.title}</div>
-                        <div class="text-[9px] text-neutral-500">{event.meta}</div>
+                        <div class="text-xs text-neutral-500">{event.meta}</div>
                         <Show when={event.people.length > 0}>
-                          <div class="text-[9px] text-violet-600 dark:text-violet-300">
-                            mit {event.people.join(", ")}
-                          </div>
+                          <div class="text-xs text-violet-600 dark:text-violet-300">mit {event.people.join(", ")}</div>
                         </Show>
                       </div>
                     </button>

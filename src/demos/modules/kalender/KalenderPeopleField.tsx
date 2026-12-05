@@ -24,7 +24,7 @@ export function KalenderPeopleField(props: { form: Form }) {
                 <li class="flex items-center gap-1 rounded-full bg-violet-600/10 py-0.5 pl-0.5 pr-1 text-xs text-violet-800 dark:bg-violet-500/20 dark:text-violet-100">
                   <span
                     aria-hidden="true"
-                    class="grid size-5 place-items-center rounded-full bg-violet-600 text-[9px] font-semibold text-white"
+                    class="grid size-5 place-items-center rounded-full bg-violet-600 text-xs font-semibold text-white"
                   >
                     {kalenderPersonInitials(person)}
                   </span>
@@ -78,14 +78,14 @@ export function KalenderPeopleField(props: { form: Form }) {
             >
               <span
                 aria-hidden="true"
-                class="grid size-6 shrink-0 place-items-center rounded-full bg-violet-600 text-[10px] font-semibold text-white ring-1 ring-white/40"
+                class="grid size-6 shrink-0 place-items-center rounded-full bg-violet-600 text-xs font-semibold text-white ring-1 ring-white/40"
               >
                 {kalenderPersonInitials(person.name)}
               </span>
               <span class="min-w-0">
                 <span class="block truncate text-sm">{person.name}</span>
                 <span
-                  class={`block truncate text-[11px] ${index() === props.form.activeSuggestion() ? "text-violet-100" : "text-neutral-500 dark:text-neutral-400"}`}
+                  class={`block truncate text-xs ${index() === props.form.activeSuggestion() ? "text-violet-100" : "text-neutral-500 dark:text-neutral-400"}`}
                 >
                   {person.email}
                 </span>
@@ -110,7 +110,7 @@ export function KalenderPeopleField(props: { form: Form }) {
           )}
         </Show>
       </div>
-      <p class="text-[11px] text-neutral-500 dark:text-neutral-400">
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
         Tippen zum Suchen, ↑/↓ und Enter zum Auswählen, externe Personen per E-Mail.
       </p>
     </div>

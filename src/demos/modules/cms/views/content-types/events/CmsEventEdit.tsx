@@ -42,15 +42,15 @@ export function CmsEventEdit(props: { event: ReturnType<typeof cmsEvents.get>[nu
             </Show>
             <div class="absolute inset-x-[6.06cqw] bottom-[6.06cqw]">
               <Show when={cmsEventTitleSplit(state.title()).eyebrow}>
-                <p class="mb-[1.82cqw] text-[3.64cqw] font-bold uppercase tracking-[.12em] text-teal-300">
+                <p class="mb-[1.82cqw] text-xs font-bold uppercase tracking-[.12em] text-teal-300">
                   {cmsEventTitleSplit(state.title()).eyebrow}
                 </p>
               </Show>
-              <p class="mb-[3.03cqw] line-clamp-2 text-[7.27cqw] font-extrabold leading-[1.2] text-white">
+              <p class="mb-[3.03cqw] line-clamp-2 text-2xl font-extrabold leading-[1.2] text-white">
                 {cmsEventTitleSplit(state.title()).title}
               </p>
               <Show when={state.location()}>
-                <div class="flex items-center gap-[2.12cqw] text-[4.24cqw] text-[#d6dde3]">
+                <div class="flex items-center gap-[2.12cqw] text-sm text-[#d6dde3]">
                   <svg
                     aria-hidden="true"
                     class="size-[4.55cqw] shrink-0 text-teal-300"
@@ -66,7 +66,7 @@ export function CmsEventEdit(props: { event: ReturnType<typeof cmsEvents.get>[nu
                 </div>
               </Show>
               <Show when={state.priceMinimum()}>
-                <p class="mt-[2cqw] text-[4.24cqw] font-semibold text-[#d6dde3]">{state.priceMinimum()}</p>
+                <p class="mt-[2cqw] text-sm font-semibold text-[#d6dde3]">{state.priceMinimum()}</p>
               </Show>
               <div class="mt-[4.85cqw] flex items-center justify-between border-t border-white/[.14] pt-[4.24cqw]">
                 <Show when={state.scheduleSorted()[0]} fallback={<span />}>
@@ -79,10 +79,10 @@ export function CmsEventEdit(props: { event: ReturnType<typeof cmsEvents.get>[nu
                     >
                       <Show when={entry().date}>
                         <span class="flex flex-col items-center">
-                          <span class="text-[8.48cqw] font-extrabold leading-none text-white">
+                          <span class="text-2xl font-extrabold leading-none text-white">
                             {cmsEventDateParts(entry().date).day}
                           </span>
-                          <span class="mt-[.91cqw] text-[3.33cqw] font-extrabold uppercase tracking-[.14em] text-teal-300">
+                          <span class="mt-[.91cqw] text-xs font-extrabold uppercase tracking-[.14em] text-teal-300">
                             {cmsEventDateParts(entry().date).month}
                           </span>
                         </span>
@@ -91,9 +91,7 @@ export function CmsEventEdit(props: { event: ReturnType<typeof cmsEvents.get>[nu
                         <span aria-hidden="true" class="h-[10.3cqw] w-px bg-white/25" />
                       </Show>
                       <Show when={entry().time}>
-                        <span class="whitespace-nowrap text-[4.55cqw] font-semibold text-[#d6dde3]">
-                          {entry().time} Uhr
-                        </span>
+                        <span class="whitespace-nowrap text-sm font-semibold text-[#d6dde3]">{entry().time} Uhr</span>
                       </Show>
                     </time>
                   )}

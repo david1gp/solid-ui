@@ -125,7 +125,7 @@ export function DemoKalender() {
             <div class="grid min-w-[1000px] grid-cols-[58px_repeat(7,minmax(0,1fr))] bg-white dark:bg-[#1b1d20]">
               <div class="flex h-12 flex-col items-center justify-center border-r border-neutral-300 bg-neutral-100 text-neutral-500 dark:border-black/60 dark:bg-[#111315]">
                 <Icon path={mdiClockOutline} class="size-4" />
-                <span class="text-[9px]">MEZ</span>
+                <span class="text-xs">MEZ</span>
               </div>
               <For each={["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]}>
                 {(day, index) => (
@@ -140,7 +140,7 @@ export function DemoKalender() {
                 {(cell) => (
                   <>
                     <Show when={cell.index % 7 === 0}>
-                      <div class="min-h-28 border-r border-t border-neutral-300 px-2 pt-3 text-[10px] text-neutral-500 dark:border-black/60">
+                      <div class="min-h-28 border-r border-t border-neutral-300 px-2 pt-3 text-xs text-neutral-500 dark:border-black/60">
                         KW {cell.week}
                       </div>
                     </Show>
@@ -148,7 +148,7 @@ export function DemoKalender() {
                       <Show when={cell.day !== undefined}>
                         <div class="flex items-center justify-between">
                           <span
-                            class={`inline-block rounded-sm px-1 text-[10px] shadow-sm ${cell.isToday ? "bg-violet-600 font-bold text-white" : "bg-neutral-200 text-neutral-600 dark:bg-[#33363b] dark:text-neutral-300"}`}
+                            class={`inline-block rounded-sm px-1 text-xs shadow-sm ${cell.isToday ? "bg-violet-600 font-bold text-white" : "bg-neutral-200 text-neutral-600 dark:bg-[#33363b] dark:text-neutral-300"}`}
                           >
                             {cell.displayDay}
                           </span>

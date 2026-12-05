@@ -44,7 +44,7 @@
 .contact-modern-intro h1 {
   max-width: 12ch;
   margin: 0;
-  font-size: var(--text-display);
+  font-size: var(--text-6xl);
   line-height: 1.04;
   font-weight: var(--font-weight-light);
   letter-spacing: var(--tracking-display);
@@ -52,7 +52,7 @@
 .contact-modern-intro p {
   max-width: 30rem;
   margin: 2rem 0 0;
-  font-size: var(--text-intro);
+  font-size: var(--text-lg);
   line-height: 1.8;
   opacity: 0.8;
 }
@@ -75,7 +75,7 @@
 }
 .contact-modern-content h2 {
   margin: 0 0 2.5rem;
-  font-size: var(--text-display-sub);
+  font-size: var(--text-5xl);
   line-height: 1.1;
   font-weight: var(--font-weight-light);
   letter-spacing: var(--tracking-heading);
@@ -147,7 +147,7 @@
 .contact-modern-consent [role="alert"] {
   margin-top: 0.35rem;
   color: #b42318;
-  font-size: var(--text-label);
+  font-size: var(--text-sm);
 }
 .dark .contact-modern-field [role="alert"],
 .dark .contact-modern-consent [role="alert"] {
@@ -155,7 +155,7 @@
 }
 .contact-modern-consent {
   margin-top: 0.8rem;
-  font-size: var(--text-consent);
+  font-size: var(--text-sm);
 }
 .contact-modern-consent-row {
   display: flex;
