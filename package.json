@@ -96,6 +96,7 @@
     "url": "git+https://github.com/david1gp/solid-ui.git"
   },
   "exports": {
+    "./solid-ui.css": "./dist/solid-ui.css",
     "./*": {
       "import": "./dist/*.js",
       "types": "./dist/*.d.ts"

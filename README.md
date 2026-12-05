@@ -43,6 +43,14 @@ This is the recommended setup for two reasons:
 
 This version of the source kit requires **Solid 2**. If your app is on Solid 1, keep your existing copy of `ui/` until you migrate the app. Use `@solidjs/web` as `jsxImportSource` and a Solid 2 compiler (for Vite, `@solidjs/vite-plugin`).
 
+The built package is client-only and does not support direct server-side imports. For SSR, use the recommended source-copy setup so your app's Solid compiler can build the components for the server.
+
+When consuming the built package rather than a local source copy, import its bundled component stylesheet from your app's global stylesheet or entry point:
+
+```css
+@import "@adaptive-ds/solid-ui/solid-ui.css";
+```
+
 Install the peer dependencies for the components you use; see [`package.json`](package.json) for the version ranges. The Corvu-backed controls temporarily use `@corvu-next/dialog` and `@corvu-next/popover`. Bun apps that copy those controls should also copy the `@corvu-next/*` patches in [`patches/`](patches/) and the corresponding `patchedDependencies` and `solid-js` override from this package. Those patches repair focus restore and compatibility with the Solid 2 runtime.
 
 ## Setup: Tailwind CSS Configuration
