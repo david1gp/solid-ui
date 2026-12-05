@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 import tailwindcss from "@tailwindcss/vite"
 import { tanstackStart } from "@tanstack/solid-start/plugin/vite"
 import { visualizer } from "rollup-plugin-visualizer"
@@ -25,6 +26,15 @@ function tailwindStandaloneCssStubPlugin(): Plugin {
 }
 
 export default defineConfig({
+  // The published package resolves #ui through dist. The site must compile the
+  // Solid source itself for both SSR and the browser, including during dev.
+  resolve: {
+    alias: [
+      { find: /^#ui\/(.*)\.jsx$/, replacement: `${fileURLToPath(new URL("./ui/", import.meta.url))}$1.tsx` },
+      { find: /^#ui\/(.*)\.js$/, replacement: `${fileURLToPath(new URL("./ui/", import.meta.url))}$1.ts` },
+      { find: /^#ui\//, replacement: fileURLToPath(new URL("./ui/", import.meta.url)) },
+    ],
+  },
   server: {
     port: 3031,
     strictPort: true,
