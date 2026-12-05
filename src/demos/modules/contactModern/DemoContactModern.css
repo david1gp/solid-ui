@@ -259,6 +259,14 @@
   white-space: nowrap;
   border: 0;
 }
+@media (min-width: 1024px) {
+  .contact-modern-intro h1 {
+    font-size: var(--text-7xl);
+  }
+  .contact-modern-content h2 {
+    font-size: var(--text-6xl);
+  }
+}
 @media (max-width: 767px) {
   .contact-modern {
     grid-template-columns: 1fr;
