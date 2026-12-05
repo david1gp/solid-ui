@@ -66,9 +66,9 @@
     "#src/*.js": "./src/*.ts",
     "#src/*.jsx": "./src/*.tsx",
     "#src/*": "./src/*",
-    "#ui/*.js": "./ui/*.ts",
-    "#ui/*.jsx": "./ui/*.tsx",
-    "#ui/*": "./ui/*",
+    "#ui/*.js": "./dist/*.js",
+    "#ui/*.jsx": "./dist/*.js",
+    "#ui/*": "./dist/*",
     "#utils/*": "@adaptive-ds/utils/*"
   },
   "prettier": {

@@ -3,6 +3,11 @@
     "target": "esnext",
     "module": "nodenext",
     "moduleResolution": "nodenext",
+    "paths": {
+      "#ui/*.js": ["./ui/*.ts"],
+      "#ui/*.jsx": ["./ui/*.tsx"],
+      "#ui/*": ["./ui/*"]
+    },
     "allowImportingTsExtensions": false,
     "resolveJsonModule": true,
     "noEmit": true,
