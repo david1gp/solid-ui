@@ -10,6 +10,7 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import "./kalender/KalenderDay.css"
 import { demoKalenderStateCreate } from "./demoKalenderStateCreate.js"
 import { KalenderEvent } from "./kalender/KalenderEvent.jsx"
+import { KalenderMonthMobileDay } from "./kalender/KalenderMonthMobileDay.jsx"
 import { KalenderQuickCreate } from "./kalender/KalenderQuickCreate.jsx"
 import { KalenderTaskDialog } from "./kalender/KalenderTaskDialog.jsx"
 import { KalenderTimeGrid } from "./kalender/KalenderTimeGrid.jsx"
@@ -122,7 +123,17 @@ export function DemoKalender() {
         </header>
         <Show when={state.view() === "Monat"} fallback={<KalenderTimeGrid state={state} />}>
           <div class="overflow-x-auto rounded border border-neutral-300 dark:border-black/50">
-            <div class="grid min-w-[1000px] grid-cols-[58px_repeat(7,minmax(0,1fr))] bg-white dark:bg-[#1b1d20]">
+            <div class="grid grid-cols-7 bg-white dark:bg-[#1b1d20] md:hidden">
+              <For each={["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]}>
+                {(day) => (
+                  <div class="grid h-10 place-items-center bg-neutral-100 text-xs font-semibold dark:bg-[#111315]">
+                    {day}
+                  </div>
+                )}
+              </For>
+              <For each={state.days()}>{(cell) => <KalenderMonthMobileDay cell={cell} state={state} />}</For>
+            </div>
+            <div class="hidden min-w-[1000px] grid-cols-[58px_repeat(7,minmax(0,1fr))] bg-white dark:bg-[#1b1d20] md:grid">
               <div class="flex h-12 flex-col items-center justify-center border-r border-neutral-300 bg-neutral-100 text-neutral-500 dark:border-black/60 dark:bg-[#111315]">
                 <Icon path={mdiClockOutline} class="size-4" />
                 <span class="text-xs">MEZ</span>
