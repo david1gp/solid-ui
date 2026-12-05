@@ -2,6 +2,7 @@ import { For } from "solid-js"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
 import { ConfirmDialog } from "../../ui/ConfirmDialog.js"
 import { Drawer } from "../../ui/Drawer.js"
+import { cmsInputClass } from "../../ui/cmsInputClass.js"
 import { cmsApiKeysViewStateCreate } from "./cmsApiKeysViewStateCreate.js"
 
 const text = {
@@ -107,7 +108,7 @@ export function CmsApiKeysView(_props: { id?: string }) {
           <label class="block text-sm">
             {text[cmsLocale.get()].name}
             <input
-              class="mt-1 w-full rounded-xl border border-neutral-300 bg-transparent px-3 py-2 text-sm dark:border-neutral-700"
+              class={`${cmsInputClass} mt-1 w-full`}
               required
               placeholder={text[cmsLocale.get()].placeholder}
               value={state.name()}

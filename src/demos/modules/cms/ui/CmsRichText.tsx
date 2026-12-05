@@ -50,12 +50,8 @@ export function CmsRichText(p: CmsRichTextProps) {
     },
   )
   return (
-    <div class="overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10">
-      <div
-        class="flex flex-wrap gap-1 border-b border-neutral-200 p-2 dark:border-white/10"
-        role="toolbar"
-        aria-label={labels().editor}
-      >
+    <div class="overflow-hidden rounded-xl border border-input bg-input-bg">
+      <div class="flex flex-wrap gap-1 border-b border-input p-2" role="toolbar" aria-label={labels().editor}>
         <For each={commands()}>
           {(item) => (
             <button
@@ -87,7 +83,7 @@ export function CmsRichText(p: CmsRichTextProps) {
         role="textbox"
         aria-multiline="true"
         aria-label={labels().editor}
-        class="min-h-32 p-3 text-sm outline-none"
+        class="min-h-32 p-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--dashboard-accent)]"
         onInput={() => {
           if (editor) p.onChange(editor.innerHTML)
         }}

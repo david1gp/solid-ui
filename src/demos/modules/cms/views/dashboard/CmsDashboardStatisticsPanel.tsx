@@ -1,4 +1,5 @@
 import { For } from "solid-js"
+import { cmsInputClass } from "../../ui/cmsInputClass.js"
 import { cmsDashboardStateCreate } from "./cmsDashboardStateCreate.js"
 
 export function CmsDashboardStatisticsPanel(props: {
@@ -37,7 +38,7 @@ export function CmsDashboardStatisticsPanel(props: {
             aria-label={props.state.text().statistics}
             value={props.state.chartMetric()}
             onChange={(event) => props.state.selectChartMetric(event.currentTarget.value as "visitors" | "pageviews")}
-            class="max-w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-sm font-medium text-gray-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+            class={`${cmsInputClass} max-w-full font-medium text-gray-900`}
           >
             <option value="visitors">{props.state.text().visitors}</option>
             <option value="pageviews">{props.state.text().pageviews}</option>

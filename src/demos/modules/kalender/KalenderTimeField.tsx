@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js"
+import { classesInputSurface } from "#ui/input/input/classesInputSurface.js"
 import { kalenderTimeFieldStateCreate } from "./kalenderTimeFieldStateCreate.js"
 
 export function KalenderTimeField(props: { label: string; value: string; onChange: (value: string) => void }) {
@@ -11,7 +12,7 @@ export function KalenderTimeField(props: { label: string; value: string; onChang
       <div class="relative">
         <input
           id={state.id}
-          class="w-full min-w-0 rounded border border-neutral-300 bg-white px-2.5 py-2 pr-8 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-neutral-600 dark:bg-[#1b1d20] dark:text-neutral-100"
+          class={`${classesInputSurface} w-full min-w-0 rounded border px-2.5 py-2 pr-8 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`}
           type="text"
           inputmode="numeric"
           autocomplete="off"

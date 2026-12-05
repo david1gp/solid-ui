@@ -57,6 +57,21 @@
     ) {
     background-color: var(--cms-surface-color);
   }
+
+  /* Unstyled CMS fields still need an opaque, visible surface, including on dots. */
+  .dark
+    [data-cms-root]
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+    background-color: var(--input-bg);
+    border-color: var(--input);
+  }
+}
+
+/* Keep form fills above the dotted-surface fallback, while leaving cards and buttons unchanged. */
+.dark
+  [data-cms-root][data-cms-background="dots"]
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+  background-color: var(--input-bg);
 }
 
 [data-cms-background]:not([data-cms-background="plain"])::before {

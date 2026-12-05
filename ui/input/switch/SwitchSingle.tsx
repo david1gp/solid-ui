@@ -82,12 +82,17 @@ function Option(p: Option2Props) {
       data-state={isChecked(p) ? "checked" : "unchecked"}
       data-disabled={p.disabled}
       class={classArr(
-        "cursor-pointer select-none",
+        "select-none", // interaction
+        p.disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer", // disabled
         "rounded-sm",
         "px-3 py-2 text-center",
-        isChecked(p) ? "bg-blue-500 text-white" : "hover:bg-slate-50 dark:hover:bg-neutral-900", // bg hover
+        "border", // option outline
+        isChecked(p)
+          ? "border-blue-500 bg-blue-500 text-white"
+          : "border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]", // surface
+        !p.disabled && !isChecked(p) && "hover:bg-slate-50 dark:hover:bg-neutral-900", // hover
+        "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500", // keyboard focus
         "flex gap-2",
-        "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-500",
         p.class,
       )}
     >

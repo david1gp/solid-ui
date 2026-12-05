@@ -245,6 +245,14 @@
     overflow: hidden;
   }
 
+  input[type="email"],
+  input[type="tel"],
+  input[type="text"],
+  textarea {
+    background: var(--field-bg, var(--surface));
+    border-color: var(--field-border, var(--border));
+  }
+
   input::placeholder,
   textarea::placeholder {
     color: var(--placeholder);
@@ -673,6 +681,8 @@
 
 /* Dark mode follows the site theme tokens from src/tailwind.css (--color-*). */
 .dark .contact-demo {
+  --field-bg: var(--input-bg);
+  --field-border: var(--input);
   --background: var(--color-background);
   --surface: var(--color-background);
   --surface-soft: color-mix(in oklab, var(--color-muted), white 5%);

@@ -1,6 +1,7 @@
 import { mdiAccountPlusOutline } from "@adaptive-ds/mdi/mdiAccountPlusOutline.js"
 import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import { createUniqueId, For, Show } from "solid-js"
+import { classesInputSurface } from "#ui/input/input/classesInputSurface.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { kalenderPersonInitials } from "./kalenderPersonInitials.js"
 import type { kalenderTaskFormStateCreate } from "./kalenderTaskFormStateCreate.js"
@@ -16,7 +17,9 @@ export function KalenderPeopleField(props: { form: Form }) {
       <label for={id} class="font-medium">
         Personen
       </label>
-      <div class="flex flex-wrap items-center gap-1.5 rounded border border-neutral-300 bg-white px-2 py-1.5 focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-500/30 dark:border-neutral-600 dark:bg-[#1b1d20]">
+      <div
+        class={`${classesInputSurface} flex flex-wrap items-center gap-1.5 rounded border px-2 py-1.5 focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-500/30`}
+      >
         <Show when={props.form.people().length > 0}>
           <ul class="contents" aria-label="Ausgewählte Personen">
             <For each={props.form.people()}>

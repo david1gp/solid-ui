@@ -1,6 +1,7 @@
 import { KalenderTimeField } from "./KalenderTimeField.jsx"
 import { mdiDeleteOutline } from "@adaptive-ds/mdi/mdiDeleteOutline.js"
 import { For, Show } from "solid-js"
+import { classesInputSurface } from "#ui/input/input/classesInputSurface.js"
 import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { kalenderColors } from "./kalenderColors.js"
@@ -11,8 +12,7 @@ import "./KalenderTaskDialog.css"
 
 type State = ReturnType<typeof kalenderStateCreate>
 
-const fieldClass =
-  "w-full rounded border border-neutral-300 bg-white px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-neutral-600 dark:bg-[#1b1d20] dark:text-neutral-100"
+const fieldClass = `${classesInputSurface} w-full rounded border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
 
 /** Create and edit dialog for one appointment. */
 export function KalenderTaskDialog(props: { state: State }) {

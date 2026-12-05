@@ -3,6 +3,7 @@ import { mdiFileDocumentOutline } from "@adaptive-ds/mdi/mdiFileDocumentOutline.
 import { For, Show } from "solid-js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
+import { cmsInputClass } from "../../ui/cmsInputClass.js"
 import type { cmsDashboardStateCreate } from "./cmsDashboardStateCreate.js"
 
 export function CmsDashboardDraftsCard(props: {
@@ -54,7 +55,7 @@ export function CmsDashboardDraftsCard(props: {
               aria-label={props.state.text().sort}
               value={props.state.draftSort()}
               onChange={(event) => props.state.selectDraftSort(event.currentTarget.value === "name" ? "name" : "date")}
-              class="rounded-lg border border-gray-200 bg-transparent px-2 py-1.5 text-xs text-gray-700 dark:border-neutral-700 dark:text-neutral-200 dark:[color-scheme:dark]"
+              class={`${cmsInputClass} text-xs text-gray-700 dark:[color-scheme:dark]`}
             >
               <option value="date">{props.state.text().date}</option>
               <option value="name">{props.state.text().name}</option>

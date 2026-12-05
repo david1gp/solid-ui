@@ -1,5 +1,6 @@
 import { mdiCalendarMonthOutline } from "@adaptive-ds/mdi/mdiCalendarMonthOutline.js"
 import { For } from "solid-js"
+import { classesInputSurface } from "#ui/input/input/classesInputSurface.js"
 import { CorvuPopover } from "#ui/interactive/popover/CorvuPopover.jsx"
 import { cmsDatePickerStateCreate } from "./cmsDatePickerStateCreate.js"
 
@@ -15,7 +16,7 @@ export function CmsDatePicker(props: { value: string; onSelect: (iso: string) =>
     <CorvuPopover
       variant="outline"
       icon={mdiCalendarMonthOutline}
-      class="shrink-0 rounded-lg border-gray-200 bg-white px-2 py-1.5 dark:border-neutral-700 dark:bg-neutral-900"
+      class={`${classesInputSurface} shrink-0 rounded-lg border px-2 py-1.5 dark:border-input`}
       iconClass="size-5 text-neutral-600 fill-neutral-600 dark:text-neutral-300 dark:fill-neutral-300"
       ref={state.triggerRef}
       aria-label={props.label ?? "Kalender öffnen"}
