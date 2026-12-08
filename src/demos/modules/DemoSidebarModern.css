@@ -107,18 +107,62 @@
   color: #fff;
 }
 
-/* Slightly tighter rhythm; the right padding leaves room for the glass edge. */
+/*
+ * Spacing grid. Horizontal: every block sits 8px from the sidebar's outer edges (7px on the right
+ * plus the 1px border), and icons/text sit another 8px inside (x = 16). Vertical: 8px between all
+ * blocks (header, area switcher, search, groups, group label and its rows, separator, add-category
+ * button, footer card); rows inside a list keep the 2px row gap.
+ */
+/* 40px = 8px + the 32px toggle; min-height keeps it when the mobile drawer hides the toggle. */
+.modern-shell .app-sidebar > div:has(> [data-app-sidebar-toggle]) {
+  height: auto;
+  min-height: 40px;
+  padding: 8px 7px 0 8px;
+}
+
+.modern-shell .app-area-switcher,
 .modern-shell [data-app-sidebar-search] {
-  padding-top: 0;
-  padding-right: 7px;
+  padding: 8px 7px 0 8px;
 }
 
 .modern-shell .app-sidebar-entries {
-  padding: 0.25rem 7px 0.25rem 0.5rem;
+  padding: 8px 7px 8px 8px;
 }
 
+/* Groups space themselves from above, so a collapsed drawer leaves no extra gap below its label. */
 .modern-shell .app-sidebar-group {
-  padding-bottom: 0.5rem;
+  gap: 0;
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+
+.modern-shell .app-sidebar-indicator + .grid > .app-sidebar-clip > .app-sidebar-group {
+  padding-top: 0;
+}
+
+.modern-shell .app-sidebar-group-label {
+  padding-bottom: 0;
+}
+
+/* Label -> first row: inside the item drawer's clip box, so it collapses together with the rows. */
+.modern-shell
+  .app-sidebar:not([data-collapsed])
+  .app-sidebar-group
+  > div:not(.grid)
+  > .grid:first-child
+  > .app-sidebar-clip
+  > :first-child {
+  margin-top: 8px;
+}
+
+/* Pinned add row of a scrollable group: same 2px as between rows. */
+.modern-shell .app-sidebar-group > div:not(.grid) > .grid:nth-child(2) > .app-sidebar-clip > :first-child {
+  margin-top: 2px;
+}
+
+.modern-shell [data-nav-add-group],
+.modern-shell .app-sidebar-entries > .grid:has([data-nav-add-group]) + .grid .app-sidebar-add {
+  margin-top: 8px;
 }
 
 /* Let the active entry's outer glow spill past the collapsible clip box instead of being cut. */
@@ -137,8 +181,8 @@
 }
 
 .modern-shell .app-sidebar-separator {
-  /* Same 16px above and below as the flat look: the tighter group padding (8px) gets 8px on top. */
-  margin-top: 0.5rem;
+  /* Full block width; 8px below (8px above comes from the group padding). */
+  margin: 0 0 8px;
   border-color: rgb(38 38 38 / 0.4);
 }
 
@@ -147,6 +191,8 @@
 }
 
 .modern-shell [data-nav-add-group] {
+  /* 7px + 1px dashed border: icon on the same x = 16 as the nav icons. */
+  padding-inline: 7px;
   border-radius: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -414,8 +460,7 @@
 .modern-shell .app-sidebar-search-field {
   height: auto;
   min-height: 2rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding: 0.25rem 7px;
   border: 1px solid rgb(255 255 255 / 0.9);
   border-radius: 0.5rem;
   background: rgb(255 255 255 / 0.65);
@@ -480,9 +525,10 @@
 
 /* ---------- User footer as a glass card ---------- */
 
+/* 8px from the sidebar edges; 1px border + 3px padding + 4px button padding puts the avatar at x = 16. */
 .modern-shell .app-sidebar-footer {
-  margin: 0 4px 4px;
-  padding: 0.25rem;
+  margin: 0 7px 8px 8px;
+  padding: 3px;
   border: 1px solid rgb(255 255 255 / 0.65);
   border-radius: 12px;
   background: rgb(255 255 255 / 0.35);
@@ -495,9 +541,10 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
-/* Rail: 4px card margin + 1px border + 3px padding = 8px inset, centering the 32px avatar in 48px. */
+/* Rail: 4px card margin + 1px border + 3px button padding = 8px inset, centering the 32px avatar in 48px. */
 .modern-shell .app-sidebar[data-collapsed] .app-sidebar-footer {
-  padding: 0.25rem 0;
+  margin: 0 4px 8px;
+  padding: 3px 0;
 }
 
 .modern-shell .app-sidebar[data-collapsed] .app-sidebar-user {
@@ -536,8 +583,9 @@
   background: rgb(128 128 160 / 0.08);
 }
 
+/* 6px: segment tiles get the same 34px height as the nav entries. */
 .modern-shell .app-area-segment {
-  padding: 0.35rem 0.15rem;
+  padding: 6px 0.15rem;
   border: 1px solid transparent;
   border-radius: 0.5rem;
   color: inherit;
@@ -699,7 +747,9 @@
     background: rgb(255 255 255 / 0.3);
   }
 
+  /* Takes the toggle's place: 8px from the top, like the toggle in the 40px header row. */
   .modern-shell .app-shell-drawer-close {
+    top: 8px;
     border-radius: 8px;
     background: rgb(255 255 255 / 0.3);
   }
