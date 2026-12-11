@@ -1,0 +1,174 @@
+/*
+ * Design tokens for the app sidebar demos (Sidebar Simple and Sidebar Modern).
+ * DemoAppSidebarShell puts `.app-sidebar-tokens` on the AppShell root and on the portaled menus and
+ * flyouts. Override any token on that root (or a wrapper) to retune the whole sidebar:
+ *
+ *   --app-sidebar-inset    horizontal: distance of every block from the sidebar's outer edges
+ *   --app-sidebar-pad-x    horizontal: padding inside rows and fields; icons and text start at inset + pad-x
+ *   --app-sidebar-gap      vertical: space between all blocks (header, area switcher, search,
+ *                          groups, group label and its rows, separator, add button, footer)
+ *   --app-sidebar-row-gap  vertical: space between the rows of one list
+ *   --app-sidebar-radius   corner radius of rows, fields and buttons; containers add their padding
+ *   --app-sidebar-border-width  border width of rows and fields (set by the look); the padding
+ *                          shrinks by it so icons and text stay on the same x
+ *
+ * The 48px icon rail keeps inset and pad-x at 8px so its 32px tiles stay centered.
+ * Structural rules use :where() so a look (e.g. DemoSidebarModern.css) can override them; rules
+ * that must beat the library's own unlayered CSS (AppSidebar.css, AppShell.css) use the real class,
+ * and looks then style those properties only through the tokens.
+ */
+
+.app-sidebar-tokens {
+  --app-sidebar-inset: 8px;
+  --app-sidebar-pad-x: 8px;
+  --app-sidebar-gap: 8px;
+  --app-sidebar-row-gap: 2px;
+  --app-sidebar-radius: 6px;
+  --app-sidebar-border-width: 0px;
+  /* Resolved values; the rail pins them below. */
+  --_app-sidebar-inset: var(--app-sidebar-inset);
+  --_app-sidebar-pad-x: var(--app-sidebar-pad-x);
+}
+
+:where(.app-sidebar-tokens) .app-sidebar[data-collapsed] {
+  --_app-sidebar-inset: 8px;
+  --_app-sidebar-pad-x: 8px;
+}
+
+/* ---------- Blocks: header, area switcher, search, nav ---------- */
+/* The right side is 1px smaller: the sidebar's 1px border sits inside its outer edge. */
+
+/* Header row height = gap + the 32px toggle; min-height keeps it when the mobile drawer hides the toggle. */
+:where(.app-sidebar-tokens) .app-sidebar > div:has(> [data-app-sidebar-toggle]) {
+  height: auto;
+  min-height: calc(var(--app-sidebar-gap) + 2rem);
+  padding: var(--app-sidebar-gap) calc(var(--_app-sidebar-inset) - 1px) 0 var(--_app-sidebar-inset);
+}
+
+/* The 24px logo shares its center with the 16px nav icons. */
+:where(.app-sidebar-tokens) .app-sidebar > div:has(> [data-app-sidebar-toggle]) > div > span:first-child {
+  padding-left: calc(var(--_app-sidebar-pad-x) - 4px);
+}
+
+:where(.app-sidebar-tokens) :is(.app-area-switcher, [data-app-sidebar-search]) {
+  padding: var(--app-sidebar-gap) calc(var(--_app-sidebar-inset) - 1px) 0 var(--_app-sidebar-inset);
+}
+
+:where(.app-sidebar-tokens) .app-sidebar-entries {
+  padding: var(--app-sidebar-gap) calc(var(--_app-sidebar-inset) - 1px) var(--app-sidebar-gap) var(--_app-sidebar-inset);
+}
+
+/* ---------- Groups, labels and rows ---------- */
+
+/* Groups space themselves from above, so a collapsed drawer leaves no extra gap below its label. */
+:where(.app-sidebar-tokens) .app-sidebar-group {
+  gap: 0;
+  padding-top: var(--app-sidebar-gap);
+  padding-bottom: 0;
+}
+
+:where(.app-sidebar-tokens) .app-sidebar-indicator + .grid > .app-sidebar-clip > .app-sidebar-group {
+  padding-top: 0;
+}
+
+:where(.app-sidebar-tokens) .app-sidebar-group-label {
+  padding-bottom: 0;
+  padding-left: var(--_app-sidebar-pad-x);
+}
+
+/* Label -> first row: inside the item drawer's clip box, so it collapses together with the rows. */
+:where(.app-sidebar-tokens)
+  .app-sidebar:not([data-collapsed])
+  .app-sidebar-group
+  > div:not(.grid)
+  > .grid:first-child
+  > .app-sidebar-clip
+  > :first-child {
+  margin-top: var(--app-sidebar-gap);
+}
+
+/* Rows of one list (GroupItems is the focusable flex column). */
+:where(.app-sidebar-tokens) .app-sidebar-group div.flex-col[tabindex="-1"] {
+  gap: var(--app-sidebar-row-gap);
+}
+
+/* Pinned add row of a scrollable group: same spacing as between rows. */
+:where(.app-sidebar-tokens)
+  .app-sidebar-group
+  > div:not(.grid)
+  > .grid:nth-child(2)
+  > .app-sidebar-clip
+  > :first-child {
+  margin-top: var(--app-sidebar-row-gap);
+}
+
+/* Full block width; the space above comes from the group padding. */
+:where(.app-sidebar-tokens) .app-sidebar-separator {
+  margin: 0 0 var(--app-sidebar-gap);
+}
+
+:where(.app-sidebar-tokens) .app-sidebar-entry {
+  padding-inline: calc(var(--_app-sidebar-pad-x) - var(--app-sidebar-border-width));
+  border-radius: var(--app-sidebar-radius);
+}
+
+/* Rail group tile: always reserves a 1px border for its docked-tab look. */
+:where(.app-sidebar-tokens) .app-sidebar-entry.app-sidebar-rail-tile {
+  padding-inline: calc(var(--_app-sidebar-pad-x) - 1px);
+}
+
+.app-sidebar-tokens .app-sidebar-indicator {
+  border-radius: var(--app-sidebar-radius);
+}
+
+/* "New category" (expanded) and its rail "+" tile. 1px less padding for the dashed border. */
+:where(.app-sidebar-tokens) [data-nav-add-group] {
+  margin-top: var(--app-sidebar-gap);
+  padding-inline: calc(var(--_app-sidebar-pad-x) - 1px);
+  border-radius: var(--app-sidebar-radius);
+}
+
+:where(.app-sidebar-tokens) .app-sidebar-entries > .grid:has([data-nav-add-group]) + .grid .app-sidebar-add {
+  margin-top: var(--app-sidebar-gap);
+}
+
+/* ---------- Controls ---------- */
+
+:where(.app-sidebar-tokens) :is([data-app-sidebar-toggle], .app-sidebar-user) {
+  border-radius: var(--app-sidebar-radius);
+}
+
+.app-sidebar-tokens :is(.app-area-segment, .app-area-trigger, .app-area-option) {
+  border-radius: var(--app-sidebar-radius);
+}
+
+/* Concentric with the segments inside: their radius + the 3px padding + the border. */
+.app-sidebar-tokens .app-area-segments {
+  border-radius: calc(var(--app-sidebar-radius) + 3px + var(--app-sidebar-border-width));
+}
+
+:where(.app-sidebar-tokens) .app-sidebar-search-field {
+  padding-inline: calc(var(--_app-sidebar-pad-x) - var(--app-sidebar-border-width));
+  border-radius: var(--app-sidebar-radius);
+}
+
+/* ---------- Footer ---------- */
+
+:where(.app-sidebar-tokens) .app-sidebar:not([data-collapsed]) .app-sidebar-footer {
+  padding: var(--app-sidebar-gap) calc(var(--_app-sidebar-inset) - 1px) var(--app-sidebar-gap) var(--_app-sidebar-inset);
+}
+
+/* Avatar on the same x as the nav icons. */
+:where(.app-sidebar-tokens) .app-sidebar:not([data-collapsed]) .app-sidebar-user {
+  padding: 4px var(--_app-sidebar-pad-x);
+}
+
+/* ---------- Mobile drawer: the close button takes the toggle's place ---------- */
+
+@media (max-width: 546px) {
+  .app-sidebar-tokens .app-shell-drawer-close {
+    top: var(--app-sidebar-gap);
+    right: var(--app-sidebar-inset);
+    border-radius: var(--app-sidebar-radius);
+  }
+}

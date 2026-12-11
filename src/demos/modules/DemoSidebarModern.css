@@ -24,6 +24,13 @@
   --modern-hover: rgb(139 92 246 / 0.05);
 }
 
+/* Design tokens (DemoAppSidebarTokens.css): rounder corners and 1px glass borders on rows and fields.
+   Doubled class: the token defaults sit on the same element. */
+:is(.modern-shell, .modern-popover).app-sidebar-tokens {
+  --app-sidebar-radius: 8px;
+  --app-sidebar-border-width: 1px;
+}
+
 .dark .modern-shell,
 .dark .modern-popover {
   --modern-hover: rgb(255 255 255 / 0.06);
@@ -90,7 +97,6 @@
 }
 
 .modern-shell [data-app-sidebar-toggle] {
-  border-radius: 0.5rem;
   color: oklch(0.269 0 0);
 }
 
@@ -105,64 +111,6 @@
 
 .dark .modern-shell [data-app-sidebar-toggle]:hover {
   color: #fff;
-}
-
-/*
- * Spacing grid. Horizontal: every block sits 8px from the sidebar's outer edges (7px on the right
- * plus the 1px border), and icons/text sit another 8px inside (x = 16). Vertical: 8px between all
- * blocks (header, area switcher, search, groups, group label and its rows, separator, add-category
- * button, footer card); rows inside a list keep the 2px row gap.
- */
-/* 40px = 8px + the 32px toggle; min-height keeps it when the mobile drawer hides the toggle. */
-.modern-shell .app-sidebar > div:has(> [data-app-sidebar-toggle]) {
-  height: auto;
-  min-height: 40px;
-  padding: 8px 7px 0 8px;
-}
-
-.modern-shell .app-area-switcher,
-.modern-shell [data-app-sidebar-search] {
-  padding: 8px 7px 0 8px;
-}
-
-.modern-shell .app-sidebar-entries {
-  padding: 8px 7px 8px 8px;
-}
-
-/* Groups space themselves from above, so a collapsed drawer leaves no extra gap below its label. */
-.modern-shell .app-sidebar-group {
-  gap: 0;
-  padding-top: 8px;
-  padding-bottom: 0;
-}
-
-.modern-shell .app-sidebar-indicator + .grid > .app-sidebar-clip > .app-sidebar-group {
-  padding-top: 0;
-}
-
-.modern-shell .app-sidebar-group-label {
-  padding-bottom: 0;
-}
-
-/* Label -> first row: inside the item drawer's clip box, so it collapses together with the rows. */
-.modern-shell
-  .app-sidebar:not([data-collapsed])
-  .app-sidebar-group
-  > div:not(.grid)
-  > .grid:first-child
-  > .app-sidebar-clip
-  > :first-child {
-  margin-top: 8px;
-}
-
-/* Pinned add row of a scrollable group: same 2px as between rows. */
-.modern-shell .app-sidebar-group > div:not(.grid) > .grid:nth-child(2) > .app-sidebar-clip > :first-child {
-  margin-top: 2px;
-}
-
-.modern-shell [data-nav-add-group],
-.modern-shell .app-sidebar-entries > .grid:has([data-nav-add-group]) + .grid .app-sidebar-add {
-  margin-top: 8px;
 }
 
 /* Let the active entry's outer glow spill past the collapsible clip box instead of being cut. */
@@ -181,8 +129,6 @@
 }
 
 .modern-shell .app-sidebar-separator {
-  /* Full block width; 8px below (8px above comes from the group padding). */
-  margin: 0 0 8px;
   border-color: rgb(38 38 38 / 0.4);
 }
 
@@ -191,9 +137,6 @@
 }
 
 .modern-shell [data-nav-add-group] {
-  /* 7px + 1px dashed border: icon on the same x = 16 as the nav icons. */
-  padding-inline: 7px;
-  border-radius: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: oklch(0.556 0 0);
@@ -221,9 +164,8 @@
 :is(.modern-shell, .modern-popover) .app-sidebar-entry {
   height: auto;
   min-height: 2rem;
-  padding: 0.375rem 7px;
+  padding-block: 0.375rem;
   border: 1px solid transparent;
-  border-radius: 0.5rem;
   color: oklch(0.269 0 0);
   transition-property: background-color, border-color, box-shadow, color;
   transition-duration: 200ms;
@@ -325,7 +267,6 @@
 
 .modern-shell .app-sidebar-indicator {
   border: 1px solid color-mix(in oklab, var(--modern-accent) 70%, #fff);
-  border-radius: 0.5rem;
   background: var(--modern-active-background);
   box-shadow: var(--modern-active-shadow);
 }
@@ -448,7 +389,7 @@
 }
 
 .modern-popover .app-sidebar-menu-item {
-  border-radius: 0.5rem;
+  border-radius: var(--app-sidebar-radius);
 }
 
 .modern-popover .app-sidebar-menu-item:is(:hover, :focus) {
@@ -460,9 +401,8 @@
 .modern-shell .app-sidebar-search-field {
   height: auto;
   min-height: 2rem;
-  padding: 0.25rem 7px;
+  padding-block: 0.25rem;
   border: 1px solid rgb(255 255 255 / 0.9);
-  border-radius: 0.5rem;
   background: rgb(255 255 255 / 0.65);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
@@ -525,12 +465,11 @@
 
 /* ---------- User footer as a glass card ---------- */
 
-/* 8px from the sidebar edges; 1px border + 3px padding + 4px button padding puts the avatar at x = 16. */
+/* Card instead of the flat footer strip: inset from the edges, 1px border + 3px padding inside, so
+   the button padding shrinks by 4px to keep the avatar on the nav icons' x. */
 .modern-shell .app-sidebar-footer {
-  margin: 0 7px 8px 8px;
-  padding: 3px;
   border: 1px solid rgb(255 255 255 / 0.65);
-  border-radius: 12px;
+  border-radius: calc(var(--app-sidebar-radius) + 4px);
   background: rgb(255 255 255 / 0.35);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
@@ -541,18 +480,24 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
+/* Higher specificity than the token rules for the flat footer strip. */
+.modern-shell .app-sidebar:not([data-collapsed]) .app-sidebar-footer {
+  margin: 0 calc(var(--app-sidebar-inset) - 1px) var(--app-sidebar-gap) var(--app-sidebar-inset);
+  padding: 3px;
+}
+
+.modern-shell .app-sidebar:not([data-collapsed]) .app-sidebar-user {
+  padding: 4px calc(var(--app-sidebar-pad-x) - 4px);
+}
+
 /* Rail: 4px card margin + 1px border + 3px button padding = 8px inset, centering the 32px avatar in 48px. */
 .modern-shell .app-sidebar[data-collapsed] .app-sidebar-footer {
-  margin: 0 4px 8px;
+  margin: 0 4px var(--app-sidebar-gap);
   padding: 3px 0;
 }
 
 .modern-shell .app-sidebar[data-collapsed] .app-sidebar-user {
   padding: 3px;
-}
-
-.modern-shell .app-sidebar-user {
-  border-radius: 0.5rem;
 }
 
 .dark .modern-shell .app-sidebar-user {
@@ -575,7 +520,6 @@
 
 .modern-shell .app-area-segments {
   border: 1px solid rgb(128 128 160 / 0.18);
-  border-radius: 0.75rem;
   background: rgb(128 128 160 / 0.08);
 }
 
@@ -587,7 +531,6 @@
 .modern-shell .app-area-segment {
   padding: 6px 0.15rem;
   border: 1px solid transparent;
-  border-radius: 0.5rem;
   color: inherit;
 }
 
@@ -602,7 +545,6 @@
 
 .modern-shell .app-area-select {
   border: 1px solid rgb(128 128 160 / 0.18);
-  border-radius: 0.5rem;
   background: rgb(128 128 160 / 0.08);
 }
 
@@ -618,7 +560,6 @@
 
 .modern-popover .app-area-option {
   border: 1px solid transparent;
-  border-radius: 0.5rem;
 }
 
 :is(.modern-shell, .modern-popover) :is(.app-area-trigger, .app-area-option, .app-area-segment):focus-visible {
@@ -662,7 +603,7 @@
 }
 
 .modern-shell .app-settings-close {
-  border-radius: 0.5rem;
+  border-radius: var(--app-sidebar-radius);
   color: oklch(0.556 0 0);
 }
 
@@ -747,10 +688,7 @@
     background: rgb(255 255 255 / 0.3);
   }
 
-  /* Takes the toggle's place: 8px from the top, like the toggle in the 40px header row. */
   .modern-shell .app-shell-drawer-close {
-    top: 8px;
-    border-radius: 8px;
     background: rgb(255 255 255 / 0.3);
   }
 

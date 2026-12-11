@@ -8,10 +8,12 @@ import { AppSidebarCssBanner } from "#ui/modules/app_sidebar/AppSidebarCssBanner
 import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
 import { DemoAppSidebarContent } from "./DemoAppSidebarContent.jsx"
 import type { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
+import "./DemoAppSidebarTokens.css"
 
 /**
  * Full app sidebar demo on AppShell: sidebar, settings overlay, settings nav and page content.
  * Sidebar Simple and Sidebar Modern share it and only pass their look (classes, logo, backdrop).
+ * Spacing and radii come from the design tokens in DemoAppSidebarTokens.css (`.app-sidebar-tokens`).
  */
 export function DemoAppSidebarShell(p: {
   state: ReturnType<typeof demoAppSidebarStateCreate>
@@ -29,7 +31,7 @@ export function DemoAppSidebarShell(p: {
   const state = p.state
   return (
     <AppShell
-      class={p.class}
+      class={`app-sidebar-tokens ${p.class}`}
       style={appFontScaleStyle(state.fontScale())}
       settingsOpen={state.settingsOpen}
       persistKey={p.persistKey}
@@ -54,7 +56,8 @@ export function DemoAppSidebarShell(p: {
       sidebarProps={{
         addGroup: state.adminArea() ? undefined : { label: "Neue Kategorie", onAdd: () => state.addCategory() },
         accentColor: state.accentColor(),
-        popoverClass: p.popoverClass,
+        // Portaled menus and flyouts need the tokens too.
+        popoverClass: p.popoverClass ? `app-sidebar-tokens ${p.popoverClass}` : "app-sidebar-tokens",
         userName: state.fullName(),
         userInitials: state.initials(),
         userAvatar: <AppSidebarCssAvatar />,
