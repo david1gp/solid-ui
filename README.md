@@ -155,6 +155,38 @@ The library includes a variety of UI components organized by category:
 - [i18n](https://github.com/david1gp/solid-ui/tree/main/lib/i18n) - Basic internationalization support.
 - [Arrays & Objects](https://github.com/david1gp/solid-ui/tree/main/lib/utils/arr) - Utility functions for data manipulation.
 
+### Media (`ui/media`)
+
+Scene components for image/video-heavy pages. Framework-generic: no assets-service dependency, images and videos come in as props or render functions. Import via `#ui/media/<Name>.js`.
+
+- `ParallaxLayerStack` - ordered layers with scroll-depth drift and per-breakpoint boxes from `layout`; respects `prefers-reduced-motion`; reserves space (`aspectRatio`), no layout shift.
+- `ScrubVideo` - scroll-progress-driven `currentTime`; poster and `fallback` for touch/coarse pointers, reduced motion and data saver; loads near the viewport.
+- `LoopVideo` - muted looping video with poster, paused off-screen, `fallback` for reduced motion.
+- `ResponsiveImage` - `srcset`/`sizes`/`width`/`height`, `priority` (eager + high fetch priority), `decorative`, `fit`, `anchor`.
+- `scrollProgressCreate(element, options?)` - element scroll progress 0..1 as an accessor; shared by the stack and `ScrubVideo` (`progress` prop).
+
+The `layout` of a layer is the shape the assets-service manifest exports as `<set>MediaLayout`:
+
+```ts
+type MediaLayout = {
+  depth?: number // scroll drift: > 0 near (faster), < 0 far (lags)
+  z?: number // stacking order, ascending
+  fit?: "cover" | "contain" // default contain
+  anchor?: [x: number, y: number] // percent focal point -> CSS object-position
+  box?: { [breakpoint: string]: { left: number; top: number; width: number; height: number } } // percent of the scene box
+}
+```
+
+`breakpoints` maps a breakpoint name to a media query (`{ phone: "(max-width: 899px)" }`) or to an `@container` query written with its prefix (`"@container scene (max-aspect-ratio: 1 / 1)"`). The first entry is the default, later matching entries override it. The components only position and move layers: the consumer supplies fade and reveal CSS (e.g. via `layerClass` / `class` and the `data-playing` attribute of the videos).
+
+```tsx
+;<ParallaxLayerStack
+  layers={layers}
+  breakpoints={{ desktop: "(min-width: 900px)", phone: "(max-width: 899px)" }}
+  aspectRatio="16 / 9"
+/>
+```
+
 For detailed API and props, see the [documentation](https://github.com/david1gp/solid-ui/tree/main/docs) or check the source in `/lib`.
 
 ## Development
@@ -187,6 +219,7 @@ For detailed API and props, see the [documentation](https://github.com/david1gp/
 - `bun run check`: Type-check, check formatting, and run unit tests.
 - `bun run generateDemoList`: Generate demo list for components.
 - `bun run publish`: Publish to npm.
+- `bun run release`: Release (`ops/release.sh`). From this machine run it with `NODE_OPTIONS=--dns-result-order=ipv4first`: the Cloudflare token is IP-restricted and IPv6 requests fail.
 
 ### Project Structure
 
