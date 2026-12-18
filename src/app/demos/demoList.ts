@@ -1,6 +1,11 @@
 import { lazy } from "solid-js"
 import type { DemoListType } from "#ui/generate_demo_list/DemoListType.js"
 
+const DemoParallaxLayerStack = lazy(async () => {
+  const c = await import("#src/demos/media/DemoParallaxLayerStack.jsx")
+  return { default: c.DemoParallaxLayerStack }
+})
+
 const DemoTimeline = lazy(async () => {
   const c = await import("#src/demos/static/DemoTimeline.jsx")
   return { default: c.DemoTimeline }
@@ -280,6 +285,9 @@ export const demoList = {
     DemoPopover: DemoPopover,
     DemoDetailsDialog: DemoDetailsDialog,
     DemoDialog: DemoDialog,
+  },
+  media: {
+    DemoParallaxLayerStack: DemoParallaxLayerStack,
   },
   modules: {
     "Bottom-Mobile-Navbar": DemoBottomMobileNavbar,
