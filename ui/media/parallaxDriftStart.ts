@@ -10,6 +10,11 @@ export type ParallaxDriftOptions = {
   readonly travel?: number
   /** Catch-up seconds behind the scroll (0 = direct). Default 0. */
   readonly lag?: number
+  /**
+   * CSS selector of the scene that drives the drift: the closest ancestor of the root (or the root itself) matching it
+   * is the section whose crossing of the viewport counts, and every depth element inside it drifts. Default: the root.
+   */
+  readonly scope?: string
 }
 
 /**

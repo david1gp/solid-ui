@@ -23,6 +23,9 @@ export function parallaxLayerStackStateCreate<T extends ParallaxLayerSpec>(input
   const stackId = () => (input.id() ?? `pls-${uniqueId}`).replace(/[^a-zA-Z0-9_-]/g, "_")
   const sorted = () => parallaxLayersSort(input.layers())
   const depth = parallaxDepthStateCreate(() => ({ ...input.drift(), attribute: depthAttribute() }))
+  // a stack without depth layers (and without a scope that may hold some) measures no scroll at all
+  const drifts = () =>
+    input.drift()?.scope !== undefined || input.layers().some((layer) => layer.layout?.depth !== undefined)
 
   return {
     stackId,
@@ -35,6 +38,8 @@ export function parallaxLayerStackStateCreate<T extends ParallaxLayerSpec>(input
         aspectRatio: input.aspectRatio(),
       }),
     layerAttrs: (layer: T) => parallaxLayerAttrsGet(layer.layout, depthAttribute()),
-    rootRef: depth.ref,
+    rootRef(node: HTMLElement) {
+      if (drifts()) depth.ref(node)
+    },
   }
 }

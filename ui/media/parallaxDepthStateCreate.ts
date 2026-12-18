@@ -14,9 +14,9 @@ export function parallaxDepthStateCreate(options: () => ParallaxDriftOptions = (
   let section: HTMLElement | undefined
 
   onSettled(() => {
-    const root = section
-    if (root === undefined) return
+    if (section === undefined) return
     const resolved = options()
+    const root = (resolved.scope === undefined ? undefined : section.closest<HTMLElement>(resolved.scope)) ?? section
     const drift = { ...resolved, lag: resolved.lag ?? mediaScrubLagGet(mediaFinePointerGet()) }
     const reduced = window.matchMedia(mediaReducedMotionQuery)
     let stop: (() => void) | undefined

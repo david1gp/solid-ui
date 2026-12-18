@@ -19,12 +19,17 @@ function queryValid(query: string): boolean {
   return query.length > 0 && !/[<{}]/.test(query)
 }
 
+/** `(max-width: 40rem)` is a media query; an at-rule such as `@container scene (max-aspect-ratio: 1 / 1)` is used as written. */
+function atRuleGet(query: string): string {
+  return query.startsWith("@") ? query : `@media ${query}`
+}
+
 function ruleCreate(selector: string, declarations: string, query: string | undefined, first: boolean): string[] {
   const rule = `${selector}{${declarations}}`
   const rules: string[] = []
   // the first value is the default of every screen, later matching ones override it
   if (first) rules.push(rule)
-  if (query !== undefined && queryValid(query)) rules.push(`@media ${query}{${rule}}`)
+  if (query !== undefined && queryValid(query)) rules.push(`${atRuleGet(query)}{${rule}}`)
   return rules
 }
 
@@ -58,7 +63,9 @@ export function parallaxLayerStackCssCreate(input: ParallaxLayerStackCssInput): 
     const boxes = layer.layout?.box
     if (boxes === undefined) return
     let first = true
-    for (const name of names) {
+    // none of the boxes is a named breakpoint (e.g. a stack without breakpoints): the first box is the only one
+    const listed = names.filter((name) => boxes[name] !== undefined)
+    for (const name of listed.length > 0 ? names : Object.keys(boxes).slice(0, 1)) {
       const box = boxes[name]
       if (box === undefined) continue
       const declarations = `left:${percent(box.left)};top:${percent(box.top)};width:${percent(box.width)};height:${percent(box.height)}`
