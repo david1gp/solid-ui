@@ -23,7 +23,7 @@
     }
   },
   "files": {
-    "includes": ["**"]
+    "includes": ["**", "!changelogs/**"]
   },
   "linter": {
     "enabled": true,

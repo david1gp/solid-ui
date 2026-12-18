@@ -1,6 +1,6 @@
+import type { ParallaxLayerSpec } from "#ui/media/ParallaxLayerSpec.js"
 import { ParallaxLayerStack } from "#ui/media/ParallaxLayerStack.jsx"
 import { ScrollProgress } from "#ui/media/ScrollProgress.jsx"
-import type { ParallaxLayerSpec } from "#ui/media/ParallaxLayerSpec.js"
 
 const breakpoints = { phone: "(max-width: 899px)", desktop: "(min-width: 900px)" }
 

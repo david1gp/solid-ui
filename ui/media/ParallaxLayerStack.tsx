@@ -1,8 +1,8 @@
 import { For } from "solid-js"
-import { ResponsiveImage } from "#ui/media/ResponsiveImage.jsx"
 import type { ParallaxLayerSpec } from "#ui/media/ParallaxLayerSpec.js"
 import type { ParallaxLayerStackProps } from "#ui/media/ParallaxLayerStackProps.js"
 import { parallaxLayerStackStateCreate } from "#ui/media/parallaxLayerStackStateCreate.js"
+import { ResponsiveImage } from "#ui/media/ResponsiveImage.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 
 /**
