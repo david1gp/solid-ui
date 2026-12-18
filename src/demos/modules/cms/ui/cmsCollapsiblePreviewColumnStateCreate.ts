@@ -1,5 +1,5 @@
-import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { createUniqueId } from "solid-js"
+import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
 export function cmsCollapsiblePreviewColumnStateCreate() {
   const collapsed = createSignalObject(false)

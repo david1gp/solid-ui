@@ -8,8 +8,8 @@ import { RegisterLoginSocial } from "../../../registerLogin/RegisterLoginSocial.
 import { RegisterLoginSubmit } from "../../../registerLogin/RegisterLoginSubmit.jsx"
 import { RegisterLoginSwitch } from "../../../registerLogin/RegisterLoginSwitch.jsx"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
-import { cmsNavigate } from "../../shell/cmsNavigate.js"
 import { CmsViewEnter } from "../../shell/CmsViewEnter.js"
+import { cmsNavigate } from "../../shell/cmsNavigate.js"
 import { cmsSimpleAuthStateCreate } from "./cmsSimpleAuthStateCreate.js"
 
 export function CmsSimpleAuthView(props: { mode: "login" | "register" | "forgot" }) {

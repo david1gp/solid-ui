@@ -1,6 +1,6 @@
-import { ttt } from "#ui/i18n/ttt.js"
 import { mdiWeatherNight } from "@adaptive-ds/mdi/mdiWeatherNight.js"
 import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
+import { ttt } from "#ui/i18n/ttt.js"
 import { themeSwitchStateCreate } from "#ui/interactive/theme/themeSwitchStateCreate.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classArr } from "#ui/utils/classArr.js"

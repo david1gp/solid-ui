@@ -42,13 +42,16 @@ export function KalenderTimeField(props: { label: string; value: string; onChang
       <Show when={state.open()}>
         <ul
           id={`${state.id}-list`}
+          // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: ARIA listbox pattern, keyboard handled by the input
           role="listbox"
           class="absolute z-50 max-h-48 w-full overflow-y-auto rounded border border-neutral-300 bg-white py-1 shadow-lg dark:border-neutral-600 dark:bg-[#25282c]"
         >
           <For each={state.times}>
             {(time, index) => (
+              // biome-ignore lint/a11y/useFocusableInteractive: option is driven by aria-activedescendant on the input
               <li
                 id={`${state.id}-option-${index()}`}
+                // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: ARIA option pattern inside listbox
                 role="option"
                 aria-selected={index() === state.active() ? "true" : "false"}
                 class={`cursor-pointer px-2.5 py-1.5 ${index() === state.active() ? "bg-violet-100 dark:bg-violet-900" : "hover:bg-neutral-100 dark:hover:bg-neutral-700"}`}

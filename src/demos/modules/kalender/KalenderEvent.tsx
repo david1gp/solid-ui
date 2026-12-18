@@ -26,6 +26,7 @@ export function KalenderEvent(props: { cell: Cell; state: State }) {
             />
             <span
               class="kalender-event-marker absolute right-1.5 top-1.5 z-10"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: marker stays keyboard-reachable as before, it is labelled
               tabindex="0"
               aria-label={`Kategorie ${kalenderCategoryOf(task().title).name} · ${task().name}`}
               role="img"

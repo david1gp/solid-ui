@@ -37,5 +37,4 @@ export function createResultError(op: string, errorMessage: string, errorData?: 
   if (errorData) r.errorData = errorData
   return r
 }
-
 ```

@@ -1,12 +1,12 @@
 import { createSignal, For, Show } from "solid-js"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
-import { PageHeader } from "../../ui/PageHeader.js"
 import { ConfirmDialog } from "../../ui/ConfirmDialog.js"
 import { cmsButtonClass } from "../../ui/cmsButtonClass.js"
 import { cmsPrimaryButtonClass } from "../../ui/cmsPrimaryButtonClass.js"
-import { siteSettingsStore } from "./siteSettingsStore.js"
-import { CmsSiteSettingsDetails } from "./CmsSiteSettingsDetails.js"
+import { PageHeader } from "../../ui/PageHeader.js"
 import { CmsSiteSettingsBranding } from "./CmsSiteSettingsBranding.js"
+import { CmsSiteSettingsDetails } from "./CmsSiteSettingsDetails.js"
+import { siteSettingsStore } from "./siteSettingsStore.js"
 
 const texts = {
   de: {

@@ -1,7 +1,7 @@
 import type { SiteSettings } from "./siteSettingsSchema.js"
 
 export function siteSettingsImprintGenerate(settings: SiteSettings): string {
-  const escape = (value: string) =>
+  const escapeHtml = (value: string) =>
     value
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -22,5 +22,5 @@ export function siteSettingsImprintGenerate(settings: SiteSettings): string {
     settings.contact.email,
     settings.contact.phone,
   ].filter(Boolean)
-  return `<h2>Impressum</h2><p>${lines.map(escape).join("<br>")}</p>`
+  return `<h2>Impressum</h2><p>${lines.map(escapeHtml).join("<br>")}</p>`
 }

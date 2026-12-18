@@ -3,8 +3,8 @@ import { mdiPencilOutline } from "@adaptive-ds/mdi/mdiPencilOutline.js"
 import { For, Show } from "solid-js"
 import { cmsNavigate } from "../../../shell/cmsNavigate.js"
 import { CmsHeadphonesIllustration } from "./CmsHeadphonesIllustration.js"
-import { cmsProductReorderStateCreate } from "./cmsProductReorderStateCreate.js"
 import { cmsProductPriceFormat } from "./cmsProductPriceFormat.js"
+import { cmsProductReorderStateCreate } from "./cmsProductReorderStateCreate.js"
 import { cmsProductsSorted } from "./cmsProductsSorted.js"
 
 export function CmsProductTiles(props: { products: typeof cmsProductsSorted }) {

@@ -5,8 +5,8 @@ import { RegisterLoginHeading } from "../../../registerLogin/RegisterLoginHeadin
 import { RegisterLoginPasswordInput } from "../../../registerLogin/RegisterLoginPasswordInput.jsx"
 import { RegisterLoginShell } from "../../../registerLogin/RegisterLoginShell.jsx"
 import { RegisterLoginSubmit } from "../../../registerLogin/RegisterLoginSubmit.jsx"
-import { cmsNavigate } from "../../shell/cmsNavigate.js"
 import { CmsViewEnter } from "../../shell/CmsViewEnter.js"
+import { cmsNavigate } from "../../shell/cmsNavigate.js"
 import { cmsExtraAuthStateCreate } from "./cmsExtraAuthStateCreate.js"
 
 export function CmsExtraAuthView(props: { mode: "reset" | "2fa" | "verify-email" | "invite" | "session-expired" }) {

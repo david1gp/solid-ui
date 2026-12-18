@@ -35,6 +35,7 @@ export function FloatingGlowButton(props: {
         </button>
       }
     >
+      {/* biome-ignore lint/a11y/useAnchorContent: aria-label and title name the link, the icon is decorative */}
       <a href="/" class="floating-glow floating-glow--home" title={props.label} aria-label={props.label}>
         <svg viewBox="0 0 24 24" fill="url(#floating-home-gradient)" aria-hidden="true">
           <defs>

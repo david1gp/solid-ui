@@ -1,7 +1,7 @@
 import { createSignal, onCleanup } from "solid-js"
-import { registerCiTexts } from "./registerCiTexts.js"
 import { registerCiFormErrorsEnglish } from "./registerCiFormErrorsEnglish.js"
 import { registerCiFormErrorsGerman } from "./registerCiFormErrorsGerman.js"
+import { registerCiTexts } from "./registerCiTexts.js"
 
 /** State for the Register-CI demo: locale, login/register mode, validation and reset dialog. */
 export function registerCiStateCreate() {

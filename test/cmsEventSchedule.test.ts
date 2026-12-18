@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
 import { cmsEventEditStateCreate } from "../src/demos/modules/cms/views/content-types/events/cmsEventEditStateCreate.js"
-import { cmsEvents } from "../src/demos/modules/cms/views/content-types/events/cmsEvents.js"
 import { cmsEventScheduleNext } from "../src/demos/modules/cms/views/content-types/events/cmsEventScheduleNext.js"
 import { cmsEventScheduleSorted } from "../src/demos/modules/cms/views/content-types/events/cmsEventScheduleSorted.js"
+import { cmsEvents } from "../src/demos/modules/cms/views/content-types/events/cmsEvents.js"
 
 test("event schedule sorts by date, then time, without mutating the input", () => {
   const schedule = [

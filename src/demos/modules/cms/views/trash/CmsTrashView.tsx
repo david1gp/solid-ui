@@ -41,10 +41,10 @@ export function CmsTrashView(_props: { id?: string }) {
               <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-200 p-4 dark:border-neutral-700">
                 <span class="cms-on-bg-strong font-medium">{post.title}</span>
                 <div class="flex gap-2">
-                  <button class={button} onClick={() => setAction({ id: post.id, kind: "restore" })}>
+                  <button type="button" class={button} onClick={() => setAction({ id: post.id, kind: "restore" })}>
                     {t().restore}
                   </button>
-                  <button class={button} onClick={() => setAction({ id: post.id, kind: "delete" })}>
+                  <button type="button" class={button} onClick={() => setAction({ id: post.id, kind: "delete" })}>
                     {t().delete}
                   </button>
                 </div>

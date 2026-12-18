@@ -1,5 +1,5 @@
-import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { onCleanup } from "solid-js"
+import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { cmsProductOrder } from "./cmsProductOrder.js"
 import { cmsProductsMove } from "./cmsProductsMove.js"
 
@@ -14,13 +14,13 @@ export function cmsProductReorderStateCreate(
     preview.set(undefined)
     dragged.set(undefined)
   }
-  const escape = (event: KeyboardEvent) => {
+  const handleEscape = (event: KeyboardEvent) => {
     if (event.key === "Escape" && preview.get()) cancel()
   }
   if (typeof document !== "undefined") {
-    document.addEventListener("keydown", escape)
+    document.addEventListener("keydown", handleEscape)
     onCleanup(() => {
-      document.removeEventListener("keydown", escape)
+      document.removeEventListener("keydown", handleEscape)
       cancel()
     })
   }

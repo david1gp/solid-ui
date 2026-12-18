@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
-import { createSignalObject } from "../ui/utils/createSignalObject.js"
 import { appShellStateCreate } from "../ui/modules/app_sidebar/appShellStateCreate.js"
+import { createSignalObject } from "../ui/utils/createSignalObject.js"
 
 test("shell restores and follows hash navigation for supplied item ids", () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, "window")
