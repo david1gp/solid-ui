@@ -71,6 +71,7 @@ export function CmsApiKeysView(_props: { id?: string }) {
                     {key.revoked ? text[cmsLocale.get()].revoked : text[cmsLocale.get()].active}
                   </span>
                 </p>
+                {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-label is the intended text alternative of the masked key */}
                 <p
                   class="cms-on-bg-muted mt-1 font-mono text-sm text-neutral-500"
                   aria-label={`${text[cmsLocale.get()].key}: ${key.suffix}`}

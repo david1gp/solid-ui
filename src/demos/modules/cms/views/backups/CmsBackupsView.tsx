@@ -49,7 +49,7 @@ export function CmsBackupsView(_props: { id?: string }) {
         title={text[cmsLocale.get()].title}
         description={text[cmsLocale.get()].description}
         actions={
-          <button class={primary} onClick={state.backupCreate}>
+          <button type="button" class={primary} onClick={state.backupCreate}>
             {text[cmsLocale.get()].create}
           </button>
         }
@@ -95,7 +95,7 @@ export function CmsBackupsView(_props: { id?: string }) {
                       {backup.automatic ? text[cmsLocale.get()].automatic : text[cmsLocale.get()].manual}
                     </td>
                     <td class="border-b border-neutral-200 p-2 text-right dark:border-neutral-800">
-                      <button class={secondary} onClick={() => state.restoreSelect(backup.id)}>
+                      <button type="button" class={secondary} onClick={() => state.restoreSelect(backup.id)}>
                         {text[cmsLocale.get()].restore}
                       </button>
                     </td>
