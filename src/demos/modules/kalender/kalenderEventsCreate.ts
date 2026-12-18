@@ -1,6 +1,6 @@
+import type { KalenderTask } from "./KalenderTask.js"
 import { kalenderDateKey } from "./kalenderDateKey.js"
 import { kalenderDurations } from "./kalenderDurations.js"
-import type { KalenderTask } from "./KalenderTask.js"
 import { kalenderTaskCreate } from "./kalenderTaskCreate.js"
 import { kalenderTasksSort } from "./kalenderTasksSort.js"
 import { kalenderTimeFromMinutes } from "./kalenderTimeFromMinutes.js"

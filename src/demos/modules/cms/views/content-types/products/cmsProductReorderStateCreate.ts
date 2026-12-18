@@ -1,5 +1,5 @@
-import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { onCleanup } from "solid-js"
+import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { cmsProductOrder } from "./cmsProductOrder.js"
 import { cmsProductsMove } from "./cmsProductsMove.js"
 

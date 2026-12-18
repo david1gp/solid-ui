@@ -30,6 +30,7 @@ Instead of adding conditional logic or early returns in React-like patterns:
 - **Standardize class organization** in Solid components using `cn` (from the `cn` package) and the `classArr` utility function
 - **Always use `cn`** instead of template strings
 - **Group classes** by functional category:
+
   ```tsx
   ;[
     "flex flex-col items-center justify-center", // layout

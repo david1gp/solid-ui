@@ -4,11 +4,11 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { FooterSimpleColumn } from "./FooterSimpleColumn.js"
 import type { FooterSimpleLink } from "./FooterSimpleLink.js"
-import { footerSimpleLinkClass } from "./footerSimpleLinkClass.js"
 import { FooterSimpleLinkColumn } from "./FooterSimpleLinkColumn.jsx"
-import { footerSimpleScrollToTop } from "./footerSimpleScrollToTop.js"
 import type { FooterSimpleSocialLink } from "./FooterSimpleSocialLink.js"
 import { FooterSimpleSocialLinks } from "./FooterSimpleSocialLinks.jsx"
+import { footerSimpleLinkClass } from "./footerSimpleLinkClass.js"
+import { footerSimpleScrollToTop } from "./footerSimpleScrollToTop.js"
 
 export interface FooterSimpleProps {
   logo?: JSXElement

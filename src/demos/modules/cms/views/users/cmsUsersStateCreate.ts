@@ -1,11 +1,11 @@
 import { createEffect, untrack } from "solid-js"
 import { toastAdd } from "#ui/interactive/toast/toastAdd.js"
-import { cmsUserIsLastActiveAdmin } from "./cmsUserIsLastActiveAdmin.js"
-import { cmsUsersRemovalRemovesLastActiveAdmin } from "./cmsUsersRemovalRemovesLastActiveAdmin.js"
-import type { CmsUserStatus } from "./cmsUserStatus.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
 import { cmsNavigate } from "../../shell/cmsNavigate.js"
+import { cmsUserIsLastActiveAdmin } from "./cmsUserIsLastActiveAdmin.js"
+import type { CmsUserStatus } from "./cmsUserStatus.js"
+import { cmsUsersRemovalRemovesLastActiveAdmin } from "./cmsUsersRemovalRemovesLastActiveAdmin.js"
 
 const users = createSignalObject<{ id: string; name: string; email: string; role: string; status: CmsUserStatus }[]>([
   {

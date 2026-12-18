@@ -1,8 +1,8 @@
 import { For } from "solid-js"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
 import { ConfirmDialog } from "../../ui/ConfirmDialog.js"
-import { Drawer } from "../../ui/Drawer.js"
 import { cmsInputClass } from "../../ui/cmsInputClass.js"
+import { Drawer } from "../../ui/Drawer.js"
 import { cmsApiKeysViewStateCreate } from "./cmsApiKeysViewStateCreate.js"
 
 const text = {

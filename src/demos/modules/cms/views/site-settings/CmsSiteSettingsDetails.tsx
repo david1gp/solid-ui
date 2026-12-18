@@ -1,11 +1,11 @@
 import { For, Show } from "solid-js"
 import { cmsLocale } from "../../i18n/cmsLocale.js"
-import { cmsInputClass } from "../../ui/cmsInputClass.js"
-import { cmsButtonClass } from "../../ui/cmsButtonClass.js"
 import { CmsRichText } from "../../ui/CmsRichText.js"
-import { siteSettingsStore } from "./siteSettingsStore.js"
+import { cmsButtonClass } from "../../ui/cmsButtonClass.js"
+import { cmsInputClass } from "../../ui/cmsInputClass.js"
 import { siteSettingsImprintGenerate } from "./siteSettingsImprintGenerate.js"
 import type { SiteSettings } from "./siteSettingsSchema.js"
+import { siteSettingsStore } from "./siteSettingsStore.js"
 
 const texts = {
   de: {

@@ -1,10 +1,10 @@
 import { fileURLToPath } from "node:url"
+import solid from "@solidjs/vite-plugin"
 import tailwindcss from "@tailwindcss/vite"
 import { tanstackStart } from "@tanstack/solid-start/plugin/vite"
 import { visualizer } from "rollup-plugin-visualizer"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
-import solid from "@solidjs/vite-plugin"
 import { getPrerenderPages } from "./src/lib/prerenderPages.ts"
 import { siteUrl } from "./src/lib/seo.ts"
 

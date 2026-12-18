@@ -22,7 +22,7 @@ test("invalid and identical indices produce unchanged copies", () => {
       [-1, 0],
       [0, 2],
       [0.5, 1],
-      [NaN, 1],
+      [Number.NaN, 1],
       [1, 1],
     ] as const) {
       const result = reorder(ids, from, to)

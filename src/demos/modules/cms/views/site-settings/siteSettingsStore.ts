@@ -1,7 +1,7 @@
 import { createSignal, flush } from "solid-js"
 import * as v from "valibot"
 import { siteSettingsDefaults } from "./siteSettingsDefaults.js"
-import { siteSettingsSchema, type SiteSettings } from "./siteSettingsSchema.js"
+import { type SiteSettings, siteSettingsSchema } from "./siteSettingsSchema.js"
 
 const copy = (value: SiteSettings): SiteSettings => structuredClone(value)
 const load = (): SiteSettings => {
