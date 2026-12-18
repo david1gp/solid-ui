@@ -5,8 +5,8 @@ import { cmsButtonClass } from "../../../ui/cmsButtonClass.js"
 import { cmsCardClass } from "../../../ui/cmsCardClass.js"
 import { cmsPillClass } from "../../../ui/cmsPillClass.js"
 import { CmsHeadphonesIllustration } from "./CmsHeadphonesIllustration.js"
-import { cmsProductReorderStateCreate } from "./cmsProductReorderStateCreate.js"
 import { cmsProductPriceFormat } from "./cmsProductPriceFormat.js"
+import { cmsProductReorderStateCreate } from "./cmsProductReorderStateCreate.js"
 import { cmsProductsSorted } from "./cmsProductsSorted.js"
 
 export function CmsProductList(props: { products: typeof cmsProductsSorted }) {

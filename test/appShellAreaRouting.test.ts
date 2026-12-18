@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
-import { createSignalObject } from "../ui/utils/createSignalObject.js"
 import { appShellStateCreate } from "../ui/modules/app_sidebar/appShellStateCreate.js"
+import { createSignalObject } from "../ui/utils/createSignalObject.js"
 
 test("area routes restore items and browser history without adding entries", async () => {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window")

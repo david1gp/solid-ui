@@ -20,9 +20,9 @@ export const someEntityValidatorFields = {
 export const someEntityValidator = v.object(someEntityValidatorFields)
 
 // Create variant with token for mutations/queries
-export const someEntityValidatorWithToken = v.object({ 
-  ...someEntityValidatorFields, 
-  token: v.string() 
+export const someEntityValidatorWithToken = v.object({
+  ...someEntityValidatorFields,
+  token: v.string(),
 })
 
 // Export the type
@@ -88,7 +88,7 @@ export const someMutation = mutation({
     if (!user) {
       throw new Error("Invalid token")
     }
-    
+
     // Proceed with mutation logic
     return someMutationFn(ctx, args, user)
   },

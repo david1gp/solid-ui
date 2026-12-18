@@ -2,8 +2,8 @@ import { mdiChevronLeft } from "@adaptive-ds/mdi/mdiChevronLeft.js"
 import type { JSX } from "@solidjs/web"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { cmsCardClass } from "./cmsCardClass.js"
-import { cmsTileTransitionClass } from "./cmsTileTransitionClass.js"
 import { cmsCollapsiblePreviewColumnStateCreate } from "./cmsCollapsiblePreviewColumnStateCreate.js"
+import { cmsTileTransitionClass } from "./cmsTileTransitionClass.js"
 
 export function CmsCollapsiblePreviewColumn(props: { title: string; children: JSX.Element }) {
   const state = cmsCollapsiblePreviewColumnStateCreate()

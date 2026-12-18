@@ -1,6 +1,6 @@
 import { mdiGithub } from "@adaptive-ds/mdi/mdiGithub.js"
-import { footerModernNpmIcon } from "./footerModernNpmIcon.js"
 import type { FooterModernSocialLink } from "./FooterModernSocialLink.js"
+import { footerModernNpmIcon } from "./footerModernNpmIcon.js"
 
 /** The project's own channels: source code on GitHub and the package on npm. */
 export const footerModernDemoSocialLinks: FooterModernSocialLink[] = [

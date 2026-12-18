@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
-import { createSignalObject } from "../ui/utils/createSignalObject.js"
 import { cmsUsersStateCreate } from "../src/demos/modules/cms/views/users/cmsUsersStateCreate.js"
+import { createSignalObject } from "../ui/utils/createSignalObject.js"
 
 test("initializes an invited user's draft and resets it when navigating directly to another user", async () => {
   await createRoot(async (dispose) => {

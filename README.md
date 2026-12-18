@@ -58,7 +58,7 @@ Install the peer dependencies for the components you use; see [`package.json`](p
 To ensure Tailwind scans the library's source files for classes (since components are published as source without a build step), add the following `@source` directive to your project's `src/layouts/tailwind.css` (or equivalent global stylesheet):
 
 ```css
-@source '/node_modules/@adaptive-ds/solid-ui/export/**/*.{astro,html,md,mdx,ts,tsx}';
+@source "/node_modules/@adaptive-ds/solid-ui/export/**/*.{astro,html,md,mdx,ts,tsx}";
 ```
 
 This tells Tailwind to include classes from the library's `.tsx`, `.ts`, and other relevant files in the purge process, preventing unused classes from being purged during the build. Without it, Tailwind might not detect classes used in imported components, leading to missing styles.
@@ -175,6 +175,7 @@ For detailed API and props, see the [documentation](https://github.com/david1gp/
    ```
 
 3. Run development server:
+
    ```bash
    bun run dev
    ```

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import type { KalenderTask } from "../src/demos/modules/kalender/KalenderTask.js"
-import { kalenderHourSegmentsCreate } from "../src/demos/modules/kalender/kalenderHourSegmentsCreate.js"
 import { kalenderHourMinuteToY } from "../src/demos/modules/kalender/kalenderHourMinuteToY.js"
+import { kalenderHourSegmentsCreate } from "../src/demos/modules/kalender/kalenderHourSegmentsCreate.js"
 import { kalenderHourYToMinute } from "../src/demos/modules/kalender/kalenderHourYToMinute.js"
 
 const task = (start: string, end: string, allDay = false): KalenderTask => ({

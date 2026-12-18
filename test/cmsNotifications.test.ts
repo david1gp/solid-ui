@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
 import { flush } from "solid-js"
 import { cmsNotificationActionGet } from "../src/demos/modules/cms/notifications/cmsNotificationActionGet.js"
-import { cmsNotificationTimeFormat } from "../src/demos/modules/cms/notifications/cmsNotificationTimeFormat.js"
 import { cmsNotificationsFilter } from "../src/demos/modules/cms/notifications/cmsNotificationsFilter.js"
 import { cmsNotificationsStoreCreate } from "../src/demos/modules/cms/notifications/cmsNotificationsStoreCreate.js"
+import { cmsNotificationTimeFormat } from "../src/demos/modules/cms/notifications/cmsNotificationTimeFormat.js"
 
 test("notification actions identify targets and localized feedback", () => {
   for (const id of ["payment", "old-payment", "form-error", "contact", "message", "old-contact"]) {

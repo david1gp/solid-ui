@@ -4,8 +4,8 @@ import { For, Show } from "solid-js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { KalenderQuickCreate } from "./KalenderQuickCreate.jsx"
 import { kalenderCategoryOf } from "./kalenderCategoryOf.js"
-import type { kalenderStateCreate } from "./kalenderStateCreate.js"
 import { kalenderOverlapLayout } from "./kalenderOverlapLayout.js"
+import type { kalenderStateCreate } from "./kalenderStateCreate.js"
 import { kalenderTimeGridStateCreate } from "./kalenderTimeGridStateCreate.js"
 import "./KalenderEvent.css"
 import "./KalenderTimeGrid.css"
@@ -144,6 +144,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
                         />
                         <span
                           class="kalender-event-marker absolute right-1 top-1 z-10"
+                          // biome-ignore lint/a11y/noNoninteractiveTabindex: marker stays keyboard-reachable as before, it is labelled
                           tabindex="0"
                           role="img"
                           aria-label={`Kategorie ${kalenderCategoryOf(item.task.title).name} · ${item.task.name}`}

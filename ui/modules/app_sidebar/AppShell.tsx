@@ -2,15 +2,15 @@ import { mdiClose } from "@adaptive-ds/mdi/mdiClose.js"
 import { mdiDotsHorizontal } from "@adaptive-ds/mdi/mdiDotsHorizontal.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
 import { mdiMenu } from "@adaptive-ds/mdi/mdiMenu.js"
-import { For, Show, type Element as JSXElement } from "solid-js"
 import type { JSX } from "@solidjs/web"
+import { For, type Element as JSXElement, Show } from "solid-js"
 import { AppSidebar, type AppSidebarProps } from "#ui/modules/app_sidebar/AppSidebar.jsx"
 import "./AppShell.css"
 import { ttt } from "#ui/i18n/ttt.js"
-import { Icon } from "#ui/static/icon/Icon.jsx"
 import { appFontScaleStyle } from "#ui/modules/app_sidebar/appFontScaleStyle.js"
-import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import { appShellStateCreate } from "#ui/modules/app_sidebar/appShellStateCreate.js"
+import { Icon } from "#ui/static/icon/Icon.jsx"
+import type { SignalObject } from "#ui/utils/createSignalObject.js"
 
 /**
  * Application shell around AppSidebar: hash routing, persisted rail, mobile header, drawer and bottom tab bar. Example:
@@ -88,6 +88,7 @@ export function AppShell(p: {
       <Show when={state.drawer.mobile() && state.drawer.open()}>
         <div class="app-shell-drawer-backdrop" onClick={state.drawer.close} aria-hidden="true" />
       </Show>
+      {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal and aria-label are only rendered together with role="dialog" */}
       <div
         ref={state.drawer.attach}
         class={`app-shell-dock relative flex shrink-0 ${state.drawer.open() ? "app-shell-drawer-open" : ""}`}

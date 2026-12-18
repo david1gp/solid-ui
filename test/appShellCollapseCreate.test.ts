@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot, flush } from "solid-js"
-import { appShellCollapseCreate } from "../ui/modules/app_sidebar/appShellCollapseCreate.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
+import { appShellCollapseCreate } from "../ui/modules/app_sidebar/appShellCollapseCreate.js"
 
 test("mobile settings restores only a sidebar collapsed automatically", () => {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window")

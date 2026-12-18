@@ -2,8 +2,8 @@ import { mdiBellOutline } from "@adaptive-ds/mdi/mdiBellOutline.js"
 import { For, Show } from "solid-js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { cmsShellText } from "../i18n/cmsShellText.js"
-import { CmsDashboardAlertIcon } from "../views/dashboard/CmsDashboardAlertIcon.js"
 import { cmsNotificationsStore } from "../notifications/cmsNotificationsStore.js"
+import { CmsDashboardAlertIcon } from "../views/dashboard/CmsDashboardAlertIcon.js"
 import { cmsShellHeaderStateCreate } from "./cmsShellHeaderStateCreate.js"
 
 export function CmsShellHeader(p: { group: string; title: string; locale: "de" | "en"; onNavigate: () => void }) {
