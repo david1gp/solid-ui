@@ -472,7 +472,7 @@ function NavItemButton(p: NavItemButtonProps) {
                 aria-haspopup={"menu"}
                 class={classArr(
                   // focus-visible, not focus: flyouts auto-focus their first entry on a mouse open, which must not reveal the dots.
-                  "absolute right-1 top-1 size-6 flex items-center justify-center rounded cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
+                  "absolute right-1 top-1 size-6 flex items-center justify-center rounded-[0.25rem] cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
                   p.item.isActive || menu.open() ? "opacity-100" : "opacity-0",
                 )}
               >
@@ -589,7 +589,7 @@ function NavItemButton(p: NavItemButtonProps) {
           }}
           onBlur={(event) => finish(event.currentTarget.value)}
           class={classArr(
-            "min-w-0 flex-1 -mx-1 px-1 h-6 rounded bg-white dark:bg-black", // layout
+            "min-w-0 flex-1 -mx-1 px-1 h-6 rounded-[0.25rem] bg-white dark:bg-black", // layout
             "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))] text-sm font-medium", // look
           )}
         />
