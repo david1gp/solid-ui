@@ -31,7 +31,7 @@ export function CmsEventList(props: { events: typeof cmsEventsSorted }) {
                 type="button"
                 draggable="true"
                 aria-label={`Verschieben: ${event.shortTitle}`}
-                class="cursor-grab rounded p-1 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+                class="cursor-grab rounded-[0.25rem] p-1 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
                 onDragStart={(e) => state.start(e, event.id)}
                 onDragEnd={state.end}
                 onKeyDown={(e) => state.key(e, event.id, event.shortTitle)}

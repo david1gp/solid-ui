@@ -106,7 +106,7 @@ export function CmsNotificationsView(_props: { id?: string }) {
                   <Show when={state.actionInfo(item.id)?.kind === "restart"}>
                     <button
                       type="button"
-                      class="flex size-8 items-center justify-center rounded text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                      class="flex size-8 items-center justify-center rounded-[0.25rem] text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-neutral-400 dark:hover:bg-neutral-800"
                       aria-label={state.actionInfo(item.id)?.label}
                       title={state.actionInfo(item.id)?.label}
                       onClick={() => state.action(item.id)}
@@ -116,7 +116,7 @@ export function CmsNotificationsView(_props: { id?: string }) {
                   </Show>
                   <button
                     type="button"
-                    class="flex size-8 items-center justify-center rounded text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                    class="flex size-8 items-center justify-center rounded-[0.25rem] text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-neutral-400 dark:hover:bg-neutral-800"
                     aria-label={state.store.isUnread(item.id) ? state.t().read : state.t().unread}
                     title={state.store.isUnread(item.id) ? state.t().read : state.t().unread}
                     onClick={() => state.store.toggleRead(item.id)}
@@ -125,7 +125,7 @@ export function CmsNotificationsView(_props: { id?: string }) {
                   </button>
                   <button
                     type="button"
-                    class="flex size-8 items-center justify-center rounded text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                    class="flex size-8 items-center justify-center rounded-[0.25rem] text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-neutral-400 dark:hover:bg-neutral-800"
                     aria-label={`${state.t().dismiss}: ${item.title[state.locale()]}`}
                     title={state.t().dismiss}
                     onClick={() => state.store.dismiss(item.id)}

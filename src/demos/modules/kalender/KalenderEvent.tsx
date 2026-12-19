@@ -34,7 +34,7 @@ export function KalenderEvent(props: { cell: Cell; state: State }) {
               <span class="block size-2.5 rounded-[2px]" style={{ background: task().color }} />
               <span
                 role="tooltip"
-                class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max max-w-40 rounded bg-neutral-900 px-2 py-1 text-xs text-white shadow-lg dark:bg-white dark:text-neutral-900"
+                class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max max-w-40 rounded-[0.25rem] bg-neutral-900 px-2 py-1 text-xs text-white shadow-lg dark:bg-white dark:text-neutral-900"
               >
                 Kategorie {kalenderCategoryOf(task().title).name} · {task().name}
               </span>
@@ -59,7 +59,7 @@ export function KalenderEvent(props: { cell: Cell; state: State }) {
               aria-label={`Aufgaben am ${props.state.dateLabel(props.cell.day!)}`}
               open={props.cell.day !== undefined && props.state.openDay() === props.cell.day}
               onOpenChange={(open) => props.state.setOpenDay(open ? props.cell.day : undefined)}
-              innerClass="w-56 rounded border border-neutral-300 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-[#25282c]"
+              innerClass="w-56 rounded-[0.25rem] border border-neutral-300 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-[#25282c]"
             >
               <div class="flex items-center justify-between text-xs font-semibold">
                 {props.state.dateLabel(props.cell.day!)}
@@ -73,7 +73,7 @@ export function KalenderEvent(props: { cell: Cell; state: State }) {
                     <button
                       type="button"
                       aria-label={`Termin „${event.title}“ (${event.meta}) bearbeiten`}
-                      class="-mx-1.5 flex w-[calc(100%+0.75rem)] cursor-pointer gap-2 rounded px-1.5 py-1 text-left hover:bg-violet-500/10"
+                      class="-mx-1.5 flex w-[calc(100%+0.75rem)] cursor-pointer gap-2 rounded-[0.25rem] px-1.5 py-1 text-left hover:bg-violet-500/10"
                       onClick={() => props.state.popoverEditOpen(props.cell.day!, event.id)}
                     >
                       <span

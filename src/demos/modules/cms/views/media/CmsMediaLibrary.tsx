@@ -196,7 +196,7 @@ export function CmsMediaLibrary() {
                           class="block w-full max-w-full object-contain lg:max-h-[calc(100dvh-13rem)] lg:w-auto"
                         />
                         <span
-                          class="pointer-events-none absolute border-2 border-white shadow"
+                          class="pointer-events-none absolute border-2 border-white shadow-sm"
                           style={{
                             left: `${item().cropX}%`,
                             top: `${item().cropY}%`,

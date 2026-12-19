@@ -21,7 +21,7 @@ export function KalenderToast(props: { state: State }) {
             <span>{message()}</span>
             <button
               type="button"
-              class="rounded px-2 py-1 font-semibold text-violet-300 hover:bg-white/10 dark:text-violet-700 dark:hover:bg-black/5"
+              class="rounded-[0.25rem] px-2 py-1 font-semibold text-violet-300 hover:bg-white/10 dark:text-violet-700 dark:hover:bg-black/5"
               onClick={props.state.toastUndo}
             >
               Rückgängig
@@ -29,7 +29,7 @@ export function KalenderToast(props: { state: State }) {
             <button
               type="button"
               aria-label="Meldung schließen"
-              class="rounded p-1 hover:bg-white/10 dark:hover:bg-black/5"
+              class="rounded-[0.25rem] p-1 hover:bg-white/10 dark:hover:bg-black/5"
               onClick={props.state.toastClose}
             >
               <Icon path={mdiClose} class="size-4" />

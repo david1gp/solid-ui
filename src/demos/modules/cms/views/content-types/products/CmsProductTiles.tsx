@@ -33,7 +33,7 @@ export function CmsProductTiles(props: { products: typeof cmsProductsSorted }) {
                 type="button"
                 draggable="true"
                 aria-label={`Verschieben: ${product.shortTitle ?? product.title}`}
-                class="absolute left-3 top-3 cursor-grab rounded bg-black/40 p-1 text-white backdrop-blur active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+                class="absolute left-3 top-3 cursor-grab rounded-[0.25rem] bg-black/40 p-1 text-white backdrop-blur-sm active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
                 onDragStart={(event) => state.start(event, product.id)}
                 onDragEnd={state.end}
                 onKeyDown={(event) => state.key(event, product.id, product.shortTitle ?? product.title)}
@@ -43,7 +43,7 @@ export function CmsProductTiles(props: { products: typeof cmsProductsSorted }) {
                 </svg>
               </button>
               <Show when={product.featured}>
-                <span class="absolute left-12 top-3 rounded-full border border-white/25 bg-white/10 px-2 py-1 text-xs font-semibold text-white backdrop-blur">
+                <span class="absolute left-12 top-3 rounded-full border border-white/25 bg-white/10 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                   Top
                 </span>
               </Show>
@@ -56,7 +56,7 @@ export function CmsProductTiles(props: { products: typeof cmsProductsSorted }) {
                   <p class="text-sm font-medium text-emerald-300">{cmsProductPriceFormat(product.price)}</p>
                   <button
                     type="button"
-                    class="flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2 py-1.5 text-xs text-white backdrop-blur hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+                    class="flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2 py-1.5 text-xs text-white backdrop-blur-sm hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
                     aria-label={`Bearbeiten: ${product.title}`}
                     onClick={() => cmsNavigate("content-types", `article:${product.id}`)}
                   >

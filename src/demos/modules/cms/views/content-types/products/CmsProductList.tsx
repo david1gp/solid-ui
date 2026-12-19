@@ -29,7 +29,7 @@ export function CmsProductList(props: { products: typeof cmsProductsSorted }) {
                 type="button"
                 draggable="true"
                 aria-label={`Verschieben: ${product.shortTitle ?? product.title}`}
-                class="cursor-grab rounded p-1 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
+                class="cursor-grab rounded-[0.25rem] p-1 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dashboard-accent)]"
                 onDragStart={(event) => state.start(event, product.id)}
                 onDragEnd={state.end}
                 onKeyDown={(event) => state.key(event, product.id, product.shortTitle ?? product.title)}

@@ -46,7 +46,7 @@ export function HomeHowTo() {
             Click the <strong>"Select an element"</strong> button{" "}
             <span
               class={
-                "inline-flex items-center justify-center align-middle size-6 rounded border border-border bg-background"
+                "inline-flex items-center justify-center align-middle size-6 rounded-[0.25rem] border border-border bg-background"
               }
             >
               <SelectElementIcon />
@@ -87,7 +87,7 @@ Copy this element and add it to the login page below the password field.`}
 
 function Kbd(p: { children: JSXElement }) {
   return (
-    <kbd class={"rounded border border-border bg-background px-1.5 py-0.5 font-mono text-xs shadow-sm"}>
+    <kbd class={"rounded-[0.25rem] border border-border bg-background px-1.5 py-0.5 font-mono text-xs shadow-sm"}>
       {p.children}
     </kbd>
   )

@@ -112,7 +112,7 @@ export function DemoKalender() {
                     type="button"
                     aria-pressed={state.view() === view ? "true" : "false"}
                     onClick={() => state.selectView(view)}
-                    class={`rounded px-3 py-1.5 text-xs transition-colors ${state.view() === view ? "bg-violet-600 text-white shadow-lg shadow-violet-600/30" : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"}`}
+                    class={`rounded-[0.25rem] px-3 py-1.5 text-xs transition-colors ${state.view() === view ? "bg-violet-600 text-white shadow-lg shadow-violet-600/30" : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"}`}
                   >
                     {view}
                   </button>
@@ -122,7 +122,7 @@ export function DemoKalender() {
           </div>
         </header>
         <Show when={state.view() === "Monat"} fallback={<KalenderTimeGrid state={state} />}>
-          <div class="overflow-x-auto rounded border border-neutral-300 dark:border-black/50">
+          <div class="overflow-x-auto rounded-[0.25rem] border border-neutral-300 dark:border-black/50">
             <div class="grid grid-cols-7 bg-white dark:bg-[#1b1d20] md:hidden">
               <For each={["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]}>
                 {(day) => (
@@ -168,7 +168,7 @@ export function DemoKalender() {
                             aria-label={`Termin am ${state.dateLabel(cell.day!)} hinzufügen`}
                             title="Neuer Termin"
                             onClick={() => state.quickOpen(cell.day!)}
-                            class="kalender-day-add grid size-5 place-items-center rounded text-neutral-500 transition-opacity hover:bg-violet-600 hover:text-white dark:text-neutral-400"
+                            class="kalender-day-add grid size-5 place-items-center rounded-[0.25rem] text-neutral-500 transition-opacity hover:bg-violet-600 hover:text-white dark:text-neutral-400"
                           >
                             <Icon path={mdiPlus} class="size-4" />
                           </button>

@@ -13,7 +13,7 @@ import "./KalenderTimeGrid.css"
 export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderStateCreate> }) {
   const state = kalenderTimeGridStateCreate(props)
   return (
-    <div class="kalender-time-grid overflow-x-auto rounded border border-neutral-300 bg-white dark:border-black/50 dark:bg-[#1b1d20]">
+    <div class="kalender-time-grid overflow-x-auto rounded-[0.25rem] border border-neutral-300 bg-white dark:border-black/50 dark:bg-[#1b1d20]">
       <div class={props.state.view() === "Woche" ? "min-w-[1000px]" : "min-w-0"}>
         <div class="flex border-b border-neutral-300 bg-neutral-100 dark:border-black/60 dark:bg-[#111315]">
           <div class="flex h-12 w-[58px] shrink-0 flex-col items-center justify-center border-r border-neutral-300 text-neutral-500 dark:border-black/60">
@@ -30,7 +30,9 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
                       : props.state.dateLabel(cell.day!)}
                     <Show when={props.state.view() === "Woche"}>
                       {" "}
-                      <span class={cell.isToday ? "rounded bg-violet-600 px-1 text-white" : ""}>{cell.displayDay}</span>
+                      <span class={cell.isToday ? "rounded-[0.25rem] bg-violet-600 px-1 text-white" : ""}>
+                        {cell.displayDay}
+                      </span>
                     </Show>
                   </span>
                   <button
@@ -38,7 +40,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
                     aria-label={`Termin am ${props.state.dateLabel(cell.day!)} hinzufügen`}
                     title="Neuer Termin"
                     onClick={() => props.state.quickOpen(cell.day!)}
-                    class="grid size-6 place-items-center rounded text-neutral-500 hover:bg-violet-600 hover:text-white"
+                    class="grid size-6 place-items-center rounded-[0.25rem] text-neutral-500 hover:bg-violet-600 hover:text-white"
                   >
                     <Icon path={mdiPlus} class="size-4" />
                   </button>
@@ -90,7 +92,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
               </For>
               <Show when={state.nowY() !== undefined}>
                 <div
-                  class="pointer-events-none absolute inset-x-0 z-30 -translate-y-1/2 rounded bg-white px-1 text-right text-xs font-medium tabular-nums text-violet-600 dark:bg-[#1b1d20] dark:text-violet-400"
+                  class="pointer-events-none absolute inset-x-0 z-30 -translate-y-1/2 rounded-[0.25rem] bg-white px-1 text-right text-xs font-medium tabular-nums text-violet-600 dark:bg-[#1b1d20] dark:text-violet-400"
                   style={{ top: `${state.nowY()}px` }}
                 >
                   {state.nowLabel()}
@@ -152,7 +154,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
                           <span class="block size-2 rounded-[2px]" style={{ background: item.task.color }} />
                           <span
                             role="tooltip"
-                            class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max rounded bg-neutral-900 px-2 py-1 text-xs text-white"
+                            class="kalender-event-tooltip pointer-events-none absolute right-0 top-4 z-10 hidden w-max rounded-[0.25rem] bg-neutral-900 px-2 py-1 text-xs text-white"
                           >
                             Kategorie {kalenderCategoryOf(item.task.title).name} · {item.task.name}
                           </span>
