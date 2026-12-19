@@ -32,7 +32,7 @@ export function KalenderMonthMobileDay(props: { cell: Cell; state: State }) {
               </Show>
             </>
           }
-          innerClass="w-56 max-w-full rounded border border-neutral-300 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-[#25282c]"
+          innerClass="w-56 max-w-full rounded-[0.25rem] border border-neutral-300 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-[#25282c]"
         >
           <div class="text-xs font-semibold">{props.state.dateLabel(props.cell.day!)}</div>
           <Show
@@ -44,7 +44,7 @@ export function KalenderMonthMobileDay(props: { cell: Cell; state: State }) {
                 {(event) => (
                   <button
                     type="button"
-                    class="flex w-full gap-2 rounded px-1 py-1 text-left hover:bg-violet-500/10"
+                    class="flex w-full gap-2 rounded-[0.25rem] px-1 py-1 text-left hover:bg-violet-500/10"
                     onClick={() => props.state.popoverEditOpen(props.cell.day!, event.id)}
                   >
                     <span class="mt-1 size-2.5 shrink-0 rounded-sm" style={{ background: event.color }} />

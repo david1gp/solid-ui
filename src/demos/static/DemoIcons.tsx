@@ -34,7 +34,7 @@ export function DemoIcons() {
 function IconSearchBar(p: { state: DemoIconsState }) {
   return (
     <div
-      class="sticky z-30 -mx-4 mb-6 bg-background/90 px-4 py-3 backdrop-blur"
+      class="sticky z-30 -mx-4 mb-6 bg-background/90 px-4 py-3 backdrop-blur-sm"
       style={{ top: `${p.state.stickyTop()}px` }}
     >
       <div class="relative flex items-center gap-3">

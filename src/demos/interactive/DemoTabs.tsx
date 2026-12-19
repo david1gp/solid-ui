@@ -64,7 +64,7 @@ function TabsWithContentDemo() {
           <div class="mt-4">
             <label class="block text-sm font-medium mb-1">
               Name
-              <input type="text" class="border rounded px-3 py-2 w-full" placeholder="Your name" />
+              <input type="text" class="border rounded-[0.25rem] px-3 py-2 w-full" placeholder="Your name" />
             </label>
           </div>
         </div>
@@ -131,14 +131,14 @@ function TabsWithAmountsDemo() {
       <div class="mt-4 flex gap-2">
         <button
           type="button"
-          class="px-3 py-1 bg-blue-500 text-white rounded"
+          class="px-3 py-1 bg-blue-500 text-white rounded-[0.25rem]"
           onClick={() => setInboxCount((c) => c + 1)}
         >
           Add to Inbox
         </button>
         <button
           type="button"
-          class="px-3 py-1 bg-green-500 text-white rounded"
+          class="px-3 py-1 bg-green-500 text-white rounded-[0.25rem]"
           onClick={() => setArchiveCount((c) => c + 1)}
         >
           Add to Archive

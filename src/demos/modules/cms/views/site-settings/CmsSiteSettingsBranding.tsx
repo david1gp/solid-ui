@@ -38,7 +38,7 @@ export function CmsSiteSettingsBranding() {
                     {(media) => (
                       <button
                         type="button"
-                        class="rounded border p-2 text-left"
+                        class="rounded-[0.25rem] border p-2 text-left"
                         onClick={() => {
                           void state.mediaSelect(field(), media.url)
                           state.pickerClose()
@@ -74,7 +74,7 @@ export function CmsSiteSettingsBranding() {
                   {item.label} URL
                 </label>
                 <div class="flex items-center gap-2">
-                  <div class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded border bg-neutral-100 dark:bg-neutral-800">
+                  <div class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[0.25rem] border bg-neutral-100 dark:bg-neutral-800">
                     <Show
                       when={state.brand()[item.key]}
                       fallback={
@@ -92,7 +92,7 @@ export function CmsSiteSettingsBranding() {
                   </div>
                   <input
                     id={`brand-${item.key}`}
-                    class="min-w-0 flex-1 rounded border px-3 py-2"
+                    class="min-w-0 flex-1 rounded-[0.25rem] border px-3 py-2"
                     type="url"
                     value={state.brand()[item.key] ?? ""}
                     onInput={(event) => state.imageSet(item.key, event.currentTarget.value)}
@@ -154,13 +154,13 @@ export function CmsSiteSettingsBranding() {
             <div class="flex items-center gap-2">
               <input
                 aria-label={state.t("Primary color", "Primärfarbe")}
-                class="size-10 shrink-0 cursor-pointer rounded border p-1"
+                class="size-10 shrink-0 cursor-pointer rounded-[0.25rem] border p-1"
                 type="color"
                 value={state.brand().primaryColor}
                 onInput={(event) => state.colorSet(event.currentTarget.value)}
               />
               <input
-                class="min-w-0 flex-1 rounded border px-3 py-2"
+                class="min-w-0 flex-1 rounded-[0.25rem] border px-3 py-2"
                 type="text"
                 aria-label={state.t("Primary color hex", "Primärfarbe Hex")}
                 value={state.hex()}
@@ -178,7 +178,7 @@ export function CmsSiteSettingsBranding() {
                 {(color) => (
                   <button
                     type="button"
-                    class="h-7 w-7 rounded border"
+                    class="h-7 w-7 rounded-[0.25rem] border"
                     style={{ background: color }}
                     aria-label={color}
                     onClick={() => state.colorSet(color)}
@@ -190,7 +190,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Radius", "Eckenradius")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().radius}
               onChange={(event) =>
                 state.updateBrand({ radius: event.currentTarget.value as "none" | "sm" | "md" | "lg" | "xl" })
@@ -204,7 +204,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Font", "Schriftart")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().font}
               onChange={(event) =>
                 state.updateBrand({ font: event.currentTarget.value as "system" | "inter" | "serif" | "mono" })
@@ -222,7 +222,11 @@ export function CmsSiteSettingsBranding() {
         <div class="flex flex-wrap gap-2">
           <For each={siteSettingsThemePresets}>
             {(preset, index) => (
-              <button type="button" class="rounded border px-3 py-2 text-sm" onClick={() => state.presetApply(index())}>
+              <button
+                type="button"
+                class="rounded-[0.25rem] border px-3 py-2 text-sm"
+                onClick={() => state.presetApply(index())}
+              >
                 {preset.name}
               </button>
             )}
@@ -233,7 +237,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Surface", "Oberfläche")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().theme.surface}
               onChange={(e) =>
                 state.updateTheme({ surface: e.currentTarget.value as "solid" | "outline" | "elevated" | "glass" })
@@ -247,7 +251,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Shadow", "Schatten")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().theme.shadow}
               onChange={(e) => state.updateTheme({ shadow: e.currentTarget.value as "none" | "sm" | "md" | "lg" })}
             >
@@ -257,7 +261,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Border width", "Rahmenbreite")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().theme.borderWidth}
               onChange={(e) => state.updateTheme({ borderWidth: Number(e.currentTarget.value) as 0 | 1 | 2 })}
             >
@@ -267,7 +271,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Density", "Dichte")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().theme.density}
               onChange={(e) =>
                 state.updateTheme({ density: e.currentTarget.value as "compact" | "comfortable" | "spacious" })
@@ -307,7 +311,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Background type", "Hintergrundtyp")}{" "}
             <select
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               value={state.brand().theme.background.kind}
               onChange={(e) =>
                 state.updateBackground({
@@ -331,7 +335,7 @@ export function CmsSiteSettingsBranding() {
               <label class="text-sm">
                 {item.label}
                 <input
-                  class="block size-10 cursor-pointer rounded border p-1"
+                  class="block size-10 cursor-pointer rounded-[0.25rem] border p-1"
                   type="color"
                   value={state.brand().theme.background[item.key]}
                   onInput={(e) => state.updateBackground({ [item.key]: e.currentTarget.value })}
@@ -377,7 +381,7 @@ export function CmsSiteSettingsBranding() {
           <label class="text-sm">
             {state.t("Background image URL", "Hintergrundbild-URL ")}
             <input
-              class="block w-full rounded border px-3 py-2"
+              class="block w-full rounded-[0.25rem] border px-3 py-2"
               type="url"
               value={state.brand().theme.background.imageUrl}
               onInput={(e) => state.imageSet("imageUrl", e.currentTarget.value)}
@@ -393,7 +397,11 @@ export function CmsSiteSettingsBranding() {
             />
           </label>
           <div class="text-sm space-y-2">
-            <button type="button" class="rounded border px-3 py-2" onClick={() => state.pickerOpen("imageUrl")}>
+            <button
+              type="button"
+              class="rounded-[0.25rem] border px-3 py-2"
+              onClick={() => state.pickerOpen("imageUrl")}
+            >
               {state.t("Choose background from media", "Hintergrund aus Medien auswählen")}
             </button>
             <Show when={!state.validUrl(state.brand().theme.background.imageUrl)}>

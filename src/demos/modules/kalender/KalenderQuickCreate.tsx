@@ -10,7 +10,7 @@ import { kalenderTitles } from "./kalenderTitles.js"
 type State = ReturnType<typeof kalenderStateCreate>
 type Cell = ReturnType<State["days"]>[number]
 
-const fieldClass = `${classesInputSurface} w-full min-w-0 rounded border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
+const fieldClass = `${classesInputSurface} w-full min-w-0 rounded-[0.25rem] border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
 
 /** A day cell and its anchored quick-create form. */
 export function KalenderQuickCreate(props: { cell: Cell; state: State; children: JSX.Element; header?: boolean }) {
@@ -73,7 +73,7 @@ export function KalenderQuickCreate(props: { cell: Cell; state: State; children:
             <div class="flex items-center justify-between gap-2 pt-1">
               <button
                 type="button"
-                class="rounded px-2 py-2 text-sm text-violet-600 hover:bg-violet-500/10 dark:text-violet-300"
+                class="rounded-[0.25rem] px-2 py-2 text-sm text-violet-600 hover:bg-violet-500/10 dark:text-violet-300"
                 onClick={props.state.quickMore}
               >
                 Weitere Optionen
@@ -81,7 +81,7 @@ export function KalenderQuickCreate(props: { cell: Cell; state: State; children:
               <button
                 type="submit"
                 formnovalidate
-                class="rounded bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500"
+                class="rounded-[0.25rem] bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500"
               >
                 Speichern
               </button>

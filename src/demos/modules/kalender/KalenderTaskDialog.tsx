@@ -12,7 +12,7 @@ import "./KalenderTaskDialog.css"
 
 type State = ReturnType<typeof kalenderStateCreate>
 
-const fieldClass = `${classesInputSurface} w-full rounded border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
+const fieldClass = `${classesInputSurface} w-full rounded-[0.25rem] border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
 
 /** Create and edit dialog for one appointment. */
 export function KalenderTaskDialog(props: { state: State }) {
@@ -66,7 +66,7 @@ export function KalenderTaskDialog(props: { state: State }) {
           />
           <span
             aria-hidden="true"
-            class="relative h-5 w-9 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-violet-600 peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/50 dark:bg-neutral-600 dark:peer-checked:bg-violet-600"
+            class="relative h-5 w-9 rounded-full bg-neutral-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-violet-600 peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/50 dark:bg-neutral-600 dark:peer-checked:bg-violet-600"
           />
         </label>
         <Show when={!form.allDay()}>
@@ -131,7 +131,7 @@ export function KalenderTaskDialog(props: { state: State }) {
           <Show when={props.state.isEditing()}>
             <button
               type="button"
-              class="flex items-center gap-1 rounded px-3 py-2 text-sm text-red-600 hover:bg-red-600/10 dark:text-red-400"
+              class="flex items-center gap-1 rounded-[0.25rem] px-3 py-2 text-sm text-red-600 hover:bg-red-600/10 dark:text-red-400"
               onClick={props.state.dialogDelete}
             >
               <Icon path={mdiDeleteOutline} class="size-4" />
@@ -141,14 +141,14 @@ export function KalenderTaskDialog(props: { state: State }) {
           <div class="ml-auto flex gap-2">
             <button
               type="button"
-              class="rounded border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-600"
+              class="rounded-[0.25rem] border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-600"
               onClick={() => props.state.dialogOpenChange(false)}
             >
               Abbrechen
             </button>
             <button
               type="submit"
-              class="rounded bg-violet-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-violet-600/30 hover:bg-violet-500"
+              class="rounded-[0.25rem] bg-violet-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-violet-600/30 hover:bg-violet-500"
             >
               {props.state.isEditing() ? "Speichern" : "Termin speichern"}
             </button>

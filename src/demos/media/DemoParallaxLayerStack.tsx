@@ -69,8 +69,8 @@ export function DemoParallaxLayerStack() {
         {(progress) => (
           <div>
             <div>progress: {progress().toFixed(2)}</div>
-            <div class="mt-2 h-2 rounded bg-slate-300">
-              <div class="h-2 rounded bg-teal-600" style={{ width: `${progress() * 100}%` }} />
+            <div class="mt-2 h-2 rounded-[0.25rem] bg-slate-300">
+              <div class="h-2 rounded-[0.25rem] bg-teal-600" style={{ width: `${progress() * 100}%` }} />
             </div>
           </div>
         )}

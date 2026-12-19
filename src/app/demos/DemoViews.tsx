@@ -111,7 +111,7 @@ export function DemosOverview() {
                   <button
                     type="button"
                     aria-label="Clear search"
-                    class="absolute right-2 rounded px-1 text-xl text-muted-foreground"
+                    class="absolute right-2 rounded-[0.25rem] px-1 text-xl text-muted-foreground"
                     onClick={() => state.setQuery("")}
                   >
                     ×

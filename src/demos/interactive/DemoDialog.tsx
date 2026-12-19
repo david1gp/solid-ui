@@ -31,19 +31,19 @@ function SimpleDialogDemo() {
         <div class="space-y-4">
           <div>
             <label class="flex items-center space-x-2">
-              <input type="checkbox" class="rounded" />
+              <input type="checkbox" class="rounded-[0.25rem]" />
               <span>Enable notifications</span>
             </label>
           </div>
           <div>
             <label class="flex items-center space-x-2">
-              <input type="checkbox" class="rounded" />
+              <input type="checkbox" class="rounded-[0.25rem]" />
               <span>Dark mode</span>
             </label>
           </div>
           <div>
             <label class="flex items-center space-x-2">
-              <input type="checkbox" class="rounded" />
+              <input type="checkbox" class="rounded-[0.25rem]" />
               <span>Auto-save</span>
             </label>
           </div>

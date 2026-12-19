@@ -12,7 +12,7 @@ export function KalenderTimeField(props: { label: string; value: string; onChang
       <div class="relative">
         <input
           id={state.id}
-          class={`${classesInputSurface} w-full min-w-0 rounded border px-2.5 py-2 pr-8 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`}
+          class={`${classesInputSurface} w-full min-w-0 rounded-[0.25rem] border px-2.5 py-2 pr-8 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`}
           type="text"
           inputmode="numeric"
           autocomplete="off"
@@ -44,7 +44,7 @@ export function KalenderTimeField(props: { label: string; value: string; onChang
           id={`${state.id}-list`}
           // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: ARIA listbox pattern, keyboard handled by the input
           role="listbox"
-          class="absolute z-50 max-h-48 w-full overflow-y-auto rounded border border-neutral-300 bg-white py-1 shadow-lg dark:border-neutral-600 dark:bg-[#25282c]"
+          class="absolute z-50 max-h-48 w-full overflow-y-auto rounded-[0.25rem] border border-neutral-300 bg-white py-1 shadow-lg dark:border-neutral-600 dark:bg-[#25282c]"
         >
           <For each={state.times}>
             {(time, index) => (

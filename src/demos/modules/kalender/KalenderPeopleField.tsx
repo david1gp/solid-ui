@@ -18,7 +18,7 @@ export function KalenderPeopleField(props: { form: Form }) {
         Personen
       </label>
       <div
-        class={`${classesInputSurface} flex flex-wrap items-center gap-1.5 rounded border px-2 py-1.5 focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-500/30`}
+        class={`${classesInputSurface} flex flex-wrap items-center gap-1.5 rounded-[0.25rem] border px-2 py-1.5 focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-500/30`}
       >
         <Show when={props.form.people().length > 0}>
           <ul class="contents" aria-label="Ausgewählte Personen">
@@ -65,7 +65,7 @@ export function KalenderPeopleField(props: { form: Form }) {
         id={listId}
         role="listbox"
         aria-label="Vorschläge"
-        class={`overflow-hidden rounded border border-neutral-200 dark:border-neutral-700 ${props.form.suggestionsOpen() || props.form.externalEmail() ? "" : "hidden"}`}
+        class={`overflow-hidden rounded-[0.25rem] border border-neutral-200 dark:border-neutral-700 ${props.form.suggestionsOpen() || props.form.externalEmail() ? "" : "hidden"}`}
       >
         <For each={props.form.suggestionsOpen() ? props.form.suggestions() : []}>
           {(person, index) => (

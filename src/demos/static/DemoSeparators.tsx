@@ -95,27 +95,27 @@ function SeparatorStylesDemo() {
         <div>
           <h3 class="text-lg font-semibold mb-2">Vertical Separator</h3>
           <div class="flex items-center gap-4">
-            <div class="p-2 bg-gray-100 dark:bg-neutral-800 rounded">Left</div>
+            <div class="p-2 bg-gray-100 dark:bg-neutral-800 rounded-[0.25rem]">Left</div>
             <div class="h-8 w-0.5 bg-gray-300 dark:bg-neutral-600" />
-            <div class="p-2 bg-gray-100 dark:bg-neutral-800 rounded">Right</div>
+            <div class="p-2 bg-gray-100 dark:bg-neutral-800 rounded-[0.25rem]">Right</div>
           </div>
         </div>
 
         <div>
           <h3 class="text-lg font-semibold mb-2">Thick Separator</h3>
           <div class="space-y-2">
-            <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded">Above</div>
+            <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded-[0.25rem]">Above</div>
             <div class="w-full h-1 bg-red-300 dark:bg-red-600" />
-            <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded">Below</div>
+            <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded-[0.25rem]">Below</div>
           </div>
         </div>
 
         <div>
           <h3 class="text-lg font-semibold mb-2">Dotted Separator</h3>
           <div class="space-y-2">
-            <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded">Above</div>
+            <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-[0.25rem]">Above</div>
             <div class="w-full h-0.5 border-t-2 border-dotted border-blue-300 dark:border-blue-600" />
-            <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded">Below</div>
+            <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-[0.25rem]">Below</div>
           </div>
         </div>
       </div>

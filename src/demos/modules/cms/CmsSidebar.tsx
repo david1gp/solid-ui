@@ -824,7 +824,7 @@ function SearchField(p: {
           title={ttt("Clear search")}
           aria-label={ttt("Clear search")}
           class={
-            "flex items-center justify-center shrink-0 size-5 rounded cursor-pointer hover:bg-black/10 dark:hover:bg-white/10"
+            "flex items-center justify-center shrink-0 size-5 rounded-[0.25rem] cursor-pointer hover:bg-black/10 dark:hover:bg-white/10"
           }
         >
           <Icon path={mdiClose} class={"size-3.5"} />
