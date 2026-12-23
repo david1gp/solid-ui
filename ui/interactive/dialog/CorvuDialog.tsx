@@ -29,6 +29,8 @@ export interface CorvuDialogProps
   title: string
   description?: string
   titleClass?: string
+  /** Extra classes of the header row with the title and the close button. */
+  headerClass?: string
   descriptionClass?: string
   texts?: CorcuDialogTexts
 
@@ -71,7 +73,7 @@ export function CorvuDialog(p: CorvuDialogProps) {
       <Dialog.Portal>
         <Dialog.Overlay class={classesDialogOverlayMerge()} />
         <Dialog.Content class={classesDialogContentMerge(p.innerClass)}>
-          <header class="flex items-center justify-between gap-2 mb-4">
+          <header class={cn("flex items-center justify-between gap-2 mb-4", p.headerClass)}>
             <div>
               <Dialog.Label class={cn("text-lg font-semibold", p.titleClass)}>{p.title}</Dialog.Label>
               {p.description && (
