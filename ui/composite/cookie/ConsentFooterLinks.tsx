@@ -9,7 +9,7 @@ export interface ConsentFooterLinksProps {
   note: string
 }
 
-// Muted slate theme to keep the footer subtle — overrides LinkTextExternal's default blue + break-all.
+// Muted slate theme to keep the footer subtle — overrides LinkTextExternal's default blue.
 const footerLinkClass =
   "font-medium underline underline-offset-4 break-normal text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100"
 

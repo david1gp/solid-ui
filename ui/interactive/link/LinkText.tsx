@@ -12,7 +12,7 @@ function TextAnchor(p: LinkTextProps) {
       class={cn(
         classesTextLink,
         "no-underline hover:underline", // underline
-        "break-all", // line breaks
+        "wrap-break-word", // wrap at word boundaries; break long tokens (URLs) only when they would overflow
         p.class,
       )}
       {...rest}
