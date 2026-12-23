@@ -20,9 +20,10 @@ const variantClasses = {
     "bg-slate-100 hover:bg-slate-200 dark:bg-neutral-700", // bg
   ),
   default: classArr(
-    "text-white dark:text-neutral-900 dark:hover:text-neutral-900", // text
-    "bg-slate-900 dark:bg-neutral-50", // bg
-    "hover:bg-slate-700 dark:hover:bg-neutral-300", // bg hover
+    "text-white dark:text-neutral-100", // text
+    "bg-slate-900 dark:bg-neutral-800", // bg
+    "hover:bg-slate-700 dark:hover:bg-neutral-700", // bg hover
+    "border border-transparent dark:border-neutral-700", // border, so the dark card stands out on a dark page
   ),
   // filled colors
   primary: "bg-indigo-500 text-white hover:bg-indigo-700 dark:bg-neutral-800 dark:border-neutral-700",

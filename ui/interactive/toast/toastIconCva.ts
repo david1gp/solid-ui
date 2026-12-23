@@ -21,7 +21,7 @@ const variants = {
   // filled grayscale
   filled: classesBlackWhite,
   subtle: classesBlackWhite,
-  default: classArr(classesTextFillWhite, "dark:text-black dark:fill-black"),
+  default: classesWhiteWhite,
   // filled colors
   primary: classArr(classesTextFillWhite, "dark:text-indigo-100 dark:fill-indigo-100"),
   // filled colors status
