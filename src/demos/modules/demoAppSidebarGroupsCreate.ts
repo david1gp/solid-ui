@@ -120,28 +120,26 @@ export function demoAppSidebarGroupsCreate(p: {
 
   return createMemo(() => [
     navigation,
-    ...p.categories.get().map(
-      (category): AppSidebarNavGroup => ({
-        id: category.id,
-        label: category.label,
-        separator: true,
-        collapsible: true,
-        scrollable: true,
-        scrollListClass: "rounded-md bg-black/[0.06] dark:bg-black/30",
-        // New categories start open so the first entry can be added right away.
-        defaultOpen: category.id !== "projects",
-        get autoEdit() {
-          return p.newCategoryId.get() === category.id
-        },
-        get items() {
-          return itemsByCategory().get(category.id) ?? []
-        },
-        onReorder: (from, to) => reorder(category.id, from, to),
-        addItem: { label: "Neues Projekt", onAdd: () => addProject(category.id) },
-        onRename: (label) => p.renameCategory(category.id, label),
-        onDelete: () => p.deleteCategory(category.id),
-        onInsertAfter: () => p.addCategory(category.id),
-      }),
-    ),
+    ...p.categories.get().map((category): AppSidebarNavGroup => ({
+      id: category.id,
+      label: category.label,
+      separator: true,
+      collapsible: true,
+      scrollable: true,
+      scrollListClass: "rounded-md bg-black/[0.06] dark:bg-black/30",
+      // New categories start open so the first entry can be added right away.
+      defaultOpen: category.id !== "projects",
+      get autoEdit() {
+        return p.newCategoryId.get() === category.id
+      },
+      get items() {
+        return itemsByCategory().get(category.id) ?? []
+      },
+      onReorder: (from, to) => reorder(category.id, from, to),
+      addItem: { label: "Neues Projekt", onAdd: () => addProject(category.id) },
+      onRename: (label) => p.renameCategory(category.id, label),
+      onDelete: () => p.deleteCategory(category.id),
+      onInsertAfter: () => p.addCategory(category.id),
+    })),
   ])
 }

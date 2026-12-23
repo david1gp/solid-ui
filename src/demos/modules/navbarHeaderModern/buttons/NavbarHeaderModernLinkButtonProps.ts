@@ -4,9 +4,7 @@ import type { MayHaveIsLoading } from "#ui/utils/MayHaveIsLoading.js"
 
 /** Style and content props for the NavbarHeader-Modern link button anchor. */
 export interface NavbarHeaderModernButtonAnchorProps
-  extends ComponentProps<"a">,
-    NavbarHeaderModernButtonCvaProps,
-    MayHaveIsLoading {
+  extends ComponentProps<"a">, NavbarHeaderModernButtonCvaProps, MayHaveIsLoading {
   /** Opens the link in a new tab and sets `rel="noopener noreferrer"`. */
   newTab?: boolean
   // icon

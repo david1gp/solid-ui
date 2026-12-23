@@ -93,9 +93,9 @@ export function cmsEventEditStateCreate(event: ReturnType<typeof cmsEvents.get>[
   const agendaIncluded = (item: CmsEventAgendaEntry) =>
     Boolean(
       item.title.trim() ||
-        item.description?.trim() ||
-        (item.kind === "time" && item.time?.trim()) ||
-        (item.kind === "day" && item.day !== undefined && item.day !== 1),
+      item.description?.trim() ||
+      (item.kind === "time" && item.time?.trim()) ||
+      (item.kind === "day" && item.day !== undefined && item.day !== 1),
     )
   const agendaInvalid = (item: CmsEventAgendaEntry) =>
     agendaIncluded(item) &&

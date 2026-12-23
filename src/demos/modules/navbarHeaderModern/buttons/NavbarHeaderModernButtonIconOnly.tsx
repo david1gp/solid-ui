@@ -15,7 +15,8 @@ import { isDisabled } from "#ui/utils/MayHaveDisabledAccessor.js"
 import { isLoading, type MayHaveIsLoading } from "#ui/utils/MayHaveIsLoading.js"
 
 export interface NavbarHeaderModernButtonIconOnlyProps
-  extends Omit<ComponentProps<"button">, "title">,
+  extends
+    Omit<ComponentProps<"button">, "title">,
     NavbarHeaderModernButtonCvaProps,
     HasTitle,
     HasIcon,

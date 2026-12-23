@@ -39,6 +39,7 @@ Instead of adding conditional logic or early returns in React-like patterns:
     "p-4", // spacing
   ]
   ```
+
 - **Comment each group** with its purpose
 - **Order groups logically**:
   - Layout/Positioning
@@ -116,6 +117,7 @@ function SessionButton(p: { session: UserSession }) {
   p.session
 }
 ```
+
 ### use existing components defined in `src/ui`
 
 examples `ButtonIcon`

@@ -22,7 +22,7 @@ export function kalenderHourSegmentsCreate(tasks: KalenderTask[], nowHour?: numb
   start = Math.max(0, Math.min(start, end - 240))
   const segments: { startMinute: number; endMinute: number; collapsed: boolean; top: number; height: number }[] = []
   let top = 0
-  for (let minute = start; minute < end; ) {
+  for (let minute = start; minute < end;) {
     const empty = !timed.some((item) => item.start < minute + 60 && item.end > minute)
     let emptyEnd = minute + 60
     if (empty && timed.length) {

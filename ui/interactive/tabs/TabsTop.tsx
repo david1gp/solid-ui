@@ -11,11 +11,7 @@ import type { MayHaveChildren } from "#ui/utils/MayHaveChildren.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface TabsTopProps
-  extends HasValueSignalString,
-    HasGetOptions,
-    MayHaveValueText,
-    MayHaveChildren,
-    MayHaveClass {
+  extends HasValueSignalString, HasGetOptions, MayHaveValueText, MayHaveChildren, MayHaveClass {
   /** Optional icon path (e.g. an MDI icon) shown before the tab text. */
   valueIcon?: (value: string) => string | undefined
   valueAmount?: (value: string) => number | undefined
