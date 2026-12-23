@@ -69,8 +69,7 @@ export function KalenderPeopleField(props: { form: Form }) {
       >
         <For each={props.form.suggestionsOpen() ? props.form.suggestions() : []}>
           {(person, index) => (
-            // biome-ignore lint/a11y/useKeyWithClickEvents: chosen with ↑/↓/Enter in the combobox input (aria-activedescendant)
-            // biome-ignore lint/a11y/useFocusableInteractive: focus stays in the combobox input (aria-activedescendant)
+            // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- chosen with ↑/↓/Enter in the combobox input, which keeps focus (aria-activedescendant)
             <div
               id={`${id}-${index()}`}
               role="option"
@@ -98,8 +97,7 @@ export function KalenderPeopleField(props: { form: Form }) {
         </For>
         <Show when={props.form.externalEmail()}>
           {(email) => (
-            // biome-ignore lint/a11y/useKeyWithClickEvents: chosen with Enter in the combobox input
-            // biome-ignore lint/a11y/useFocusableInteractive: focus stays in the combobox input
+            // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- chosen with Enter in the combobox input, which keeps focus
             <div
               role="option"
               aria-selected="false"

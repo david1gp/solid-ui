@@ -8,7 +8,7 @@
     "build:lib": "clear ; rm -rf ./dist ; vite build --config vite.config.lib.ts",
     "ts:build": "rm -rf ./export ; tsc -p ./tsconfig.lib.json",
     "compile": "bun run check",
-    "check": "tsc --noEmit -p . && biome format . && bun run test",
+    "check": "tsc --noEmit -p . && bun run format:check && bun run lint && bun run test",
     "test": "bun test --isolate --conditions=browser --conditions=development ./test",
     "vite:dev": "nice -5 vite dev --debug hmr",
     "vite:build": "nice -15 vite build",
@@ -24,7 +24,9 @@
     "generateIndexAgents": "bun run ./src/app/generateIndexAgents.cli.ts",
     "update": "nice -15 bun x npm-check-updates -u && bun i",
     "update:commit": "bun x npm-check-updates -u && bun i && git add package.json && bun check && git commit -m \"chore(deps): update dependencies\" && git push",
-    "format": "biome format --write .",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script",
     "clean": "rm -rf ./dist",
     "reset": "rm -rf ./node_modules"
   },
@@ -42,7 +44,6 @@
     "@solidjs/web": "^2.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@rsbuild/core": "^2.0.12",
     "@rsbuild/plugin-node-polyfill": "^1.4.6",
     "@rsbuild/plugin-solid": "^2.0.0",
@@ -70,11 +71,6 @@
     "#ui/*.jsx": "./dist/*.js",
     "#ui/*": "./dist/*",
     "#utils/*": "@adaptive-ds/utils/*"
-  },
-  "prettier": {
-    "semi": false,
-    "printWidth": 120,
-    "trailingComma": "all"
   },
   "type": "module",
   "private": false,

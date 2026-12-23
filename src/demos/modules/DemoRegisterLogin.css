@@ -558,7 +558,6 @@
     transform: translateY(0);
   }
 
-  /* biome-ignore lint/style/noDescendingSpecificity: independent component */
   .social-button svg {
     width: 20px;
     height: 20px;
@@ -647,7 +646,6 @@
     color: var(--text);
   }
 
-  /* biome-ignore lint/style/noDescendingSpecificity: independent component */
   .dialog-close svg {
     width: 18px;
     height: 18px;
@@ -758,13 +756,9 @@
     *,
     *::before,
     *::after {
-      /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override component animations */
       scroll-behavior: auto !important;
-      /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override component animations */
       animation-duration: 0.01ms !important;
-      /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override component animations */
       animation-iteration-count: 1 !important;
-      /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override component animations */
       transition-duration: 0.01ms !important;
     }
   }

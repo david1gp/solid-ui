@@ -146,7 +146,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
                         />
                         <span
                           class="kalender-event-marker absolute right-1 top-1 z-10"
-                          // biome-ignore lint/a11y/noNoninteractiveTabindex: marker stays keyboard-reachable as before, it is labelled
+                          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- marker stays keyboard-reachable as before, it is labelled
                           tabindex="0"
                           role="img"
                           aria-label={`Kategorie ${kalenderCategoryOf(item.task.title).name} · ${item.task.name}`}

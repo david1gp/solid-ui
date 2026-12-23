@@ -371,7 +371,6 @@ function NavItemButton(p: NavItemButtonProps) {
     <Show
       when={editing()}
       fallback={
-        // biome-ignore lint/a11y/noStaticElementInteractions: Preserve the original sidebar's drag-and-drop behavior.
         <div
           class={classArr(
             "relative group",
@@ -545,7 +544,6 @@ function NavItemButton(p: NavItemButtonProps) {
                   </Show>
                   <Show when={p.item.onDelete}>
                     <Show when={canRename() || p.draggable}>
-                      {/* biome-ignore lint/a11y/useSemanticElements: Preserve the original sidebar markup and styling. */}
                       <div role={"separator"} class={"my-1 border-t border-neutral-200 dark:border-white/10"} />
                     </Show>
                     <MenuItem

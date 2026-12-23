@@ -37,6 +37,7 @@ export function TabsTop(p: TabsTopProps) {
   const baseId = createUniqueId()
   return (
     <>
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- the tabs inside take focus (roving tabindex), the tablist only handles their arrow keys */}
       <div
         id={p.id}
         role="tablist"
@@ -163,7 +164,6 @@ function TabContent(p: TabOptionProps): JSXElement {
       data-state={isSelected(p) ? "active" : "inactive"}
       aria-labelledby={makeTriggerId(p.baseId, p.value)}
       hidden={!isSelected(p)}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: WAI-APG recommends tabindex=0 on tabpanels so keyboard users can scroll them.
       tabindex={0}
       class={classArr("")}
     >

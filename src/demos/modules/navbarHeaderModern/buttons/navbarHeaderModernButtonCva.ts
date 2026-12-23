@@ -232,7 +232,7 @@ export function navbarHeaderModernButtonCva(
 }
 
 export function navbarHeaderModernButtonCvaIconOnly(
-  // biome-ignore lint/style/useDefaultParameterLast: variant stays first for ergonomics; undefined falls through to navbarHeaderModernButtonCva's ghost default.
+  // eslint-disable-next-line @typescript-eslint/default-param-last -- variant stays first for ergonomics; undefined falls through to navbarHeaderModernButtonCva's ghost default.
   variant: NavbarHeaderModernButtonVariant = navbarHeaderModernButtonVariant.ghost,
   isLoading: boolean | undefined,
   isDisabled: boolean | undefined,

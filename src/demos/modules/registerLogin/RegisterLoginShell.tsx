@@ -20,7 +20,7 @@ export function RegisterLoginShell(props: {
         <header class={props.headerAction ? "site-header flex-wrap" : "site-header"}>
           <LogoImageText logoText="adaptive-solid-ui" logoTextClass="text-lg font-semibold" />
           <Show when={props.onLocaleChange}>
-            {/* biome-ignore lint/a11y/useSemanticElements: The segmented toggle is specified as an ARIA group. */}
+            {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- The segmented toggle is specified as an ARIA group. */}
             <div class="language-toggle" role="group" aria-label={props.languageLabel}>
               <button
                 type="button"

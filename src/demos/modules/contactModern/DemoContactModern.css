@@ -287,7 +287,6 @@
   }
   .contact-modern-sent .contact-modern-panel {
     min-height: 100vh;
-    /* biome-ignore lint/suspicious/noDuplicateProperties: 100vh is the fallback for browsers without dvh */
     min-height: 100dvh;
     align-items: center;
   }

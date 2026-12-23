@@ -22,8 +22,6 @@ export function KalenderQuickCreate(props: { cell: Cell; state: State; children:
       finalFocusEl={anchor()}
       floatingOptions={{ offset: 8, flip: true, shift: true }}
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: the plus button is the keyboard path */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the plus button is the keyboard path */}
       <Popover.Anchor
         ref={anchorSet}
         tabindex="-1"

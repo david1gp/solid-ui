@@ -77,7 +77,6 @@ export function CmsRichText(p: CmsRichTextProps) {
           ↗
         </button>
       </div>
-      {/* biome-ignore lint/a11y/useFocusableInteractive: contenteditable element is focusable natively */}
       <div
         ref={editor}
         contenteditable

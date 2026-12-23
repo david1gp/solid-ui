@@ -25,7 +25,6 @@ export function CmsKanban<T>(props: Props<T>) {
     <div class="flex gap-4 overflow-x-auto pb-2">
       <For each={props.columns}>
         {(column) => (
-          // biome-ignore lint/a11y/noStaticElementInteractions: Column is a drag-and-drop target.
           <section
             class={`${cmsMutedPanelClass} w-72 shrink-0`}
             onDragOver={(event) => event.preventDefault()}
@@ -40,8 +39,6 @@ export function CmsKanban<T>(props: Props<T>) {
             <div class="flex min-h-16 flex-col gap-2">
               <For each={props.items.filter((item) => props.itemColumn(item) === column.id)}>
                 {(item) => (
-                  // biome-ignore lint/a11y/noStaticElementInteractions: Existing draggable card behavior.
-                  // biome-ignore lint/a11y/useAriaPropsSupportedByRole: Existing drag label.
                   <div
                     draggable="true"
                     aria-label={props.labels?.drag ?? "Zum Sortieren ziehen"}

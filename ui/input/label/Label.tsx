@@ -7,6 +7,6 @@ import { classesLabel } from "#ui/input/label/classesLabel.js"
 /** Styled native label element for form fields. */
 export const Label: Component<ComponentProps<"label">> = (p) => {
   const rest = omit(p, "class")
-  // biome-ignore lint/a11y/noLabelWithoutControl: generic label; consumers associate it via `for`/`htmlFor` or nested controls passed through `rest`.
+  // eslint-disable-next-line jsx-a11y/label-has-associated-control -- generic label; consumers associate it via `for`/`htmlFor` or nested controls passed through `rest`.
   return <label class={cn(classesLabel, p.class)} {...rest} />
 }

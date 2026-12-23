@@ -88,7 +88,6 @@ export function AppShell(p: {
       <Show when={state.drawer.mobile() && state.drawer.open()}>
         <div class="app-shell-drawer-backdrop" onClick={state.drawer.close} aria-hidden="true" />
       </Show>
-      {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal and aria-label are only rendered together with role="dialog" */}
       <div
         ref={state.drawer.attach}
         class={`app-shell-dock relative flex shrink-0 ${state.drawer.open() ? "app-shell-drawer-open" : ""}`}
