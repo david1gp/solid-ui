@@ -19,6 +19,8 @@ export interface CorvuPopoverProps
     MayHaveInnerClass,
     MayHaveChildren,
     Pick<TriggerProps, "ref" | "type"> {
+  /** side and alignment of the content relative to the trigger (default: below, centered) */
+  placement?: ComponentProps<typeof Popover>["placement"]
   icon?: string
   iconRight?: string
   iconClass?: string
@@ -47,11 +49,13 @@ export function CorvuPopover(p: CorvuPopoverProps) {
     "children",
     "open",
     "onOpenChange",
+    "placement",
   )
   const disabled = () => p.disabled === "" || p.disabled === true || p.isDisabled?.()
   return (
     <Popover
       finalFocusEl={trigger()}
+      placement={p.placement ?? "bottom"}
       floatingOptions={{
         offset: 8,
         flip: true,
