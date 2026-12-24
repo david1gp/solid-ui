@@ -8,7 +8,7 @@
     "build:lib": "clear ; rm -rf ./dist ; vite build --config vite.config.lib.ts",
     "ts:build": "rm -rf ./export ; tsc -p ./tsconfig.lib.json",
     "compile": "bun run check",
-    "check": "tsc --noEmit -p . && bun run format:check && bun run lint && bun run test",
+    "check": "bun check --no-script -p . && bun run format:check && bun run lint && bun run test",
     "test": "bun test --isolate --conditions=browser --conditions=development ./test",
     "vite:dev": "nice -5 vite dev --debug hmr",
     "vite:build": "nice -15 vite build",
