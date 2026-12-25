@@ -1,6 +1,6 @@
 import { type ComponentProps } from "@solidjs/web"
 import { cn } from "cn"
-import { omit } from "solid-js"
+import { omit, For } from "solid-js"
 import type { GridFeatureType } from "#ui/static/grid/GridFeatureType.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classArr } from "#ui/utils/classArr.js"
@@ -57,15 +57,17 @@ export function FeatureGridSection(p: FeatureGridSectionProps) {
       </div>
 
       <div class={cn("grid md:grid-cols-2 lg:grid-cols-3 gap-8", "max-w-7xl mx-auto", p.gridClass)}>
-        {p.features.map((feature) => (
-          <div class={cn("bg-white dark:bg-neutral-800", "rounded-lg p-6", "shadow-md lg:shadow-lg", p.cardClass)}>
-            <div class="flex items-center gap-3 mb-4">
-              <Icon path={feature.icon} class="size-8" />
-              <h3 class="text-xl font-semibold">{feature.title}</h3>
+        <For each={p.features}>
+          {(feature) => (
+            <div class={cn("bg-white dark:bg-neutral-800", "rounded-lg p-6", "shadow-md lg:shadow-lg", p.cardClass)}>
+              <div class="flex items-center gap-3 mb-4">
+                <Icon path={feature.icon} class="size-8" />
+                <h3 class="text-xl font-semibold">{feature.title}</h3>
+              </div>
+              <p class="text-muted-foreground">{feature.description}</p>
             </div>
-            <p class="text-muted-foreground">{feature.description}</p>
-          </div>
-        ))}
+          )}
+        </For>
       </div>
     </section>
   )

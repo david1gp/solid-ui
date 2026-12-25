@@ -1,3 +1,4 @@
+import { For } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { buttonVariant } from "#ui/interactive/button/buttonCva.js"
 import { ThemeButton } from "#ui/interactive/theme/ThemeButton.jsx"
@@ -65,14 +66,16 @@ function ThemeControlsDemo() {
     <div>
       <h2 class="text-2xl font-bold mb-4">Theme Controls</h2>
       <div class="flex flex-wrap gap-2">
-        {themes.map((theme) => (
-          <Button
-            variant={themeSignal.get() === theme ? buttonVariant.contrast : buttonVariant.outline}
-            onClick={() => setTheme(theme)}
-          >
-            {getThemeName(theme)}
-          </Button>
-        ))}
+        <For each={themes}>
+          {(theme) => (
+            <Button
+              variant={themeSignal.get() === theme ? buttonVariant.contrast : buttonVariant.outline}
+              onClick={() => setTheme(theme)}
+            >
+              {getThemeName(theme)}
+            </Button>
+          )}
+        </For>
       </div>
       <div class="mt-4 p-4 border rounded-lg bg-gray-50 dark:bg-neutral-900/20">
         <p class="text-sm text-muted-foreground">Use Alt+S to cycle through themes, or Alt+D to go to demos.</p>

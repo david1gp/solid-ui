@@ -8,7 +8,7 @@ import { mdiLoading } from "@adaptive-ds/mdi/mdiLoading.js"
 import { mdiStar } from "@adaptive-ds/mdi/mdiStar.js"
 import { mdiTestTube } from "@adaptive-ds/mdi/mdiTestTube.js"
 import { mdiTestTubeEmpty } from "@adaptive-ds/mdi/mdiTestTubeEmpty.js"
-import { createSignal } from "solid-js"
+import { createSignal, For } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import { ButtonIconOnly } from "#ui/interactive/button/ButtonIconOnly.jsx"
@@ -42,9 +42,7 @@ function ButtonVariantsDemo() {
     <div>
       <h2 class="text-2xl font-bold mb-4">Button Variants</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {variants.map((variant) => (
-          <Button variant={variant}>{variant}</Button>
-        ))}
+        <For each={variants}>{(variant) => <Button variant={variant}>{variant}</Button>}</For>
       </div>
     </div>
   )

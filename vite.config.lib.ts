@@ -1,7 +1,7 @@
 import solid from "@solidjs/vite-plugin"
 import tailwindcss from "@tailwindcss/vite"
 import { glob } from "glob"
-import { resolve } from "path"
+import { resolve } from "node:path"
 import { defineConfig } from "vite"
 import dts from "vite-plugin-dts"
 

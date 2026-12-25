@@ -1,3 +1,4 @@
+import { For } from "solid-js"
 import { mdiHeart } from "@adaptive-ds/mdi/mdiHeart.js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { buttonVariant } from "#ui/interactive/button/buttonCva.js"
@@ -51,19 +52,21 @@ function ToastVariantsDemo() {
     <div>
       <h2 class="text-2xl font-bold mb-4">Toast Variants</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {variants.map((variant) => (
-          <Button
-            variant={buttonVariant.outline}
-            onClick={() =>
-              toastAdd({
-                title: `${variant.charAt(0).toUpperCase() + variant.slice(1)} Toast`,
-                variant: variant,
-              })
-            }
-          >
-            {variant}
-          </Button>
-        ))}
+        <For each={variants}>
+          {(variant) => (
+            <Button
+              variant={buttonVariant.outline}
+              onClick={() =>
+                toastAdd({
+                  title: `${variant.charAt(0).toUpperCase() + variant.slice(1)} Toast`,
+                  variant: variant,
+                })
+              }
+            >
+              {variant}
+            </Button>
+          )}
+        </For>
       </div>
     </div>
   )

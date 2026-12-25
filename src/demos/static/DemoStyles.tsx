@@ -1,3 +1,4 @@
+import { For } from "solid-js"
 import { CardWrapper } from "#ui/static/card/CardWrapper.jsx"
 import { stylesBgCube } from "#ui/static/styles/stylesBgCube.js"
 import { stylesBgDotted } from "#ui/static/styles/stylesBgDotted.js"
@@ -63,21 +64,23 @@ export function DemoStyles() {
     <div class="p-4">
       <h1 class="text-3xl font-bold text-center my-6">Background Styles Demo</h1>
       <div class="space-y-8">
-        {styles.map((style) => (
-          <section
-            id={style.name.toLowerCase().replace(/\s+/g, "-")}
-            class={classArr("max-w-screen-xl mx-auto", "min-h-64", "flex flex-col items-center justify-center py-8")}
-            style={style.bgStyles}
-          >
-            <h2 class="text-4xl font-bold mb-4">{style.name}</h2>
-            <CardWrapper class="max-w-md text-center p-6">
-              <p class="text-gray-600 dark:text-neutral-300">{style.description}</p>
-              <p class="text-gray-500 dark:text-neutral-400 text-sm mt-2">
-                Sample text to test readability on this background pattern.
-              </p>
-            </CardWrapper>
-          </section>
-        ))}
+        <For each={styles}>
+          {(style) => (
+            <section
+              id={style.name.toLowerCase().replace(/\s+/g, "-")}
+              class={classArr("max-w-screen-xl mx-auto", "min-h-64", "flex flex-col items-center justify-center py-8")}
+              style={style.bgStyles}
+            >
+              <h2 class="text-4xl font-bold mb-4">{style.name}</h2>
+              <CardWrapper class="max-w-md text-center p-6">
+                <p class="text-gray-600 dark:text-neutral-300">{style.description}</p>
+                <p class="text-gray-500 dark:text-neutral-400 text-sm mt-2">
+                  Sample text to test readability on this background pattern.
+                </p>
+              </CardWrapper>
+            </section>
+          )}
+        </For>
       </div>
     </div>
   )

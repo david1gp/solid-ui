@@ -1,3 +1,4 @@
+import { For } from "solid-js"
 import { mdiFormatAlignCenter } from "@adaptive-ds/mdi/mdiFormatAlignCenter.js"
 import { mdiFormatAlignLeft } from "@adaptive-ds/mdi/mdiFormatAlignLeft.js"
 import { mdiFormatAlignRight } from "@adaptive-ds/mdi/mdiFormatAlignRight.js"
@@ -117,15 +118,17 @@ function MultipleToggleDemo() {
     <div>
       <h2 class="text-2xl font-bold mb-4">Multiple Toggle (Single Selection)</h2>
       <div class="flex items-center gap-2">
-        {toggles.map((toggle) => (
-          <ToggleButton
-            pressedSignal={toggle.pressed}
-            title={`Align ${toggle.label}`}
-            onPressedChange={(pressed) => handleToggleChange(toggle.id, pressed)}
-          >
-            {toggle.label}
-          </ToggleButton>
-        ))}
+        <For each={toggles}>
+          {(toggle) => (
+            <ToggleButton
+              pressedSignal={toggle.pressed}
+              title={`Align ${toggle.label}`}
+              onPressedChange={(pressed) => handleToggleChange(toggle.id, pressed)}
+            >
+              {toggle.label}
+            </ToggleButton>
+          )}
+        </For>
       </div>
     </div>
   )
