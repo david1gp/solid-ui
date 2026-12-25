@@ -3,7 +3,9 @@ import { createEffect, createStore, type Store, type StoreSetter } from "solid-j
 
 export function createLocalStore<T extends object>(initState: T, storageKey: string): [Store<T>, StoreSetter<T>] {
   const initial = isServer ? initState : restoreLocalStore(initState, storageKey)
-  const [state, setState] = createStore<T>(initial as T extends Function ? never : T)
+  // Solid's store overloads exclude functions with `NoFn<T>` (not exported by solid-js). TypeScript cannot relate a
+  // generic `T` to that alias, so the argument is asserted to `never`; the public signature is unchanged.
+  const [state, setState] = createStore<T>(initial as never)
   if (!isServer) {
     createEffect(
       () => JSON.stringify(state),

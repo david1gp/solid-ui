@@ -14,7 +14,9 @@ export type SignalObject<T> = { get: Accessor<T>; set: SetterSimplified<T> }
  * plain signal; a function value is wrapped so it is stored, not invoked.
  */
 export function createSignalObject<T>(v: T): SignalObject<T> {
-  const [get, set] = typeof v === "function" ? createSignal<T>(() => v) : createSignal<T>(v as Exclude<T, Function>)
+  // Solid's `createSignal` overload excludes functions with `Exclude<T, Function>` (not exported as a precise type).
+  // The `typeof` check above already routes functions to the derived branch, so the plain branch is asserted to `never`.
+  const [get, set] = typeof v === "function" ? createSignal<T>(() => v) : createSignal<T>(v as never)
   const setValue = set as Setter<T>
   return { get, set: (value) => setValue(() => value) }
 }
