@@ -51,6 +51,7 @@ export const ButtonIconOnly: Component<ButtonIconOnlyProps> = (p) => {
       ]}
       title={p.title}
       type={p.type ?? "button"}
+      disabled={isDisabled(p)}
       {...rest}
     >
       {!p.iconRight && (

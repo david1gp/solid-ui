@@ -54,6 +54,7 @@ export const NavbarHeaderModernButtonIconOnly: Component<NavbarHeaderModernButto
       ]}
       title={p.title}
       type={p.type ?? "button"}
+      disabled={isDisabled(p)}
       {...rest}
     >
       {!p.iconRight && (
