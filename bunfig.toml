@@ -106,7 +106,7 @@ ignorePatterns = ["changelogs/"]
 "no-inner-declarations" = "error"
 "no-nonoctal-decimal-escape" = "error"
 "no-loss-of-precision" = "error"
-"no-unsafe-optional-chaining" = "warn"
+"no-unsafe-optional-chaining" = "error"
 "@typescript-eslint/no-unused-vars" = "warn"
 "no-unused-private-class-members" = "warn"
 "radix" = "warn"
@@ -146,12 +146,12 @@ ignorePatterns = ["changelogs/"]
 "oxc/no-const-enum" = "warn"
 "unicorn/no-document-cookie" = "warn"
 "eqeqeq" = ["error", "always", { null = "ignore" }]
-"@typescript-eslint/no-duplicate-enum-values" = "warn"
+"@typescript-eslint/no-duplicate-enum-values" = "error"
 "bun:test/no-export" = "error"
-"bun:test/no-focused-tests" = "warn"
+"bun:test/no-focused-tests" = "error"
 "bun:test/no-identical-title" = "warn"
 "no-restricted-globals" = [
-  "warn",
+  "error",
   { name = "isFinite", message = "Use Number.isFinite" },
   { name = "isNaN", message = "Use Number.isNaN" },
 ]
@@ -210,4 +210,7 @@ ignorePatterns = ["changelogs/"]
 files = ["**/*.test.ts", "**/*.test.tsx"]
 
 [lint.overrides.rules]
+"no-template-curly-in-string" = "off"
+# bun-types declares rejects/resolves matchers as void, but awaiting them is required.
+"@typescript-eslint/await-thenable" = "off"
 "solid/no-unused-signal" = "off"
