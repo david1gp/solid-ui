@@ -101,6 +101,7 @@ export function KalenderTimeGrid(props: { state: ReturnType<typeof kalenderState
             </div>
             <For each={props.state.days()}>
               {(cell) => (
+                // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- pointer convenience: a click picks the start time from the y position. Keyboard users create an appointment with the per-day "Termin am … hinzufügen" button in the header.
                 <div
                   class="relative min-w-0 flex-1 cursor-pointer border-r border-neutral-300 last:border-r-0 dark:border-black/60"
                   onClick={(event) => state.slotClick(event, cell.day!)}

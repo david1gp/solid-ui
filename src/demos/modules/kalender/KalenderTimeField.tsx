@@ -48,6 +48,7 @@ export function KalenderTimeField(props: { label: string; value: string; onChang
         >
           <For each={state.times}>
             {(time, index) => (
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- chosen with ↑/↓/Enter in the combobox input, which keeps focus (aria-activedescendant)
               <li
                 id={`${state.id}-option-${index()}`}
                 // eslint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- ARIA option pattern inside listbox

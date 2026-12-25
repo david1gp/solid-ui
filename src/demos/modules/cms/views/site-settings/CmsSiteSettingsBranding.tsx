@@ -12,6 +12,7 @@ export function CmsSiteSettingsBranding() {
     <div class="space-y-6">
       <Show when={state.picker()}>
         {(field) => (
+          // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- pointer convenience: a click on the backdrop closes the picker. Keyboard users close it with the "Close" button in the dialog.
           <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={state.pickerClose}>
             <div
               role="dialog"
