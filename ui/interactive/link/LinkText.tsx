@@ -6,7 +6,7 @@ import type { LinkTextProps } from "#ui/interactive/link/LinkTextProps.jsx"
 
 /** Shared styled inline text-link anchor. */
 function TextAnchor(p: LinkTextProps) {
-  const rest = omit(p, "class")
+  const rest = omit(p, "class", "children")
   return (
     <a
       class={cn(
@@ -16,7 +16,9 @@ function TextAnchor(p: LinkTextProps) {
         p.class,
       )}
       {...rest}
-    />
+    >
+      {p.children}
+    </a>
   )
 }
 
