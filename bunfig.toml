@@ -79,7 +79,7 @@ ignorePatterns = ["changelogs/"]
 "no-useless-catch" = "warn"
 "@typescript-eslint/no-useless-constructor" = "warn"
 "@typescript-eslint/no-useless-empty-export" = "warn"
-"react/jsx-no-useless-fragment" = "warn"
+"react/jsx-no-useless-fragment" = ["warn", { allowExpressions = true }]
 "no-extra-label" = "warn"
 "no-lone-blocks" = "warn"
 "no-useless-rename" = "warn"
