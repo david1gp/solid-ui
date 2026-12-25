@@ -82,7 +82,7 @@ export function DemoContact() {
                         type="email"
                         autocomplete="email"
                         inputmode="email"
-                        spellcheck={false}
+                        spellcheck="false"
                         placeholder={state.texts().emailPlaceholder}
                         required
                         aria-invalid={state.errors().email ? "true" : undefined}
