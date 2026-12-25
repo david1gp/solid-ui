@@ -16,7 +16,7 @@ export function responsiveImageAttrsGet(p: ResponsiveImageProps): JSX.ImgHTMLAtt
     loading: p.priority ? "eager" : "lazy",
     decoding: p.priority ? "sync" : "async",
     fetchpriority: p.priority ? "high" : undefined,
-    draggable: false,
+    draggable: "false",
     style: anchor === undefined ? undefined : { "object-position": `${anchor[0]}% ${anchor[1]}%` },
     class: classArr(p.fit === "contain" ? "object-contain" : "object-cover", p.class),
   }

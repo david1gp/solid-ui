@@ -21,7 +21,7 @@ describe("responsiveImageAttrsGet", () => {
       loading: "lazy",
       decoding: "async",
       fetchpriority: undefined,
-      draggable: false,
+      draggable: "false",
       class: "object-cover",
     })
   })
