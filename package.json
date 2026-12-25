@@ -27,7 +27,7 @@
     "update:commit": "bun x npm-check-updates -u && bun i && git add package.json && bun run routes:generate && bun check --no-script && git commit -m \"chore(deps): update dependencies\" && git push",
     "format": "bun fmt --no-script",
     "format:check": "bun fmt --no-script --check",
-    "lint": "bun lint --no-script",
+    "lint": "bun lint --no-script --deny-warnings",
     "lint:solid": "bun lint --no-script --rule 'eslint/*: off' --rule '@typescript-eslint/*: off' --rule 'jsx-a11y/*: off' --rule 'react/*: off' --rule 'unicorn/*: off' --rule 'oxc/*: off' --rule 'bun:test/*: off' --rule 'solid/*: off' --rule \"solid/reactivity: [warn, {customReactiveFunctions: ['*Create', '*Listen', '*Mount', '*Resolve', run, actionRun]}]\"",
     "clean": "rm -rf ./dist",
     "reset": "rm -rf ./node_modules"
