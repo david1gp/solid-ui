@@ -13,15 +13,17 @@ ignorePatterns = ["changelogs/", "*.md", "*.mdx"]
 files = ["*.jsonc", "*.json5", "*.code-workspace", "tsconfig*.json", ".vscode/*.json"]
 options = { trailingComma = "none" }
 
-# Built-in rules only. Suppress with: // eslint-disable-next-line <rule> -- reason
+# Built-in rules and eslint-plugin-solid. Suppress with: // eslint-disable-next-line <rule> -- reason
 [lint]
+plugins = ["eslint-plugin-solid"]
+settings = { jsx-a11y = { attributes = { for = ["for", "htmlFor"] } }, solid = { version = 2 } }
 ignorePatterns = ["changelogs/"]
 
 [lint.rules]
 # --- recommended rules that stay off
 "@typescript-eslint/no-explicit-any" = "off"
 "@typescript-eslint/ban-ts-comment" = "off"
-"no-useless-assignment" = "off"
+"no-useless-assignment" = "warn"
 "no-empty" = "off"
 "no-unassigned-vars" = "off"
 "preserve-caught-error" = "off"
@@ -57,12 +59,12 @@ ignorePatterns = ["changelogs/"]
 "jsx-a11y/no-noninteractive-tabindex" = "error"
 "jsx-a11y/no-redundant-roles" = "error"
 "jsx-a11y/no-static-element-interactions" = "warn"
-"jsx-a11y/prefer-tag-over-role" = "warn"
+"jsx-a11y/prefer-tag-over-role" = "off"
 "jsx-a11y/role-has-required-aria-props" = "error"
 "jsx-a11y/role-supports-aria-props" = "error"
 "jsx-a11y/scope" = "error"
 "jsx-a11y/tabindex-no-positive" = "error"
-"react/button-has-type" = "warn"
+"react/button-has-type" = "off"
 
 # --- complexity
 "no-regex-spaces" = "warn"
@@ -93,7 +95,7 @@ ignorePatterns = ["changelogs/"]
 "dot-notation" = "warn"
 "unicorn/prefer-math-min-max" = "warn"
 "prefer-numeric-literals" = "warn"
-"@typescript-eslint/prefer-optional-chain" = "warn"
+"@typescript-eslint/prefer-optional-chain" = "off"
 "prefer-regex-literals" = "warn"
 
 # --- correctness
@@ -123,7 +125,7 @@ ignorePatterns = ["changelogs/"]
 "@typescript-eslint/prefer-literal-enum-member" = "warn"
 "unicorn/prefer-node-protocol" = "warn"
 "@typescript-eslint/prefer-function-type" = "warn"
-"prefer-template" = "warn"
+"prefer-template" = "off"
 "no-param-reassign" = "error"
 "@typescript-eslint/prefer-as-const" = "error"
 "default-param-last" = "error"
@@ -137,7 +139,7 @@ ignorePatterns = ["changelogs/"]
 "no-cond-assign" = ["error", "always"]
 "no-ex-assign" = "error"
 "react/jsx-no-duplicate-props" = "error"
-"no-labels" = "warn"
+"no-labels" = "off"
 "oxc/no-const-enum" = "warn"
 "unicorn/no-document-cookie" = "warn"
 "eqeqeq" = ["error", "always", { null = "ignore" }]
@@ -165,3 +167,44 @@ ignorePatterns = ["changelogs/"]
 "unicorn/no-instanceof-array" = "warn"
 "array-callback-return" = "error"
 "oxc/approx-constant" = "warn"
+"@typescript-eslint/await-thenable" = "warn"
+"@typescript-eslint/no-misused-promises" = "warn"
+"@typescript-eslint/require-array-sort-compare" = "warn"
+"@typescript-eslint/switch-exhaustiveness-check" = ["warn", { considerDefaultExhaustiveForUnions = true }]
+
+# --- solid
+"solid/no-accessor-as-prop" = "error"
+"solid/removed-api" = "error"
+"solid/no-single-arg-create-effect" = "error"
+"solid/no-store-mutation-outside-setter" = "error"
+"solid/event-handlers" = "error"
+"solid/no-unknown-namespaces" = "error"
+"solid/validate-jsx-nesting" = "error"
+"solid/jsx-no-undef" = "error"
+"solid/valid-use-server" = "error"
+"solid/require-async-server-function" = "error"
+"solid/no-invalid-server-capture" = "error"
+"solid/no-browser-globals-in-server-function" = "error"
+"solid/style-prop" = ["error", { allowString = true }]
+"solid/no-unused-signal" = "warn"
+"solid/no-write-in-pure-computation" = "warn"
+"solid/no-react-specific-props" = "warn"
+"solid/no-destructure" = "warn"
+"solid/no-boolean-enumerated-attribute" = "warn"
+"solid/no-unassigned-vars" = "warn"
+"solid/components-return-once" = "warn"
+"solid/prefer-for" = "warn"
+"solid/imports" = "warn"
+"solid/reactivity" = "off" # audit on demand with: bun run lint:solid
+"solid/prefer-structured-class" = "off"
+"solid/no-innerhtml" = "off"
+"solid/self-closing-comp" = "off"
+"solid/jsx-no-duplicate-props" = "off"
+"solid/jsx-no-script-url" = "off"
+"solid/jsx-uses-vars" = "off"
+
+[[lint.overrides]]
+files = ["**/*.test.ts", "**/*.test.tsx"]
+
+[lint.overrides.rules]
+"solid/no-unused-signal" = "off"

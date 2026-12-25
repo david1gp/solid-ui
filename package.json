@@ -28,6 +28,7 @@
     "format": "bun fmt --no-script",
     "format:check": "bun fmt --no-script --check",
     "lint": "bun lint --no-script",
+    "lint:solid": "bun lint --no-script --rule 'eslint/*: off' --rule '@typescript-eslint/*: off' --rule 'jsx-a11y/*: off' --rule 'react/*: off' --rule 'unicorn/*: off' --rule 'oxc/*: off' --rule 'bun:test/*: off' --rule 'solid/*: off' --rule \"solid/reactivity: [warn, {customReactiveFunctions: ['*Create', '*Listen', '*Mount', '*Resolve', run, actionRun]}]\"",
     "clean": "rm -rf ./dist",
     "reset": "rm -rf ./node_modules"
   },
@@ -55,6 +56,7 @@
     "@tanstack/solid-start": "2.0.0-rc.10",
     "@types/bun": "latest",
     "@typescript/typescript6": "^6.0.2",
+    "eslint-plugin-solid": "^0.20.1",
     "glob": "^13.0.6",
     "image-size": "^2.0.2",
     "rollup-plugin-visualizer": "^7.0.1",
