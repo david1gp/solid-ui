@@ -1,7 +1,7 @@
 import { type ComponentProps } from "@solidjs/web"
 import { cn } from "cn"
 import type { ParentComponent } from "solid-js"
-import { type Component, type Element as JSXElement, merge, omit, Show } from "solid-js"
+import { type Component, type Element as JSXElement, For, merge, omit, Show } from "solid-js"
 
 export interface TimelinePropsItem extends Omit<
   TimelineItemProps,
@@ -32,21 +32,21 @@ const Timeline: Component<TimelineProps> = (rawProps) => {
         "padding-left": `${p.bulletSize / 2}px`,
       }}
     >
-      {p.items.map((item, index) => {
-        return (
+      <For each={p.items}>
+        {(item, index) => (
           <TimelineItem
             title={item.title}
             description={item.description}
             bullet={item.bullet}
-            isLast={index === p.items.length - 1}
-            isActive={p.activeItem === -1 ? false : p.activeItem >= index + 1}
-            isActiveBullet={p.activeItem === -1 ? false : p.activeItem >= index}
-            isCurrent={p.activeItem === index}
+            isLast={index() === p.items.length - 1}
+            isActive={p.activeItem === -1 ? false : p.activeItem >= index() + 1}
+            isActiveBullet={p.activeItem === -1 ? false : p.activeItem >= index()}
+            isCurrent={p.activeItem === index()}
             bulletSize={p.bulletSize}
             lineSize={p.lineSize}
           />
-        )
-      })}
+        )}
+      </For>
     </ol>
   )
 }
