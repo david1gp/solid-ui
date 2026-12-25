@@ -88,6 +88,7 @@ export function AppShell(p: {
       <Show when={state.drawer.mobile() && state.drawer.open()}>
         <div class="app-shell-drawer-backdrop" onClick={state.drawer.close} aria-hidden="true" />
       </Show>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- delegated click: it only closes the drawer when a nav entry (its own link or button) is activated, and keyboard activation of those fires the same click. Escape (appShellDrawerCreate) and the "Close menu" button also close it. */}
       <div
         ref={state.drawer.attach}
         class={`app-shell-dock relative flex shrink-0 ${state.drawer.open() ? "app-shell-drawer-open" : ""}`}
