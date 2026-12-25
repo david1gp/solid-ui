@@ -17,11 +17,7 @@ export function Table1D<T>(p: Table1aDProps<T>) {
   return (
     <Show
       when={p.rows.length > 0}
-      fallback={
-        <span class={cn("text-lg text-center p-2 pt-6", p.class)}>
-          {p.texts?.noEntries ?? table1DTextDefault.noEntries}
-        </span>
-      }
+      fallback={<span class="text-lg text-center p-2 pt-6">{p.texts?.noEntries ?? table1DTextDefault.noEntries}</span>}
     >
       <table class={cn("overflow-x-auto", p.class, p.desktopClasses?.class)}>
         <thead>
