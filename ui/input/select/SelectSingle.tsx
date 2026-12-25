@@ -87,7 +87,7 @@ interface TriggerValueProps extends MayHaveValueText {
 function TriggerValue(p: TriggerValueProps) {
   return (
     <Show when={p.valueSignal.get()} keyed fallback={p.texts.selectEntry}>
-      {(value) => <>{p.renderItem ? p.renderItem(value) : getDisplayValue(value, p.valueText)}</>}
+      {(value) => (p.renderItem ? p.renderItem(value) : getDisplayValue(value, p.valueText))}
     </Show>
   )
 }
