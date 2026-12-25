@@ -2,7 +2,7 @@ import { type ComponentProps } from "@solidjs/web"
 import { cn } from "cn"
 import { omit } from "solid-js"
 
-export interface BlackBulletPointProps extends ComponentProps<"span"> {}
+export type BlackBulletPointProps = ComponentProps<"span">
 
 /** A single black bullet dot marker. */
 export function BlackBulletPoint(p: BlackBulletPointProps) {

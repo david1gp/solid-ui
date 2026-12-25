@@ -3,7 +3,7 @@ import { cn } from "cn"
 import { omit } from "solid-js"
 import { classesTextLink } from "#ui/classes/classesTextLink.js"
 
-export interface BlueBulletPointProps extends ComponentProps<"span"> {}
+export type BlueBulletPointProps = ComponentProps<"span">
 
 /** A single blue link-colored bullet dot marker. */
 export function BlueBulletPoint(p: BlueBulletPointProps) {
