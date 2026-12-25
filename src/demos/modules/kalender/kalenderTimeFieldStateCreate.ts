@@ -20,7 +20,7 @@ export function kalenderTimeFieldStateCreate(props: { value: string; onChange: (
     queueMicrotask(() => document.getElementById(`${id}-option-${active.get()}`)?.scrollIntoView({ block: "nearest" }))
   const show = () => {
     const index = times.indexOf(kalenderTimeNormalize(draft.get()) ?? "")
-    active.set(index < 0 ? 0 : index)
+    active.set(Math.max(index, 0))
     open.set(true)
     scroll()
   }

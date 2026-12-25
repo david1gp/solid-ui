@@ -234,7 +234,6 @@ export function kalenderStateCreate() {
       const day = quickDay.get()
       if (day === undefined) return
       quickDay.set(undefined)
-      let timer: ReturnType<typeof setTimeout> | undefined
       const open = () => {
         document.removeEventListener("focusin", open)
         clearTimeout(timer)
@@ -242,7 +241,7 @@ export function kalenderStateCreate() {
         dialogParamWrite({ mode: "create", value: dayKey(day) })
       }
       document.addEventListener("focusin", open)
-      timer = setTimeout(open, 500)
+      const timer = setTimeout(open, 500)
     },
     monthLabel: () => {
       const date = cursor.get()
@@ -314,14 +313,13 @@ export function kalenderStateCreate() {
      */
     popoverEditOpen: (day: number, id: string) => {
       openDay.set(undefined)
-      let timer: ReturnType<typeof setTimeout> | undefined
       const open = () => {
         document.removeEventListener("focusin", open)
         clearTimeout(timer)
         editOpen(day, id)
       }
       document.addEventListener("focusin", open)
-      timer = setTimeout(open, 500)
+      const timer = setTimeout(open, 500)
     },
     dialogOpenChange: (open: boolean) => {
       if (!open) dialogClose()
