@@ -1,7 +1,7 @@
 import { mdiChevronRight } from "@adaptive-ds/mdi/mdiChevronRight.js"
 import { mdiContentCopy } from "@adaptive-ds/mdi/mdiContentCopy.js"
 import { mdiMagnify } from "@adaptive-ds/mdi/mdiMagnify.js"
-import { For, type Element as JSXElement, Show } from "solid-js"
+import { For, type Element as JSXElement, Match, Show, Switch } from "solid-js"
 import { demoIconsStateCreate } from "#src/demos/static/icons/demoIconsStateCreate.js"
 import type { IconDemoItem } from "#src/demos/static/icons/IconDemoItem.js"
 import type { IconDemoSection } from "#src/demos/static/icons/IconDemoSection.js"
@@ -161,16 +161,27 @@ function IconTile(p: { item: IconDemoItem; state: DemoIconsState }) {
 function IconGlyph(p: { item: IconDemoItem; small?: boolean }) {
   const item = p.item
   const size = p.small ? "size-5" : "size-8"
-  if (item.kind === "mdi") return <Icon path={item.path} class={`${size} ${item.class ?? ""}`} />
-  const Svg = item.component
-  if (item.tile !== "payment") return <Svg class={`${size} mr-0`} />
-  const box = p.small ? "h-6 w-9 rounded-sm" : "h-12 w-[72px] rounded-md"
-  const pad = item.fullBleed ? "p-0" : p.small ? "p-0.5" : "p-1"
   return (
-    <div
-      class={`flex ${box} items-center justify-center overflow-hidden border border-neutral-300 bg-white dark:border-neutral-500 ${pad}`}
-    >
-      <Svg class="w-full h-full" />
-    </div>
+    <Switch>
+      <Match keyed when={item.kind === "mdi" ? item : undefined}>
+        {(mdi) => <Icon path={mdi.path} class={`${size} ${mdi.class ?? ""}`} />}
+      </Match>
+      <Match keyed when={item.kind === "svg" && item.tile !== "payment" ? item : undefined}>
+        {(svg) => <svg.component class={`${size} mr-0`} />}
+      </Match>
+      <Match keyed when={item.kind === "svg" ? item : undefined}>
+        {(payment) => {
+          const box = p.small ? "h-6 w-9 rounded-sm" : "h-12 w-[72px] rounded-md"
+          const pad = payment.fullBleed ? "p-0" : p.small ? "p-0.5" : "p-1"
+          return (
+            <div
+              class={`flex ${box} items-center justify-center overflow-hidden border border-neutral-300 bg-white dark:border-neutral-500 ${pad}`}
+            >
+              <payment.component class="w-full h-full" />
+            </div>
+          )
+        }}
+      </Match>
+    </Switch>
   )
 }

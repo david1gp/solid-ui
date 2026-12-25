@@ -56,11 +56,13 @@ function ButtonIconComponentsDemo() {
     <div>
       <h2 class="text-2xl font-bold mb-4">ButtonIcon Components</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {variants.map((variant, i) => (
-          <ButtonIcon icon={icons[i % icons.length]} variant={variant}>
-            {variant}
-          </ButtonIcon>
-        ))}
+        <For each={variants} keyed={false}>
+          {(variant, i) => (
+            <ButtonIcon icon={icons[i % icons.length]} variant={variant()}>
+              {variant()}
+            </ButtonIcon>
+          )}
+        </For>
       </div>
     </div>
   )
