@@ -7,6 +7,7 @@ import type { Table2Signals } from "#ui/table/table2/createSortableTableSignals.
 import { sortData } from "#ui/table/table2/sortData.js"
 import { nextSortDir } from "#ui/table/table2/sortDir.js"
 import { Table2DSortButton } from "#ui/table/table2/Table2DSortButton.jsx"
+import { table2SortAriaGet } from "#ui/table/table2/table2SortAriaGet.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface SortableTableDProps<T> extends Table2Signals<T>, MayHaveClass {
@@ -30,7 +31,7 @@ export function Table2D<T>(p: SortableTableDProps<T>) {
     // console.log(prevHeader?.name, "->", sortHeader.name, sortDir, "->", nextSortDirState)
     p.sortDir.set(nextSortDirState)
     p.prevHeader.set(sortHeader)
-    const sortedData = sortData<T>(p.rows.get(), sortHeader, p.sortDir.get())
+    const sortedData = sortData<T>(p.rows.get(), sortHeader, nextSortDirState)
     p.rows.set(sortedData)
   }
 
@@ -40,8 +41,17 @@ export function Table2D<T>(p: SortableTableDProps<T>) {
         <tr>
           <For each={p.columns.get()}>
             {(h) => (
-              <th scope={"col"} class={cn("text-left", p.desktopClasses?.header, h.headerClass)}>
-                <Table2DSortButton sortHeader={h} onClick={doSort} />
+              <th
+                scope="col"
+                class={cn("text-left", p.desktopClasses?.header, h.headerClass)}
+                aria-sort={table2SortAriaGet(h, p.prevHeader.get(), p.sortDir.get())}
+              >
+                <Table2DSortButton
+                  sortHeader={h}
+                  prevHeader={p.prevHeader.get()}
+                  sortDir={p.sortDir.get()}
+                  onClick={doSort}
+                />
               </th>
             )}
           </For>
