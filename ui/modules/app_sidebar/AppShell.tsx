@@ -140,13 +140,14 @@ export function AppShell(p: {
         class={p.areas && p.areas.length >= 2 ? "app-shell-mobile-tabs app-shell-area-tabs" : "app-shell-mobile-tabs"}
         aria-label={p.labels?.navigation ?? ttt("Navigation")}
       >
+        {/* Found by id, not listed by object: recomputed items keep the buttons, and with them the keyboard focus. */}
         <For each={p.bottomNav.slice(0, 4)}>
           {(id) => (
-            <For each={p.groups.flatMap((group) => group.items).filter((item) => (item.id ?? item.label) === id)}>
+            <Show when={p.groups.flatMap((group) => group.items).find((item) => (item.id ?? item.label) === id)}>
               {(item) => (
                 <button
                   type="button"
-                  aria-label={item.badge != null ? `${item.label}, ${item.badge} ${ttt("new")}` : item.label}
+                  aria-label={item().badge != null ? `${item().label}, ${item().badge} ${ttt("new")}` : item().label}
                   aria-current={p.active === id && !state.settingsOpen.get() ? "page" : undefined}
                   onClick={() => {
                     state.select(id)
@@ -154,20 +155,20 @@ export function AppShell(p: {
                   }}
                 >
                   <span class="relative">
-                    <Icon path={item.icon} class="size-5" />
-                    <Show when={item.badge != null}>
+                    <Icon path={item().icon} class="size-5" />
+                    <Show when={item().badge != null}>
                       <span
                         aria-hidden="true"
-                        class={`app-shell-tab-badge text-xs ${item.badgeTone === "alert" ? "app-shell-tab-badge-alert" : ""}`}
+                        class={`app-shell-tab-badge text-xs ${item().badgeTone === "alert" ? "app-shell-tab-badge-alert" : ""}`}
                       >
-                        {item.badge}
+                        {item().badge}
                       </span>
                     </Show>
                   </span>
-                  <span class="text-xs">{item.shortLabel ?? item.label}</span>
+                  <span class="text-xs">{item().shortLabel ?? item().label}</span>
                 </button>
               )}
-            </For>
+            </Show>
           )}
         </For>
         <button type="button" aria-label={p.labels?.more ?? ttt("More")} onClick={() => state.drawer.show()}>
