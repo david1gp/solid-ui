@@ -95,11 +95,7 @@ export const CorvuDialogIcon: Component<CorvuDialogIconProps> = (p) => {
           <header class="flex items-start justify-between mb-4">
             <div>
               <Dialog.Label class={cn("text-lg font-semibold", p.titleClass)}>{p.dialogTitle}</Dialog.Label>
-              {p.description && (
-                <Dialog.Description class={cn("text-muted-foreground", p.descriptionClass)}>
-                  {p.description}
-                </Dialog.Description>
-              )}
+              {p.description && <Dialog.Description class={p.descriptionClass}>{p.description}</Dialog.Description>}
             </div>
             <Dialog.Close class={buttonCvaIconOnly(buttonVariant.outline, false, false)} title={texts().closeDialog}>
               <Icon path={mdiClose} class={buttonIconCva(buttonVariant.outline, "")} />

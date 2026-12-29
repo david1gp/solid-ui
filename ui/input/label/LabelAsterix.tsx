@@ -10,7 +10,10 @@ export interface LabelAsterixProps extends MayHaveClass {
 export function LabelAsterix(p: LabelAsterixProps) {
   const texts = p.texts ?? labelAsterixTextDefault
   return (
-    <span class={cn("text-primary", p.class)} title={texts.isRequired}>
+    <span
+      class={cn("text-[color-mix(in_oklab,var(--color-primary)_75%,currentColor)]", p.class)}
+      title={texts.isRequired}
+    >
       {" *"}
     </span>
   )

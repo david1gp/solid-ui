@@ -72,11 +72,7 @@ export function CorvuDialog(p: CorvuDialogProps) {
           <header class={cn("flex items-center justify-between gap-2 mb-4", p.headerClass)}>
             <div>
               <Dialog.Label class={cn("text-lg font-semibold", p.titleClass)}>{p.title}</Dialog.Label>
-              {p.description && (
-                <Dialog.Description class={cn("text-muted-foreground", p.descriptionClass)}>
-                  {p.description}
-                </Dialog.Description>
-              )}
+              {p.description && <Dialog.Description class={p.descriptionClass}>{p.description}</Dialog.Description>}
             </div>
             <Dialog.Close class={buttonCvaIconOnly(buttonVariant.outline, false, false)} title={texts().closeDialog}>
               <Icon path={mdiClose} class={buttonIconCva(buttonVariant.outline, "")} />
