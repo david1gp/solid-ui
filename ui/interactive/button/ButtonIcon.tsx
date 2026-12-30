@@ -1,7 +1,7 @@
 import { mdiLoading } from "@adaptive-ds/mdi/mdiLoading.js"
 import { type ComponentProps } from "@solidjs/web"
 import { cn } from "cn"
-import { type Component, omit } from "solid-js"
+import { children, type Component, omit } from "solid-js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import type { ButtonCvaProps, ButtonVariant } from "#ui/interactive/button/buttonCva.js"
 import { buttonIconCva } from "#ui/interactive/button/buttonIconCva.js"
@@ -38,6 +38,8 @@ export const ButtonIcon: Component<ButtonIconProps> = (p) => {
     "onClick",
     "children",
   )
+  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
+  const resolved = children(() => p.children)
   const onClick2 = (e: any) => {
     if (p.disabled) return
     if (p.isLoading) return
@@ -60,19 +62,19 @@ export const ButtonIcon: Component<ButtonIconProps> = (p) => {
           path={(p.isLoading ? mdiLoading : p.validationMessage ? p.validationIcon : (p.icon ?? mdiLoading))!}
           class={buttonIconCva(
             p.validationMessage ? p.validationVariant : p.variant,
-            p.children && "mr-2",
+            resolved() && "mr-2",
             p.isLoading && "animate-spin",
             p.iconClass,
           )}
         />
       )}
-      {p.validationMessage ? p.validationMessage : p.children}
+      {p.validationMessage ? p.validationMessage : resolved()}
       {!p.isLoading && !p.validationMessage && p.iconRight && (
         <Icon
           path={p.iconRight}
           class={buttonIconCva(
             p.validationMessage ? p.validationVariant : p.variant,
-            p.children && "ml-2",
+            resolved() && "ml-2",
             p.isLoading && "animate-spin",
             p.iconClass,
           )}

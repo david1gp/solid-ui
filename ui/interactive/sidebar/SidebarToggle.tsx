@@ -1,7 +1,7 @@
 import { mdiChevronLeft } from "@adaptive-ds/mdi/mdiChevronLeft.js"
 import { mdiChevronRight } from "@adaptive-ds/mdi/mdiChevronRight.js"
 import { mdiMenu } from "@adaptive-ds/mdi/mdiMenu.js"
-import { onSettled } from "solid-js"
+import { children, onSettled } from "solid-js"
 import { ttt } from "#ui/i18n/ttt.js"
 import { ButtonIcon } from "#ui/interactive/button/ButtonIcon.jsx"
 import type { SidebarState } from "#ui/interactive/sidebar/SidebarState.jsx"
@@ -46,6 +46,8 @@ export function SidebarToggle(p: SidebarToggleProps) {
     return () => window.removeEventListener("keydown", handleGlobalKeyDown)
   })
 
+  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
+  const resolved = children(() => p.children)
   return (
     <ButtonIcon
       variant={p.variant}
@@ -53,7 +55,7 @@ export function SidebarToggle(p: SidebarToggleProps) {
       title={isOpen() ? ttt("Close sidebar") : ttt("Open sidebar")}
       class={p.class}
     >
-      {p.children ? p.children : <Icon path={getIcon(p)} class={p.iconClass} />}
+      {resolved() ? resolved() : <Icon path={getIcon(p)} class={p.iconClass} />}
     </ButtonIcon>
   )
 }

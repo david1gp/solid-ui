@@ -49,6 +49,7 @@
     "@rsbuild/core": "^2.0.12",
     "@rsbuild/plugin-node-polyfill": "^1.4.6",
     "@rsbuild/plugin-solid": "^2.0.0",
+    "@solidjs/compiler": "^2.0.2",
     "@tailwindcss/postcss": "^4.3.0",
     "@tailwindcss/vite": "^4.3.0",
     "@tanstack/router-generator": "1.167.28",

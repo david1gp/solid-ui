@@ -1,5 +1,5 @@
 import { type ComponentProps } from "@solidjs/web"
-import { type Component, omit } from "solid-js"
+import { children, type Component, omit } from "solid-js"
 import { classesDisabledDirectly } from "#ui/classes/classesDisabledDirectly.js"
 import { type ButtonCvaProps, buttonCvaIconOnly } from "#ui/interactive/button/buttonCva.js"
 import { buttonIconCva } from "#ui/interactive/button/buttonIconCva.js"
@@ -37,6 +37,8 @@ export const ButtonIconOnly: Component<ButtonIconOnlyProps> = (p) => {
     "disabled",
     "children",
   )
+  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
+  const resolved = children(() => p.children)
   return (
     <button
       class={[
@@ -59,14 +61,14 @@ export const ButtonIconOnly: Component<ButtonIconOnlyProps> = (p) => {
           path={p.icon}
           class={buttonIconCva(
             p.variant,
-            p.children && "mr-2",
+            resolved() && "mr-2",
             p.isLoading && "animate-spin-faster",
             p.disabled && classesDisabledDirectly,
             p.iconClass,
           )}
         />
       )}
-      {p.children}
+      {resolved()}
       {p.iconRight && <Icon path={p.icon} class={buttonIconCva(p.variant, p.iconClass)} />}
     </button>
   )

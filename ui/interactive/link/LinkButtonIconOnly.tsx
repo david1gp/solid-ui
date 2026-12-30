@@ -1,5 +1,5 @@
 import { createLink } from "@tanstack/solid-router"
-import { omit } from "solid-js"
+import { children, omit } from "solid-js"
 import { buttonCvaIconOnly } from "#ui/interactive/button/buttonCva.js"
 import { buttonIconCva } from "#ui/interactive/button/buttonIconCva.js"
 import { classesButtonClickAnimation } from "#ui/interactive/button/classesButtonClickAnimation.js"
@@ -22,6 +22,8 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
     "target",
     "rel",
   )
+  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
+  const resolved = children(() => p.children)
   return (
     <a
       class={[
@@ -39,9 +41,9 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
       rel={p.newTab ? "noopener noreferrer" : p.rel}
       {...rest}
     >
-      {p.icon && <Icon path={p.icon} class={buttonIconCva(p.variant, p.children && "mr-2", p.iconClass)} />}
-      {p.children}
-      {p.iconRight && <Icon path={p.iconRight} class={buttonIconCva(p.variant, p.children && "ml-2", p.iconClass)} />}
+      {p.icon && <Icon path={p.icon} class={buttonIconCva(p.variant, resolved() && "mr-2", p.iconClass)} />}
+      {resolved()}
+      {p.iconRight && <Icon path={p.iconRight} class={buttonIconCva(p.variant, resolved() && "ml-2", p.iconClass)} />}
     </a>
   )
 }
