@@ -39,14 +39,16 @@ function getDemosL2(demoList: DemoListType, prefix: string, Nav: (p: DemoNavData
       const path = `${prefix}/${category}/${compName}`
       // if (log) console.log(subTree, compName, "->", path)
       if (log) console.log(op, path)
+      const component = () => (
+        <LayoutWrapperDemo title={compName}>
+          <Dynamic component={Nav} demoList={demoList} category={category} compName={compName} demoPrefix={prefix} />
+          <Comp />
+        </LayoutWrapperDemo>
+      )
+      // the router preloads through `component.preload`, so a wrapper has to hand on the lazy component's one
       return {
         path,
-        component: () => (
-          <LayoutWrapperDemo title={compName}>
-            <Dynamic component={Nav} demoList={demoList} category={category} compName={compName} demoPrefix={prefix} />
-            <Comp />
-          </LayoutWrapperDemo>
-        ),
+        component: "preload" in Comp ? Object.assign(component, { preload: Comp.preload }) : component,
       } satisfies RouteObject
     })
   })
