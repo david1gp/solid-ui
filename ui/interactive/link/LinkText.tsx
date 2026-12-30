@@ -6,8 +6,10 @@ import type { LinkTextProps } from "#ui/interactive/link/LinkTextProps.jsx"
 
 /** Shared styled inline text-link anchor. */
 function TextAnchor(p: LinkTextProps) {
-  const rest = omit(p, "class", "children")
+  // `children` stays in `rest`: an explicit children expression, even an empty one, overwrites a caller's `innerHTML`.
+  const rest = omit(p, "class")
   return (
+    // oxlint-disable-next-line jsx-a11y/anchor-has-content -- content arrives with `rest` (children or innerHTML)
     <a
       class={cn(
         classesTextLink,
@@ -16,9 +18,7 @@ function TextAnchor(p: LinkTextProps) {
         p.class,
       )}
       {...rest}
-    >
-      {p.children}
-    </a>
+    />
   )
 }
 
