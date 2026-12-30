@@ -9,9 +9,16 @@ export type ThemeButtonText = {
 }
 
 export const themeButtonTextDefault = {
-  light: ttt("Light"),
-  dark: ttt("Dark"),
-  os: ttt("Operation system"),
+  // getters: translated when read, not when this module happens to load (before the app set its lookup)
+  get light() {
+    return ttt("Light")
+  },
+  get dark() {
+    return ttt("Dark")
+  },
+  get os() {
+    return ttt("Operation system")
+  },
   currentTheme: (theme: string) => ttt1("Current theme: [X]", theme),
   setTheme: (theme: string) => ttt1("Theme set: [X]", theme),
 } as const satisfies ThemeButtonText
