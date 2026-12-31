@@ -12,12 +12,7 @@ import { classArr } from "#ui/utils/classArr.js"
 export function SiteNavHeader() {
   const state = siteNavHeaderStateCreate()
   return (
-    <header
-      class={classArr(
-        "sticky top-0 z-40 w-full border-b text-foreground", // layout
-        siteNavHeaderGlassSurfaceClass, // frosted glass
-      )}
-    >
+    <header class={classArr("sticky top-0 z-40 w-full border-b text-foreground", siteNavHeaderGlassSurfaceClass)}>
       <div
         class={
           "mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 px-4 lg:grid-cols-[auto_1fr_auto] lg:px-6"

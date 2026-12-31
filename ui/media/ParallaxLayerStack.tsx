@@ -5,11 +5,6 @@ import { parallaxLayerStackStateCreate } from "#ui/media/parallaxLayerStackState
 import { ResponsiveImage } from "#ui/media/ResponsiveImage.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 
-/**
- * A scene box with ordered layers placed in percent per breakpoint (`layout.box`, media queries from `breakpoints`)
- * and drifting against the scroll by `layout.depth`. Geometry is plain scoped CSS, so there is no layout shift;
- * with `prefers-reduced-motion: reduce` the layers rest at their boxes.
- */
 export function ParallaxLayerStack<T extends ParallaxLayerSpec>(p: ParallaxLayerStackProps<T>) {
   const state = parallaxLayerStackStateCreate<T>({
     id: () => p.id,

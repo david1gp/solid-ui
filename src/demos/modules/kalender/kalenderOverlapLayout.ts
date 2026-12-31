@@ -1,7 +1,6 @@
 import type { KalenderTask } from "./KalenderTask.js"
 import { kalenderTimeMinutes } from "./kalenderTimeMinutes.js"
 
-/** Assign columns within each connected cluster of overlapping timed appointments. */
 export function kalenderOverlapLayout(tasks: KalenderTask[]) {
   const sorted = tasks
     .filter((task) => !task.allDay)

@@ -13,7 +13,6 @@ import { kalenderTaskFormStateCreate } from "./kalenderTaskFormStateCreate.js"
 import { kalenderTasksSort } from "./kalenderTasksSort.js"
 import { kalenderTimeFromMinutes } from "./kalenderTimeFromMinutes.js"
 
-// Search params for the open dialog: `?termin=2026-11-26` (new) or `?terminBearbeiten=2026-11-26-g2` (edit).
 const createParam = "termin"
 const editParam = "terminBearbeiten"
 const toastDurationMs = 6000
@@ -29,7 +28,6 @@ function dialogParamWrite(dialog: { mode: "create" | "edit"; value: string } | u
   window.history.replaceState(window.history.state, "", url)
 }
 
-/** `YYYY-MM-DD` → [year, monthIndex, day] for an existing date, else undefined. */
 function dateKeyParse(value: string | null) {
   const parsed = v.safeParse(kalenderDateKeySchema, value?.slice(0, 10))
   if (!parsed.success) return undefined
@@ -37,7 +35,6 @@ function dateKeyParse(value: string | null) {
   return new Date(year, month - 1, day).getMonth() === month - 1 ? ([year, month - 1, day] as const) : undefined
 }
 
-/** Next half hour after `now`, between 08:00 and 22:00. */
 function startAfter(now: Date) {
   const next = Math.ceil((now.getHours() * 60 + now.getMinutes() + 1) / 30) * 30
   return kalenderTimeFromMinutes(Math.min(Math.max(next, 8 * 60), 22 * 60))
@@ -52,14 +49,12 @@ function weekNumber(date: Date) {
 
 export function kalenderStateCreate() {
   onSettled(themeInit)
-  // Render the same placeholder on the server and during hydration; read local time after mount.
   const today = createSignalObject<Date | undefined>(undefined)
   const month = createSignalObject<Date | undefined>(undefined)
   const cursor = createSignalObject<Date | undefined>(undefined)
   const view = createSignalObject("Monat")
   const openDay = createSignalObject<number | undefined>(undefined)
   const quickDay = createSignalObject<number | undefined>(undefined)
-  // Days changed in this session (created, edited, deleted), keyed by local date; replace generated appointments.
   const overrides = createSignalObject<Overrides>({})
   const dialog = createSignalObject<Dialog | undefined>(undefined)
   const toast = createSignalObject<{ message: string; undo: Overrides } | undefined>(undefined)
@@ -88,7 +83,6 @@ export function kalenderStateCreate() {
     const date = dayDate(day)
     return date ? kalenderDateKey(date.getFullYear(), date.getMonth(), date.getDate()) : ""
   }
-  /** Appointments for a `YYYY-MM-DD` key: session changes first, else the generated ones. */
   const keyTasks = (key: string) => {
     const override = overrides.get()[key]
     if (override) return override
@@ -99,14 +93,12 @@ export function kalenderStateCreate() {
     return generated[day - 1] ?? []
   }
   const dayTasks = (day: number) => (dayDate(day) ? keyTasks(dayKey(day)) : [])
-  /** Next half hour for today, otherwise 09:00. */
   const defaultStart = (day: number) => {
     const now = today.get()
     const date = dayDate(day)
     return now && date && date.toDateString() === now.toDateString() ? startAfter(now) : "09:00"
   }
 
-  /** "Montag, 30. November" for a `YYYY-MM-DD` key, empty for an invalid key. */
   const keyLabel = (key: string) => {
     const target = dateKeyParse(key)
     if (!target) return ""
@@ -156,7 +148,6 @@ export function kalenderStateCreate() {
     dialog.set({ mode: "edit", day, id })
     dialogParamWrite({ mode: "edit", value: id })
   }
-  /** Replaces the appointments of one or more days (by `YYYY-MM-DD` key) in one undoable step. */
   const keyTasksSet = (changes: Record<string, KalenderTask[]>, message: string) => {
     const previous = overrides.get()
     const next = { ...previous }
@@ -170,8 +161,6 @@ export function kalenderStateCreate() {
     today.set(now)
     month.set(new Date(now.getFullYear(), now.getMonth(), 1))
     cursor.set(now)
-    // Restore an open dialog from the URL. Writes are batched until the next flush, so this
-    // block derives everything from the parsed date instead of reading the `month` signal back.
     const params = new URL(window.location.href).searchParams
     const editId = params.get(editParam)
     const target = dateKeyParse(editId ?? params.get(createParam))
@@ -307,10 +296,6 @@ export function kalenderStateCreate() {
     isEditing: () => dialog.get()?.mode === "edit",
     createOpen,
     editOpen,
-    /**
-     * Opens the edit dialog from the "N weitere" popover. The popover first returns focus to its
-     * trigger; a dialog opened before that would treat the focus change as outside focus and close.
-     */
     popoverEditOpen: (day: number, id: string) => {
       openDay.set(undefined)
       const open = () => {
@@ -324,7 +309,6 @@ export function kalenderStateCreate() {
     dialogOpenChange: (open: boolean) => {
       if (!open) dialogClose()
     },
-    /** Opens the create dialog for clicks on a day cell's free area, not on its buttons or markers. */
     cellClick: (event: MouseEvent, day: number | undefined) => {
       if (day === undefined) return
       const target = event.target as Element
@@ -360,7 +344,6 @@ export function kalenderStateCreate() {
         )
         return dialogClose()
       }
-      // Ids start with their date key, so a moved appointment gets a new id for its new day.
       idCounter += 1
       const task = kalenderTaskCreate({ ...input, id: `${targetKey}-n${idCounter}` })
       keyTasksSet(

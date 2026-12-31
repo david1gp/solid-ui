@@ -4,12 +4,6 @@ import { mediaReducedMotionQuery } from "#ui/media/mediaReducedMotionQuery.js"
 import { mediaScrubLagGet } from "#ui/media/mediaScrubLagGet.js"
 import { type ParallaxDriftOptions, parallaxDriftStart } from "#ui/media/parallaxDriftStart.js"
 
-/**
- * Depth for a section in normal flow: every element with the depth attribute inside drifts against the scroll while
- * the section crosses the viewport (positive depth is near, negative is far). With `prefers-reduced-motion: reduce`
- * the layers rest where the layout puts them; the preference is followed live.
- * `options` is read once on mount; `lag` defaults to `mediaScrubLagGet` (direct on fine pointers, short catch-up on touch).
- */
 export function parallaxDepthStateCreate(options: () => ParallaxDriftOptions = () => ({})) {
   let section: HTMLElement | undefined
 

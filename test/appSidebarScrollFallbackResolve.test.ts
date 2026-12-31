@@ -17,19 +17,15 @@ test("several scrollable groups share the space: floors add up", () => {
 })
 
 test("empty and closed groups reserve no floor", () => {
-  // The caller passes no floor for groups without visible items; only fixed chrome stays.
   expect(appSidebarScrollFallbackResolve({ available: 400, fixed: 380, floors: [], current: false })).toBe(false)
 })
 
 test("no dead band by default: mode follows the fit exactly", () => {
-  // Just over the edge: fallback engages.
   expect(appSidebarScrollFallbackResolve({ available: 500, fixed: 320, floors: [183], current: false })).toBe(true)
-  // Just back under the edge: list mode resumes immediately.
   expect(appSidebarScrollFallbackResolve({ available: 504, fixed: 320, floors: [183], current: true })).toBe(false)
 })
 
 test("explicit release keeps fallback near the boundary instead of flickering", () => {
-  // Just back under the edge: fallback stays until the release margin clears.
   expect(
     appSidebarScrollFallbackResolve({
       available: 510,

@@ -1,6 +1,5 @@
 import { demoSubcategories } from "#src/app/demos/demoSubcategories.js"
 
-/** Group module names in registry order, putting unassigned names in Seiten. */
 export function demoGroupsCreate(category: string, names: readonly string[]) {
   const subcategories = demoSubcategories[category]
   if (!subcategories) return []

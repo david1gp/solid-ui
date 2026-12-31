@@ -1,6 +1,5 @@
 import type { IconDemoSection } from "#src/demos/static/icons/IconDemoSection.js"
 
-/** Keeps only icons whose label, name, keywords or group title match every word of the query; drops empty groups and sections. */
 export function iconDemoSectionsFilter(sections: IconDemoSection[], query: string): IconDemoSection[] {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   if (words.length === 0) return sections

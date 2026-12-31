@@ -4,9 +4,6 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { transform } from "@solidjs/compiler"
 
-// Every read of a JSX children getter creates the elements again. During hydration the extra elements take ids the
-// server never wrote, so nested content gets lost. The components are built for the server, apart from the
-// browser conditions this test run uses.
 test("components with icons create their nested children once", async () => {
   const outdir = await mkdtemp(join(tmpdir(), "children-read-once-"))
   try {

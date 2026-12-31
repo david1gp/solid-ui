@@ -1,6 +1,5 @@
 import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 
-/** Controlled confirmation dialog. The caller owns the action and open state. */
 export function ConfirmDialog(p: {
   title: string
   description?: string

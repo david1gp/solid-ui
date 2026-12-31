@@ -1,7 +1,6 @@
 import { createEffect, onSettled, untrack } from "solid-js"
 import { createSignalObject, type SignalObject } from "#ui/utils/createSignalObject.js"
 
-/** Keep the mobile settings panel usable without overriding a manually collapsed sidebar. */
 export function demoCmsMobileCollapseCreate(settingsOpen: SignalObject<boolean>) {
   const collapsed = createSignalObject(false)
   const mobile = createSignalObject(false)
@@ -34,8 +33,6 @@ export function demoCmsMobileCollapseCreate(settingsOpen: SignalObject<boolean>)
     }
     update()
     query.addEventListener("change", update)
-    // Let the initial viewport state paint before enabling sidebar transitions. Otherwise
-    // hydration animates the prerendered desktop sidebar into the mobile rail.
     let frame = 0
     if (typeof requestAnimationFrame === "function") {
       frame = requestAnimationFrame(() => {

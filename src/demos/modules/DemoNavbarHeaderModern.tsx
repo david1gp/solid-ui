@@ -5,7 +5,6 @@ import { NavbarHeaderModern } from "#src/demos/modules/navbarHeaderModern/Navbar
 import { NavbarHeaderModernCssAvatar } from "#src/demos/modules/navbarHeaderModern/NavbarHeaderModernCssAvatar.jsx"
 import { NavbarHeaderModernUserMenu } from "#src/demos/modules/navbarHeaderModern/NavbarHeaderModernUserMenu.jsx"
 
-/** Standalone copy of the NavHeader demo; its components live in ./navbarHeaderModern and evolve independently. */
 export function DemoNavbarHeaderModern() {
   const state = demoNavbarHeaderModernStateCreate()
   return (

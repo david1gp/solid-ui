@@ -37,7 +37,6 @@ function getDemosL2(demoList: DemoListType, prefix: string, Nav: (p: DemoNavData
   return objectEntries(demoList).flatMap(([category, tree]) => {
     return Object.entries(tree).map(([compName, Comp]) => {
       const path = `${prefix}/${category}/${compName}`
-      // if (log) console.log(subTree, compName, "->", path)
       if (log) console.log(op, path)
       const component = () => (
         <LayoutWrapperDemo title={compName}>
@@ -45,7 +44,6 @@ function getDemosL2(demoList: DemoListType, prefix: string, Nav: (p: DemoNavData
           <Comp />
         </LayoutWrapperDemo>
       )
-      // the router preloads through `component.preload`, so a wrapper has to hand on the lazy component's one
       return {
         path,
         component: "preload" in Comp ? Object.assign(component, { preload: Comp.preload }) : component,
@@ -69,13 +67,7 @@ function getDemosL1(demoList: DemoListType, prefix: string, Nav: (p: DemoNavData
       component: () => (
         <LayoutWrapperDemo title={category}>
           <Dynamic component={Nav} demoList={demoList} category={category} demoPrefix={prefix} />
-          <div
-            class={classArr(
-              "flex flex-col items-center justify-center", // layout
-              "bg-gray-50 dark:bg-neutral-900", // background
-              "p-4", // spacing
-            )}
-          >
+          <div class={classArr("flex flex-col items-center justify-center", "bg-gray-50 dark:bg-neutral-900", "p-4")}>
             <div>
               <LinkBlock header={category} removeUrlPrefix={removePrefix} links={links} />
             </div>
@@ -106,13 +98,7 @@ function getDemosL0(
         return (
           <LayoutWrapperDemo title={"demos"}>
             <Dynamic component={Nav} demoList={demoList} demoPrefix={prefix} />
-            <div
-              class={classArr(
-                "flex flex-col items-center justify-center", // layout
-                "bg-gray-50 dark:bg-neutral-700", // background
-                "p-4", // spacing
-              )}
-            >
+            <div class={classArr("flex flex-col items-center justify-center", "bg-gray-50 dark:bg-neutral-700", "p-4")}>
               <div class={classArr(classesGridCols5xl, "gap-4")}>
                 <For each={categories}>
                   {([category, tree]) => {
@@ -140,8 +126,6 @@ function getDemos404(demoList: DemoListType, prefix: string, Nav: (p: DemoNavDat
       path: `${prefix}/*`,
       component: () => (
         <LayoutWrapperDemo>
-          {/*<SetPageTitle title={"demos"} />*/}
-          {/*<DemoPageList />*/}
           <Dynamic component={Nav} demoList={demoList} demoPrefix={prefix} />
           <h1 class={"text-xl font-semibold"}>not found</h1>
           <LinkButtonExternal href={prefix}>back to demos</LinkButtonExternal>

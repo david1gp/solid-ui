@@ -16,14 +16,12 @@ export type ParallaxLayerStackStateInput<T extends ParallaxLayerSpec> = {
   readonly drift: () => ParallaxDriftOptions | undefined
 }
 
-/** Layers in painting order, the scoped CSS (boxes per breakpoint), and the scroll drift of the depth layers. */
 export function parallaxLayerStackStateCreate<T extends ParallaxLayerSpec>(input: ParallaxLayerStackStateInput<T>) {
   const uniqueId = createUniqueId().replace(/[^a-zA-Z0-9_-]/g, "_")
   const depthAttribute = () => input.depthAttribute() ?? "data-depth"
   const stackId = () => (input.id() ?? `pls-${uniqueId}`).replace(/[^a-zA-Z0-9_-]/g, "_")
   const sorted = () => parallaxLayersSort(input.layers())
   const depth = parallaxDepthStateCreate(() => ({ ...input.drift(), attribute: depthAttribute() }))
-  // a stack without depth layers (and without a scope that may hold some) measures no scroll at all
   const drifts = () =>
     input.drift()?.scope !== undefined || input.layers().some((layer) => layer.layout?.depth !== undefined)
 

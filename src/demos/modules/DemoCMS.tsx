@@ -80,7 +80,6 @@ const accentColors = [
   { label: { de: "Lila", en: "Purple" }, color: "#8b5cf6" },
 ]
 
-/** Font scale choices; `preview` is a fixed px size so the tile glyph does not scale itself. */
 const fontScales = [
   { label: { de: "Klein", en: "Small" }, scale: 0.875, preview: 12 },
   { label: { de: "Normal", en: "Normal" }, scale: 1, preview: 15 },
@@ -88,7 +87,6 @@ const fontScales = [
 ]
 
 export function DemoCMS() {
-  // Fullscreen demo has no nav ThemeButton, so load the stored theme here for the tiles' selection.
   onSettled(themeInit)
   const previousLanguage = untrack(tttLanguage.get)
   createEffect(cmsLocale.get, (locale) => {
@@ -118,7 +116,6 @@ export function DemoCMS() {
   const username = createSignalObject(initial.username)
   const phone = createSignalObject(initial.phone)
   const email = createSignalObject(initial.email)
-  // Settings forms edit drafts; nothing is applied until saved.
   const firstNameDraft = createSignalObject(initial.firstName)
   const lastNameDraft = createSignalObject(initial.lastName)
   const phoneDraft = createSignalObject(initial.phone)
@@ -165,7 +162,6 @@ export function DemoCMS() {
     const nextUsername = usernameDraft.get().trim()
     username.set(nextUsername)
     usernameDraft.set(nextUsername)
-    // A new e-mail only takes effect once confirmed via the link sent to it.
     if (nextEmail !== email.get()) {
       pendingEmail.set(nextEmail)
       toastAdd({
@@ -641,7 +637,6 @@ export function DemoCMS() {
                     <div class={"flex flex-col gap-6 max-w-2xl"}>
                       <form
                         class={"flex flex-col gap-3"}
-                        // Own German validation message instead of the browser's (English) native popup.
                         novalidate
                         onSubmit={(e) => {
                           e.preventDefault()

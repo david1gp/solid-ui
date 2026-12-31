@@ -1,18 +1,10 @@
 import { onCleanup } from "solid-js"
 
-/** Reactive scroll-overflow state of one scrollable sidebar group list. */
 export interface SidebarScrollFade {
-  /** Pass as ref of the scrolling item list. */
   scrollerRef: (list: HTMLElement) => void
-  /** Pass as onScroll of the scrolling item list. */
   handleScroll: () => void
 }
 
-/**
- * Toggles `data-scroll-top` / `data-scroll-bottom` on a scrollable group list while
- * there is hidden overflow in that direction, driving the soft CSS edge fades.
- * Updates on scroll, on resizes and when rows are added or removed.
- */
 export function appSidebarScrollFadeCreate(): SidebarScrollFade {
   let scroller: HTMLElement | undefined
   let sizes: ResizeObserver | undefined

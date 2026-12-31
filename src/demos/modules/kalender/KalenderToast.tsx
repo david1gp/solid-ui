@@ -5,7 +5,6 @@ import type { kalenderStateCreate } from "./kalenderStateCreate.js"
 
 type State = ReturnType<typeof kalenderStateCreate>
 
-/** Confirmation after create, save or delete, with "Rückgängig". */
 export function KalenderToast(props: { state: State }) {
   return (
     <div

@@ -18,13 +18,12 @@ export interface SuccessPageProps extends MayHaveClass, MayHaveInnerClass, MayHa
 }
 
 const classesPageWrapperInner = classArr(
-  "max-w-md w-full", // sizing
-  "bg-white dark:bg-neutral-800", // background
-  "rounded-lg shadow-md", // styling
-  "p-8", // spacing
+  "max-w-md w-full",
+  "bg-white dark:bg-neutral-800",
+  "rounded-lg shadow-md",
+  "p-8",
 )
 
-/** Centered success page with icon, title, and subtitle. */
 export function SuccessPage(p: SuccessPageProps) {
   return (
     <div class={cn(classesPageWrapper, p.class)}>
@@ -32,36 +31,14 @@ export function SuccessPage(p: SuccessPageProps) {
         <Show when={p.icon}>
           <Icon
             path={p.icon ?? mdiCheckCircleOutline}
-            class={cn(
-              "w-16 h-16", // sizing
-              "mx-auto", // positioning
-              "fill-green-500",
-              p.iconClass,
-            )}
+            class={cn("w-16 h-16", "mx-auto", "fill-green-500", p.iconClass)}
           />
         </Show>
-        <h1
-          class={cn(
-            "text-2xl font-bold", // typography
-            "text-gray-800 dark:text-white", // text color
-            "mt-4", // spacing
-            "text-center", // text
-            p.titleClass,
-          )}
-        >
+        <h1 class={cn("text-2xl font-bold", "text-gray-800 dark:text-white", "mt-4", "text-center", p.titleClass)}>
           {p.title}
         </h1>
         <Show when={p.subtitle}>
-          <p
-            class={cn(
-              "text-gray-600 dark:text-neutral-300", // text color
-              "mt-2", // spacing
-              "text-center", // text
-              p.subtitleClass,
-            )}
-          >
-            {p.subtitle}
-          </p>
+          <p class={cn("text-gray-600 dark:text-neutral-300", "mt-2", "text-center", p.subtitleClass)}>{p.subtitle}</p>
         </Show>
         {p.children}
       </div>

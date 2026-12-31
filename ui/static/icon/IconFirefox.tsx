@@ -2,7 +2,6 @@ import { cn } from "cn"
 import { createUniqueId } from "solid-js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
-/** Firefox brand logo icon. */
 export function SvgIconFirefox(p: MayHaveClass) {
   const id = createUniqueId()
   return (

@@ -14,7 +14,6 @@ export interface CmsRichTextProps {
   }>
 }
 
-/** Demo HTML editor. Sanitize HTML before displaying it in a trusted context. */
 export function CmsRichText(p: CmsRichTextProps) {
   let editor: HTMLDivElement | undefined
   const labels = () => ({

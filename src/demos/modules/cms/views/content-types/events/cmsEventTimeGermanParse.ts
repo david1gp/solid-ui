@@ -1,4 +1,3 @@
-/** Parses a 24-hour time (HH:MM, also H:MM or HH.MM) into HH:MM, or undefined if invalid. */
 export function cmsEventTimeGermanParse(text: string) {
   const match = /^(\d{1,2})[:.](\d{2})$/.exec(text.trim())
   if (!match) return undefined

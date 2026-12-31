@@ -4,7 +4,6 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { transform } from "@solidjs/compiler"
 
-// The component is built for the server, apart from the browser conditions this test run uses.
 test("a text link shows content given as children or as innerHTML", async () => {
   const outdir = await mkdtemp(join(tmpdir(), "link-text-content-"))
   try {

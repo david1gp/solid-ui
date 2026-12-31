@@ -10,7 +10,6 @@ import { navbarHeaderModernDisabledDirectlyClass } from "#src/demos/modules/navb
 
 export interface NavbarHeaderModernButtonProps extends ComponentProps<"button">, NavbarHeaderModernButtonCvaProps {}
 
-/** Primary clickable button with variant styling and a click animation. */
 export const NavbarHeaderModernButton: Component<NavbarHeaderModernButtonProps> = (p) => {
   const rest = omit(p, "variant", "class", "type")
   return (

@@ -16,25 +16,22 @@ export interface FooterSimpleProps {
   description?: string
   columns: FooterSimpleColumn[]
   socialLinks?: FooterSimpleSocialLink[]
-  /** Extra block on the right of the link columns, e.g. a newsletter form. */
   aside?: JSXElement
   copyright: string
   legalLinks?: FooterSimpleLink[]
   backToTopLabel?: string
-  /** Focus ring and button color; defaults to blue. */
   accentColor?: string
   class?: string
 }
 
-/** Page footer: brand block, link columns, optional aside and a bottom bar with legal links. */
 export function FooterSimple(p: FooterSimpleProps) {
   return (
     <footer
       style={{ "--footer-simple-accent": p.accentColor ?? "#2563eb" }}
       class={classArr(
-        "w-full text-neutral-950 dark:text-neutral-50", // layout
-        "bg-neutral-50/90 dark:bg-[#202124]/90 backdrop-blur-xl", // background
-        "border-t border-neutral-200 dark:border-white/10", // border
+        "w-full text-neutral-950 dark:text-neutral-50",
+        "bg-neutral-50/90 dark:bg-[#202124]/90 backdrop-blur-xl",
+        "border-t border-neutral-200 dark:border-white/10",
         p.class,
       )}
     >
@@ -82,10 +79,10 @@ export function FooterSimple(p: FooterSimpleProps) {
             type={"button"}
             onClick={footerSimpleScrollToTop}
             class={classArr(
-              "flex items-center gap-1.5 self-start h-8 px-2 rounded-md cursor-pointer text-xs font-medium", // layout
-              "text-neutral-600 dark:text-neutral-400", // text
-              "hover:text-neutral-950 hover:bg-black/5 dark:hover:text-neutral-50 dark:hover:bg-white/10", // hover
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--footer-simple-accent)", // focus
+              "flex items-center gap-1.5 self-start h-8 px-2 rounded-md cursor-pointer text-xs font-medium",
+              "text-neutral-600 dark:text-neutral-400",
+              "hover:text-neutral-950 hover:bg-black/5 dark:hover:text-neutral-50 dark:hover:bg-white/10",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--footer-simple-accent)",
               !p.legalLinks?.length && "sm:ml-auto",
             )}
           >

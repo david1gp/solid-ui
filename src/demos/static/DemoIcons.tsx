@@ -92,7 +92,6 @@ function CatalogSection(p: { section: IconDemoSection; state: DemoIconsState }) 
   )
 }
 
-/** Collapsible panel; closed by default, opened by the user or an active search. */
 function Panel(p: {
   id: string
   title: string

@@ -2,11 +2,9 @@ import { cn } from "cn"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface SvgIconSidebarProps extends MayHaveClass {
-  /** Classes for the chevron only, e.g. `rotate-180` to point it right while the frame stays put. */
   chevronClass?: string
 }
 
-/** Sidebar collapse icon: rounded frame with left panel and left-pointing chevron. Transparent, uses currentColor. */
 export function SvgIconSidebar(p: SvgIconSidebarProps) {
   return (
     <svg

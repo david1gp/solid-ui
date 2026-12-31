@@ -15,7 +15,6 @@ const stars: [number, number, number][] = [
   [236, 120, 0.7],
 ]
 
-/** Space-themed CMS workspace illustration with the brand logo centred at the bottom. */
 export function RegisterCiArtwork(p: { label: string }) {
   return (
     <aside class="rc-art" aria-label={p.label}>
@@ -59,7 +58,6 @@ export function RegisterCiArtwork(p: { label: string }) {
         <circle cx="248" cy="58" r="22" fill="url(#rcOrbGlow)" />
         <circle cx="248" cy="58" r="7" fill="url(#rcOrbLarge)" />
 
-        {/* CMS editor window */}
         <g class="rc-art-cms">
           <rect
             x="62"
@@ -77,7 +75,6 @@ export function RegisterCiArtwork(p: { label: string }) {
           <rect x="198" y="126" width="48" height="10" rx="5" fill="#9fb6cf" fill-opacity="0.85" />
           <rect x="62" y="143" width="196" height="0.8" fill="#ffffff" fill-opacity="0.07" />
 
-          {/* sidebar */}
           <rect x="70" y="152" width="44" height="170" rx="5" fill="#ffffff" fill-opacity="0.03" />
           <rect x="76" y="160" width="32" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.3" />
           <rect x="76" y="172" width="26" height="4" rx="2" fill="#ffffff" fill-opacity="0.14" />
@@ -87,18 +84,15 @@ export function RegisterCiArtwork(p: { label: string }) {
           <rect x="76" y="206" width="24" height="4" rx="2" fill="#ffffff" fill-opacity="0.14" />
           <rect x="76" y="216" width="28" height="4" rx="2" fill="#ffffff" fill-opacity="0.14" />
 
-          {/* hero block */}
           <rect x="122" y="152" width="128" height="62" rx="6" fill="url(#rcHero)" />
           <path d="M130 206l22-22 14 13 10-9 20 18z" fill="#ffffff" fill-opacity="0.1" />
           <circle cx="232" cy="166" r="5" fill="#ffffff" fill-opacity="0.18" />
 
-          {/* text lines */}
           <rect x="122" y="222" width="92" height="6" rx="3" fill="#ffffff" fill-opacity="0.32" />
           <rect x="122" y="233" width="124" height="4" rx="2" fill="#ffffff" fill-opacity="0.12" />
           <rect x="122" y="241" width="110" height="4" rx="2" fill="#ffffff" fill-opacity="0.12" />
           <rect x="122" y="249" width="70" height="4" rx="2" fill="#ffffff" fill-opacity="0.12" />
 
-          {/* content cards */}
           <rect
             x="122"
             y="262"

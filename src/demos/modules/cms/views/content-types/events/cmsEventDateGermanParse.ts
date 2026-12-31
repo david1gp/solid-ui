@@ -1,4 +1,3 @@
-/** Parses German TT.MM.JJJJ (also T.M.JJJJ) into an ISO date, or undefined if it is not a real date. */
 export function cmsEventDateGermanParse(text: string) {
   const match = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(text.trim())
   if (!match) return undefined

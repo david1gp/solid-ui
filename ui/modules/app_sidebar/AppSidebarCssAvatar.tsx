@@ -1,4 +1,3 @@
-/** Decorative, size-adaptive CSS avatar. Set its size through class. Always uses the light palette, independent of the color scheme. */
 export function AppSidebarCssAvatar(p: { class?: string }) {
   return (
     <span

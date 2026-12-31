@@ -12,7 +12,6 @@ import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface TabsTopProps
   extends HasValueSignalString, HasGetOptions, MayHaveValueText, MayHaveChildren, MayHaveClass {
-  /** Optional icon path (e.g. an MDI icon) shown before the tab text. */
   valueIcon?: (value: string) => string | undefined
   valueAmount?: (value: string) => number | undefined
   valueChildren: (value: string) => JSXElement
@@ -20,15 +19,9 @@ export interface TabsTopProps
   disabled?: boolean
   texts?: TabsTopText
   trailing?: JSXElement
-  /** Classes for the selected tab; defaults to "bg-blue-500 text-white". */
   selectedClass?: string
 }
 
-/**
- * Tabs with the trigger row rendered above the panels.
- * https://www.radix-ui.com/primitives/docs/components/tabs
- * https://github.com/radix-ui/primitives/blob/main/packages/react/tabs/src/Tabs.tsx
- **/
 export function TabsTop(p: TabsTopProps) {
   const baseId = createUniqueId()
   return (
@@ -57,9 +50,8 @@ export function TabsTop(p: TabsTopProps) {
         }}
         class={classArr(
           "flex flex-wrap gap-2",
-          // "grid gap-2 rounded-md p-2",
-          "bg-white dark:bg-background", // bg
-          "border border-slate-200 dark:border-neutral-700", // border
+          "bg-white dark:bg-background",
+          "border border-slate-200 dark:border-neutral-700",
           p.class,
         )}
       >
@@ -123,7 +115,6 @@ interface TabOptionProps extends MayHaveClass {
 }
 
 function TabOption(p: TabOptionProps): JSXElement {
-  // console.log("TabOption", p.value, "value:", p.valueSignal.get())
   return (
     <button
       type="button"
@@ -136,11 +127,10 @@ function TabOption(p: TabOptionProps): JSXElement {
       data-disabled={p.disabled}
       disabled={p.disabled}
       class={classArr(
-        // "block",
         "cursor-pointer select-none",
         "rounded-sm",
         "px-3 py-2 text-center",
-        isSelected(p) ? (p.selectedClass ?? "bg-blue-500 text-white") : "hover:bg-slate-50 dark:hover:bg-neutral-900", // bg hover
+        isSelected(p) ? (p.selectedClass ?? "bg-blue-500 text-white") : "hover:bg-slate-50 dark:hover:bg-neutral-900",
         "flex items-center gap-2",
         p.class,
       )}
@@ -182,7 +172,6 @@ interface SetActiveTabProps extends HasValueSignalString {
 
 function setActiveTab(p: SetActiveTabProps) {
   const prev = p.valueSignal.get()
-  // console.log("setActiveTab", p.value, "prev:", prev)
   if (prev === p.value) return
   p.valueSignal.set(p.value)
 }

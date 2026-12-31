@@ -5,7 +5,6 @@ import { navbarHeaderModernButtonCva } from "#src/demos/modules/navbarHeaderMode
 import { navbarHeaderModernButtonIconCva } from "#src/demos/modules/navbarHeaderModern/buttons/navbarHeaderModernButtonIconCva.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 
-/** Shared styled button-anchor; base for both link variants. */
 function NavbarHeaderModernButtonAnchor(p: NavbarHeaderModernButtonAnchorProps) {
   const rest = omit(
     p,
@@ -23,11 +22,7 @@ function NavbarHeaderModernButtonAnchor(p: NavbarHeaderModernButtonAnchorProps) 
   return (
     <a
       class={[
-        navbarHeaderModernButtonCva(
-          p.variant,
-          "break-all", // line breaks for long links
-          typeof p.class === "string" ? p.class : undefined,
-        ),
+        navbarHeaderModernButtonCva(p.variant, "break-all", typeof p.class === "string" ? p.class : undefined),
         typeof p.class === "string" ? undefined : p.class,
       ]}
       target={p.newTab ? "_blank" : p.target}
@@ -48,10 +43,8 @@ function NavbarHeaderModernButtonAnchor(p: NavbarHeaderModernButtonAnchorProps) 
   )
 }
 
-/** Internal button link — typed `to`, client-side nav + preload. Needs a RouterProvider. */
 export const NavbarHeaderModernLinkButtonInternal = createLink(NavbarHeaderModernButtonAnchor)
 
-/** External button link — plain `<a>` for external/runtime URLs. */
 export function NavbarHeaderModernLinkButtonExternal(p: NavbarHeaderModernButtonAnchorProps & { href: string }) {
   return <NavbarHeaderModernButtonAnchor {...p} />
 }

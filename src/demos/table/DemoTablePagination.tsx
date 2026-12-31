@@ -135,7 +135,6 @@ function L(p: MayHaveChildren): JSXElement {
 }
 
 function B(p: MayHaveChildren): JSXElement {
-  // text-blue-500 dark:text-blue-800
   return <span class={"font-semibold "}>{p.children}</span>
 }
 

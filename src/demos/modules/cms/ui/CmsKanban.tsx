@@ -12,7 +12,6 @@ type Props<T> = {
   labels?: Partial<{ drag: string }>
 }
 
-/** Controlled board. onMove places an item before the supplied item, or at the end. */
 export function CmsKanban<T>(props: Props<T>) {
   let draggedId: string | undefined
   const drop = (event: DragEvent, columnId: string, beforeItemId?: string) => {

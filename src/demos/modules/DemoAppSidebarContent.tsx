@@ -11,12 +11,9 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import type { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
 
-/** Main area of the app sidebar demos: page placeholder or the settings pages; the look comes from the classes. */
 export function DemoAppSidebarContent(p: {
   state: ReturnType<typeof demoAppSidebarStateCreate>
-  /** Surface of the settings cards. */
   cardClass: string
-  /** Background of the sticky save bar. */
   saveBarClass?: string
   placeholderClass?: string
 }) {
@@ -94,7 +91,6 @@ export function DemoAppSidebarContent(p: {
           <div class={"flex flex-col gap-6 max-w-2xl"}>
             <form
               class={"flex flex-col gap-3"}
-              // Own German validation message instead of the browser's (English) native popup.
               novalidate
               onSubmit={(e) => {
                 e.preventDefault()
@@ -290,7 +286,6 @@ function SettingsCard(p: { class: string; children: JSXElement }) {
   return <div class={classArr("p-4 rounded-2xl border", p.class)}>{p.children}</div>
 }
 
-/** Save/discard actions for a settings form; sticky so they stay reachable on long forms. */
 function SaveBar(p: { class?: string; dirty: boolean; onDiscard: () => void }) {
   return (
     <div

@@ -2,32 +2,23 @@ import { cn } from "cn"
 import { type ToastVariant, toastVariant } from "#ui/interactive/toast/toastVariant.js"
 import { classArr } from "#ui/utils/classArr.js"
 
-const baseClasses = classArr(
-  "rounded-lg shadow-lg", // card shadows/padding
-  "p-4",
-)
+const baseClasses = classArr("rounded-lg shadow-lg", "p-4")
 
 const variantClasses = {
-  // filled grayscale
   filled: classArr(
-    "dark:text-neutral-100", // text
-    "bg-white dark:bg-background", // bg
-    "hover:bg-slate-50 dark:hover:bg-neutral-900", // bg hover
-    "border border-slate-200 dark:border-neutral-700", // border
+    "dark:text-neutral-100",
+    "bg-white dark:bg-background",
+    "hover:bg-slate-50 dark:hover:bg-neutral-900",
+    "border border-slate-200 dark:border-neutral-700",
   ),
-  subtle: classArr(
-    "text-slate-900 dark:text-neutral-100", // text
-    "bg-slate-100 hover:bg-slate-200 dark:bg-neutral-700", // bg
-  ),
+  subtle: classArr("text-slate-900 dark:text-neutral-100", "bg-slate-100 hover:bg-slate-200 dark:bg-neutral-700"),
   default: classArr(
-    "text-white dark:text-neutral-100", // text
-    "bg-slate-900 dark:bg-neutral-800", // bg
-    "hover:bg-slate-700 dark:hover:bg-neutral-700", // bg hover
-    "border border-transparent dark:border-neutral-700", // border, so the dark card stands out on a dark page
+    "text-white dark:text-neutral-100",
+    "bg-slate-900 dark:bg-neutral-800",
+    "hover:bg-slate-700 dark:hover:bg-neutral-700",
+    "border border-transparent dark:border-neutral-700",
   ),
-  // filled colors
   primary: "bg-indigo-500 text-white hover:bg-indigo-700 dark:bg-neutral-800 dark:border-neutral-700",
-  // filled colors status
   success: "bg-green-500 text-white border-green-500",
   error: "bg-red-600 text-white border-red-600 dark:border-red-600",
   info: "bg-sky-500 text-white border-sky-500",

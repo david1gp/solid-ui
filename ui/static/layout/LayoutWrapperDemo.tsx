@@ -9,7 +9,6 @@ import type { MayHaveTitle } from "#ui/utils/MayHaveTitle.js"
 
 export interface LayoutWrapperDemoProps extends MayHaveChildren, MayHaveTitle {}
 
-/** Demo layout wrapper with toaster and Tailwind indicator (hidden on the demo base path and `?shot` screenshot runs). */
 export function LayoutWrapperDemo(p: LayoutWrapperDemoProps) {
   createEffect(
     () => p.title,

@@ -2,15 +2,14 @@ import { Show } from "solid-js"
 import { classArr } from "#ui/utils/classArr.js"
 import { footerModernNewsletterStateCreate } from "./footerModernNewsletterStateCreate.js"
 
-/** Rounded newsletter field with an embedded subscribe button, solid surface in theme colors. */
 export function FooterModernNewsletterPill() {
   const state = footerModernNewsletterStateCreate()
   return (
     <form class={"mt-8 w-full max-w-md"} novalidate onSubmit={state.submit}>
       <div
         class={classArr(
-          "flex rounded-full border bg-background p-1.5 shadow-sm", // layout
-          "focus-within:ring-2 focus-within:ring-foreground/30", // focus
+          "flex rounded-full border bg-background p-1.5 shadow-sm",
+          "focus-within:ring-2 focus-within:ring-foreground/30",
           state.error() ? "border-red-500 dark:border-red-400" : "border-border",
         )}
       >

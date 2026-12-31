@@ -2,7 +2,6 @@ import type { JSX } from "@solidjs/web"
 import type { ResponsiveImageProps } from "#ui/media/ResponsiveImageProps.js"
 import { classArr } from "#ui/utils/classArr.js"
 
-/** The `<img>` attributes of a responsive image: intrinsic size, srcset/sizes, loading priority, decorative alt. */
 export function responsiveImageAttrsGet(p: ResponsiveImageProps): JSX.ImgHTMLAttributes<HTMLImageElement> {
   const anchor = p.anchor
   return {

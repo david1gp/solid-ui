@@ -5,7 +5,6 @@ import { Icon } from "#ui/static/icon/Icon.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import { footerSimpleNewsletterStateCreate } from "./footerSimpleNewsletterStateCreate.js"
 
-/** Compact newsletter sign-up with its own German validation message. */
 export function FooterSimpleNewsletter(p: { title: string; description: string }) {
   const state = footerSimpleNewsletterStateCreate()
   return (
@@ -32,9 +31,9 @@ export function FooterSimpleNewsletter(p: { title: string; description: string }
           aria-label={"Newsletter abonnieren"}
           title={"Abonnieren"}
           class={classArr(
-            "flex items-center justify-center gap-2 shrink-0 h-10 px-3 rounded-md cursor-pointer", // layout
-            "text-sm font-medium text-white bg-(--footer-simple-accent) hover:opacity-90", // color
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--footer-simple-accent)", // focus
+            "flex items-center justify-center gap-2 shrink-0 h-10 px-3 rounded-md cursor-pointer",
+            "text-sm font-medium text-white bg-(--footer-simple-accent) hover:opacity-90",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--footer-simple-accent)",
           )}
         >
           <Icon path={mdiSend} class={"size-4"} />

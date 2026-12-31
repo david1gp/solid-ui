@@ -44,7 +44,6 @@ const [items, setItems] = createSignal<CmsMediaItem[]>([
 ])
 const [folders, setFolders] = createSignal<string[]>([])
 
-/** Shared, in-memory demo library. Uploaded object URLs live until the item is removed or the page closes. */
 export const cmsMediaStore = {
   items,
   folders,

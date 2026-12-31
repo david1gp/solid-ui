@@ -1,7 +1,6 @@
 import { cmsDateIso } from "../../../ui/cmsDateIso.js"
 import type { CmsEventScheduleEntry } from "./CmsEventScheduleEntry.js"
 
-/** Suggestion for a newly added appointment: the day after `last`, same time. */
 export function cmsEventScheduleNext(
   last: Pick<CmsEventScheduleEntry, "date" | "time"> | undefined,
 ): CmsEventScheduleEntry {

@@ -15,18 +15,10 @@ interface CheckboxProps extends MayHaveClass, MayHaveChildren, MayHaveDisabled, 
   onChange: (checked: boolean) => void
 }
 
-/** Accessible labeled checkbox driven by a controlled `checked`/`onChange` pair. */
 export function Checkbox(p: CheckboxProps) {
   const rest = omit(p, "id", "checked", "onChange", "disabled", "class", "children")
   return (
-    <label
-      class={cn(
-        "flex items-start gap-1", // layout
-        "cursor-pointer", // interaction
-        p.disabled && classesDisabledDirectly, // disabled state
-        p.class,
-      )}
-    >
+    <label class={cn("flex items-start gap-1", "cursor-pointer", p.disabled && classesDisabledDirectly, p.class)}>
       <input
         id={p.id}
         type="checkbox"

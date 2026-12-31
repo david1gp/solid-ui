@@ -97,9 +97,7 @@ export function siteSettingsBrandingStateCreate() {
           if (blob.size < 300 * 1024) fileRead(field, blob)
           else imageSet(field, URL.createObjectURL(blob))
         }
-      } catch {
-        /* The selected media may have been removed. */
-      }
+      } catch {}
     },
     presetApply: (index: number) => {
       const preset = siteSettingsThemePresets[index]

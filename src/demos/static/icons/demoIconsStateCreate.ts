@@ -10,7 +10,6 @@ import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
 const queryParam = "q"
 
-/** View state for the icons demo: URL-persisted search, filtered catalog and copy-import handler. */
 export function demoIconsStateCreate() {
   const initial =
     typeof window === "undefined" ? "" : (new URL(window.location.href).searchParams.get(queryParam) ?? "")
@@ -39,7 +38,6 @@ export function demoIconsStateCreate() {
   }
   onCleanup(cancelPending)
 
-  // The sticky search bar sits below the (also sticky) site header; track its height.
   const stickyTop = createSignalObject(0)
   onSettled(() => {
     const header = document.querySelector("header.sticky")
@@ -68,7 +66,6 @@ export function demoIconsStateCreate() {
     )
   }
 
-  // Collapsible panels start closed; a search opens every panel that has matches.
   const openIds = createSignalObject<string[]>([])
   const isOpen = (id: string) => isSearching() || openIds.get().includes(id)
   const panelToggled = (id: string, open: boolean) => {

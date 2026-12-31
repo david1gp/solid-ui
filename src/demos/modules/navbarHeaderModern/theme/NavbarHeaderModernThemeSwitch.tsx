@@ -6,11 +6,9 @@ import { classArr } from "#ui/utils/classArr.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface NavbarHeaderModernThemeSwitchProps extends MayHaveClass {
-  /** Accessible name; the switch is "on" in dark mode. */
   label?: string
 }
 
-/** Sun/moon toggle switch between light and dark mode. */
 export function NavbarHeaderModernThemeSwitch(p: NavbarHeaderModernThemeSwitchProps) {
   const state = navbarHeaderModernThemeSwitchStateCreate()
   return (
@@ -22,9 +20,9 @@ export function NavbarHeaderModernThemeSwitch(p: NavbarHeaderModernThemeSwitchPr
       title={p.label ?? "Dark mode"}
       onClick={state.toggle}
       class={classArr(
-        "relative inline-flex h-7 w-13 shrink-0 cursor-pointer items-center rounded-full p-0.5", // layout
-        "border border-border bg-muted transition-colors", // track
-        "focus-visible:outline-2 focus-visible:outline-offset-2", // focus
+        "relative inline-flex h-7 w-13 shrink-0 cursor-pointer items-center rounded-full p-0.5",
+        "border border-border bg-muted transition-colors",
+        "focus-visible:outline-2 focus-visible:outline-offset-2",
         p.class,
       )}
     >
@@ -33,8 +31,8 @@ export function NavbarHeaderModernThemeSwitch(p: NavbarHeaderModernThemeSwitchPr
       <span
         aria-hidden={"true"}
         class={classArr(
-          "relative flex size-6 items-center justify-center rounded-full shadow-sm", // thumb
-          "bg-white text-amber-500 dark:bg-neutral-800 dark:text-sky-200", // colors
+          "relative flex size-6 items-center justify-center rounded-full shadow-sm",
+          "bg-white text-amber-500 dark:bg-neutral-800 dark:text-sky-200",
           "transition-[translate,opacity] duration-200 motion-reduce:transition-none",
           state.isDark() && "translate-x-5.5",
           !state.ready() && "opacity-0",

@@ -13,24 +13,17 @@ export interface CmsSettingsPanelProps {
   userInitials?: string
   userImageUrl?: string
   userAvatar?: JSXElement
-  /** Profile cover content, e.g. <CmsSidebarCssBanner />; takes precedence over bannerImageUrl. */
   banner?: JSXElement
   bannerImageUrl?: string
   editProfileLabel?: string
   onEditProfile?: () => void
-  /** Same section shape as the user menu; options with `preview` render as window mockup tiles. */
   sections?: CmsSidebarUserMenuSection[]
   logoutLabel?: string
   onLogout?: () => void
-  /** Where the logout button goes: inside the profile header (default) or as a full-width card at the bottom. */
   logoutPlacement?: "header" | "bottom"
   class?: string
 }
 
-/**
- * Settings page body: the user menu options laid out as grouped cards with selectable tiles.
- * Purely presentational: tiles are selectable, but only do something if the caller passes onClick.
- */
 export function CmsSettingsPanel(p: CmsSettingsPanelProps) {
   const hasProfile = () => !!(p.name || p.email || p.userAvatar || p.userImageUrl || p.userInitials)
   const logoutInHeader = () => hasProfile() && p.logoutPlacement !== "bottom"
@@ -70,8 +63,8 @@ export function CmsSettingsPanel(p: CmsSettingsPanelProps) {
             type={"button"}
             onClick={() => p.onLogout?.()}
             class={classArr(
-              "flex items-center gap-3 w-full h-11 px-3 rounded-xl cursor-pointer text-sm font-medium", // layout
-              "text-red-600 dark:text-red-400 hover:bg-black/5 dark:hover:bg-white/10", // color
+              "flex items-center gap-3 w-full h-11 px-3 rounded-xl cursor-pointer text-sm font-medium",
+              "text-red-600 dark:text-red-400 hover:bg-black/5 dark:hover:bg-white/10",
             )}
           >
             <Icon path={mdiLogout} class={"size-5"} />
@@ -97,7 +90,6 @@ function Card(p: { class?: string; compact?: boolean; children: JSXElement }) {
   )
 }
 
-/** Tile row with local selection that also follows external selection changes. */
 function TileSection(p: { section: CmsSidebarUserMenuSection }) {
   const selectedFromOptions = () => p.section.options.findIndex((o) => o.selected)
   const [selected, setSelected] = createSignal(untrack(selectedFromOptions))
@@ -109,9 +101,7 @@ function TileSection(p: { section: CmsSidebarUserMenuSection }) {
     setSelected(i)
     o.onClick?.()
   }
-  // Sections whose options all carry a color render as a row of round swatches below the label.
   const isSwatches = () => p.section.options.length > 0 && p.section.options.every((o) => o.color)
-  // Window mockup tiles; all other sections render as a compact segmented control.
   const isPreviews = () => p.section.options.some((o) => o.preview)
   return (
     <div class={"flex flex-col gap-3"}>
@@ -139,7 +129,6 @@ function TileSection(p: { section: CmsSidebarUserMenuSection }) {
         </div>
       </Show>
       <Show when={!isSwatches() && !isPreviews()}>
-        {/* Container query: in narrow drawers the segments stack icon over label instead of truncating. */}
         <div class={"@container grid grid-flow-col auto-cols-fr gap-1 p-1 rounded-xl bg-black/5 dark:bg-white/5"}>
           <For each={p.section.options}>
             {(o, i) => <Segment option={o} selected={selected() === i()} onClick={() => select(o, i())} />}
@@ -150,7 +139,6 @@ function TileSection(p: { section: CmsSidebarUserMenuSection }) {
   )
 }
 
-/** Header row that shows the current choice and expands into a list of all choices. */
 function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
   const selectedFromOptions = () => p.section.options.findIndex((o) => o.selected)
   const [selected, setSelected] = createSignal(untrack(selectedFromOptions))
@@ -171,9 +159,8 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
         aria-expanded={open() ? "true" : "false"}
         onClick={() => setOpen(!open())}
         class={classArr(
-          // -my-2.5 cancels the h-10 hit area's extra height so the section gap matches the others.
-          "flex items-center gap-3 -mx-2 -my-2.5 px-2 h-10 rounded-xl cursor-pointer text-sm font-medium text-left", // layout
-          "hover:bg-black/5 dark:hover:bg-white/5", // hover
+          "flex items-center gap-3 -mx-2 -my-2.5 px-2 h-10 rounded-xl cursor-pointer text-sm font-medium text-left",
+          "hover:bg-black/5 dark:hover:bg-white/5",
         )}
       >
         <Show when={sectionIcon()}>
@@ -196,8 +183,8 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
         aria-hidden={open() ? "false" : "true"}
         inert={!open()}
         class={classArr(
-          "grid grid-rows-[1fr] mt-2.5 opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0 aria-hidden:-mt-2", // layout
-          "transition-[grid-template-rows,opacity,margin] duration-200 motion-reduce:transition-none", // animation
+          "grid grid-rows-[1fr] mt-2.5 opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0 aria-hidden:-mt-2",
+          "transition-[grid-template-rows,opacity,margin] duration-200 motion-reduce:transition-none",
         )}
       >
         <div class={"min-h-0 overflow-hidden"}>
@@ -209,7 +196,7 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
                   aria-pressed={selected() === i() ? "true" : "false"}
                   onClick={() => select(o, i())}
                   class={classArr(
-                    "flex items-center gap-2 h-9 px-3 rounded-lg cursor-pointer text-sm text-left", // layout
+                    "flex items-center gap-2 h-9 px-3 rounded-lg cursor-pointer text-sm text-left",
                     selected() === i()
                       ? "font-semibold bg-white dark:bg-white/10 shadow-sm"
                       : "font-medium hover:bg-black/5 dark:hover:bg-white/5",
@@ -230,7 +217,6 @@ function DrawerSection(p: { section: CmsSidebarUserMenuSection }) {
   )
 }
 
-/** Round color swatch; the selected one gets an outline ring with a transparent gap and a check mark. */
 function Swatch(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick: () => void }) {
   return (
     <button
@@ -241,9 +227,8 @@ function Swatch(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClic
       onClick={() => p.onClick()}
       style={{ "background-color": p.option.color, "outline-color": p.option.color }}
       class={classArr(
-        "flex items-center justify-center size-8 rounded-full cursor-pointer text-white", // layout
-        "outline-solid outline-offset-2 transition-[outline-width] duration-150 motion-reduce:transition-none", // ring
-        // No opacity/filter on hover: it promotes a compositing layer and makes the surrounding text re-rasterize (visible jump).
+        "flex items-center justify-center size-8 rounded-full cursor-pointer text-white",
+        "outline-solid outline-offset-2 transition-[outline-width] duration-150 motion-reduce:transition-none",
         p.selected ? "outline-2" : "outline-0 hover:outline-2",
       )}
     >
@@ -254,7 +239,6 @@ function Swatch(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClic
   )
 }
 
-/** Window mockup tile with its label below; capped in height so the previews do not dominate the panel. */
 function Tile(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick: () => void }) {
   return (
     <button
@@ -265,8 +249,8 @@ function Tile(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick:
     >
       <span
         class={classArr(
-          "flex items-center justify-center w-full aspect-[4/3] max-h-28 rounded-xl p-1 transition-colors", // layout
-          "border-2", // frame
+          "flex items-center justify-center w-full aspect-[4/3] max-h-28 rounded-xl p-1 transition-colors",
+          "border-2",
           p.selected
             ? "border-neutral-900 bg-white dark:border-white/80 dark:bg-white/10 shadow-sm"
             : "border-transparent bg-white/60 dark:bg-white/5 group-hover:border-neutral-300 dark:group-hover:border-white/20",
@@ -285,7 +269,6 @@ function Tile(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick:
   )
 }
 
-/** One choice of a segmented control, e.g. font size "Aa Klein | Aa Normal | Aa Groß". */
 function Segment(p: { option: CmsSidebarUserMenuOption; selected: boolean; onClick: () => void }) {
   const icon = () => p.option.icon
   return (
@@ -294,7 +277,7 @@ function Segment(p: { option: CmsSidebarUserMenuOption; selected: boolean; onCli
       aria-pressed={p.selected ? "true" : "false"}
       onClick={() => p.onClick()}
       class={classArr(
-        "flex flex-col @xs:flex-row items-center justify-center gap-1 @xs:gap-2 min-w-0 py-1.5 @xs:py-0 @xs:h-9 px-1 @xs:px-2 rounded-lg cursor-pointer text-sm transition-colors", // layout
+        "flex flex-col @xs:flex-row items-center justify-center gap-1 @xs:gap-2 min-w-0 py-1.5 @xs:py-0 @xs:h-9 px-1 @xs:px-2 rounded-lg cursor-pointer text-sm transition-colors",
         p.selected
           ? "font-semibold bg-white text-neutral-950 shadow-sm dark:bg-white/15 dark:text-white"
           : "font-medium text-neutral-600 hover:bg-black/5 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/5 dark:hover:text-white",
@@ -316,7 +299,6 @@ function Segment(p: { option: CmsSidebarUserMenuOption; selected: boolean; onCli
   )
 }
 
-/** Miniature app window in the given color scheme; "system" shows light and dark side by side. */
 function WindowPreview(p: { variant: "light" | "dark" | "system" }) {
   return (
     <Switch>

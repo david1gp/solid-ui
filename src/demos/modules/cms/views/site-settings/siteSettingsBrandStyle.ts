@@ -38,7 +38,6 @@ export function siteSettingsBrandStyle(brand: SiteSettings["brand"], appMode: "l
     "--cms-glass-blur": `${theme.glassBlur}px`,
     "--cms-glass-opacity": String(theme.glassOpacity),
     "--cms-background-image": image,
-    // "plain" and "dots" follow the app theme background (light/dark); "dots" only adds the dot grid on top.
     "--cms-background-color":
       background.kind === "plain" || background.kind === "dots" ? "transparent" : background.color,
     "--cms-background-overlay": String(background.overlayOpacity),

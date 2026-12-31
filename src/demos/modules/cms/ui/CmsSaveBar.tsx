@@ -3,7 +3,6 @@ import { cmsLocale } from "../i18n/cmsLocale.js"
 
 const t = (de: string, en: string) => (cmsLocale.get() === "de" ? de : en)
 
-/** Save/discard actions for a settings form; sticky from md so they stay reachable, static on mobile so they never cover fields. */
 export function CmsSaveBar(p: { dirty: boolean; onDiscard: () => void }) {
   return (
     <div

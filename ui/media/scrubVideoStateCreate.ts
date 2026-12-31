@@ -7,7 +7,6 @@ import { scrubVideoEnabledGet } from "#ui/media/scrubVideoEnabledGet.js"
 import { scrubVideoTimeCompute } from "#ui/media/scrubVideoTimeCompute.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
-/** A seek closer than this to the current time is skipped. */
 const seekThreshold = 0.01
 
 export type ScrubVideoStateInput = {
@@ -21,11 +20,6 @@ export type ScrubVideoStateInput = {
   readonly loadMargin: () => string | undefined
 }
 
-/**
- * Scroll-scrubbed film: the video never plays; `currentTime` follows the progress (see `scrubVideoTimeCompute`).
- * Loading starts when the video approaches the viewport; seeks are throttled to one per animation frame and skipped
- * (the video is paused) while it is off screen. `ready` is true once the first frame can be shown.
- */
 export function scrubVideoStateCreate(input: ScrubVideoStateInput) {
   const ready = createSignalObject(false)
   const enabledDetected = createSignalObject(false)
@@ -111,7 +105,6 @@ export function scrubVideoStateCreate(input: ScrubVideoStateInput) {
   return {
     enabled: enabledDetected.get,
     ready: ready.get,
-    /** The attribute the consumer's fade CSS reads: ready and `visibleAt` agree. */
     visible: () => ready.get() && (input.visibleAt()?.(progress()) ?? true),
     videoRef(node: HTMLVideoElement) {
       element.set(node)

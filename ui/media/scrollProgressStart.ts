@@ -1,11 +1,6 @@
 import type { ScrollProgressOptions } from "#ui/media/ScrollProgressOptions.js"
 import { scrollProgressCompute } from "#ui/media/scrollProgressCompute.js"
 
-/**
- * Reports the element's scroll progress (0..1) to `onProgress`: once now, then whenever it changes, at most once per
- * animation frame. Measuring pauses while the element is far off screen (one last measure on leaving gives the
- * clamped 0 or 1). Returns the stop function.
- */
 export function scrollProgressStart(
   element: HTMLElement,
   onProgress: (progress: number) => void,

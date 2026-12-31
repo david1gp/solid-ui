@@ -1,6 +1,5 @@
 import type { FooterModernColumn } from "./FooterModernColumn.js"
 
-/** Placeholder link columns for the Footer-Modern demo. */
 export const footerModernDemoColumns: FooterModernColumn[] = [
   {
     title: "Bibliothek",

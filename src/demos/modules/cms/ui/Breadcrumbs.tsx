@@ -1,6 +1,5 @@
 import { For, Show } from "solid-js"
 
-/** Navigation trail; the final item identifies the current page. */
 export function Breadcrumbs(p: { items: { label: string; href?: string; onClick?: () => void }[]; label?: string }) {
   return (
     <nav aria-label={p.label ?? "Breadcrumb"}>

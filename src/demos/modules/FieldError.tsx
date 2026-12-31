@@ -1,6 +1,5 @@
 import { Show } from "solid-js"
 
-/** Inline validation message below a form field. */
 export function FieldError(p: { id: string; message?: string }) {
   return (
     <Show when={p.message}>

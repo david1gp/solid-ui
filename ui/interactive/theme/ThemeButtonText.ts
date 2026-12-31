@@ -9,7 +9,6 @@ export type ThemeButtonText = {
 }
 
 export const themeButtonTextDefault = {
-  // getters: translated when read, not when this module happens to load (before the app set its lookup)
   get light() {
     return ttt("Light")
   },

@@ -11,7 +11,6 @@ type Props<T> = {
   initialDate?: Date
 }
 
-/** A Monday-first month grid; events are grouped by their local calendar date. */
 export function CmsCalendar<T>(props: Props<T>) {
   const initial = props.initialDate ?? new Date()
   const [month, setMonth] = createSignal(new Date(initial.getFullYear(), initial.getMonth(), 1))

@@ -1,6 +1,5 @@
 import { Match, Switch } from "solid-js"
 
-/** Brand mark for a social sign-in provider. */
 export function RegisterCiSocialIcon(p: { provider: "Google" | "Apple" | "Microsoft" }) {
   return (
     <Switch>

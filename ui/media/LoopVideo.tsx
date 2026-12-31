@@ -1,10 +1,6 @@
 import type { LoopVideoProps } from "#ui/media/LoopVideoProps.js"
 import { loopVideoStateCreate } from "#ui/media/loopVideoStateCreate.js"
 
-/**
- * Muted background loop: loads on first view, plays only while on screen and the tab is shown, and is marked
- * `data-playing` only once it really plays (so a failed load never shows). Stays idle with reduced motion.
- */
 export function LoopVideo(p: LoopVideoProps) {
   const state = loopVideoStateCreate(() => p.src)
   return (

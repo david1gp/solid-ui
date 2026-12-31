@@ -1,4 +1,3 @@
-/** "Mia Fischer" → "MF", "jonas@firma.de" → "JO". */
 export function kalenderPersonInitials(person: string) {
   const words = person
     .split("@")[0]!

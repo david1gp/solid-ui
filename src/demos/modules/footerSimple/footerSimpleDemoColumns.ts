@@ -1,6 +1,5 @@
 import type { FooterSimpleColumn } from "./FooterSimpleColumn.js"
 
-/** Placeholder link columns for the Footer-Simple demo. */
 export const footerSimpleDemoColumns: FooterSimpleColumn[] = [
   {
     title: "Produkt",

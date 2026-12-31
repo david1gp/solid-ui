@@ -96,7 +96,6 @@ describe("parallaxDriftStart", () => {
     const far = { depth: -0.5, style: { transform: "" } }
     const section = elementFake({ top: 800, height: 400 }, [near, far])
     const stop = parallaxDriftStart(section)
-    // progress 0: near +80px (0.1 * 800), far -40px
     expect(near.style.transform).toBe("translate3d(0, 80px, 0)")
     expect(far.style.transform).toBe("translate3d(0, -40px, 0)")
 
@@ -121,7 +120,6 @@ describe("parallaxDriftStart", () => {
     section.state.rect = { top: -400, height: 400 }
     windowEmit("scroll")
     flushFrames()
-    // progress frame reports 1, smoothing then needs its own frames: still not at the end
     expect(near.style.transform).not.toBe("translate3d(0, -80px, 0)")
   })
 })

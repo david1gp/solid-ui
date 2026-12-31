@@ -1,4 +1,3 @@
-/** English validation message for a native form control, empty string when valid. */
 export function registerCiInputValidityMessageEnglish(el: HTMLInputElement): string {
   const v = el.validity
   if (v.valid) return ""

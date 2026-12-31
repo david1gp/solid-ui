@@ -7,39 +7,19 @@ export interface SidebarIndicatorRect {
   height: number
 }
 
-/** Reactive view of the sliding active indicator. */
 export interface SidebarIndicator {
-  /** Pass as ref of the entries container (the scrolling nav). */
   containerRef: (container: HTMLElement) => void
-  /** True once positioned on a visible entry; gates the transparent-entry styles. */
   ready: Accessor<boolean>
-  /** Inline style of the indicator element. */
   style: () => {
     transform: string
     width: string
     height: string
     opacity: number
     transition?: string
-    // Kebab-case: Solid's object-form style binding passes keys to setProperty as-is.
     "clip-path"?: string
   }
 }
 
-/**
- * Positions one absolutely-placed indicator behind the active `[data-nav-entry]`
- * inside its container. The position is the entry's rect relative to the container
- * plus its scroll offset, so the indicator scrolls with the content. Re-measures on
- * active changes (MutationObserver), container/entry resizes (ResizeObserver, e.g. the
- * collapsed toggle), window resize and scroll events (capture phase, so nested group
- * lists are followed instantly without transition). While no active entry is visible
- * (group collapsed, filtered out) the indicator hides without moving.
- *
- * Entries inside a scrollable group list (`[data-scroll-list]`) are clipped to the
- * list's visible rect via `clip-path`, so the indicator never overlaps the fixed
- * group header or add row; when the entry is fully scrolled out the indicator hides.
- * On active changes the list scrolls the entry into view (`nearest`, smooth unless
- * reduced motion) without moving the page or main content.
- */
 export function appSidebarIndicatorCreate(): SidebarIndicator {
   const [rect, setRect] = createSignal<SidebarIndicatorRect>({ x: 0, y: 0, width: 0, height: 0 })
   const [visible, setVisible] = createSignal(false)
@@ -51,7 +31,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
   let mutations: MutationObserver | undefined
   let sizes: ResizeObserver | undefined
   let observedEntry: Element | undefined
-  /** Last known size per observed entry; the initial observe notification carries no change. */
   const entrySizes = new Map<Element, string>()
   let enableTimer: ReturnType<typeof setTimeout> | undefined
   let raf = 0
@@ -62,9 +41,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-  // The rail tile (data-active) precedes its entries in DOM order, so the first match
-  // is not always the visible one (e.g. expanded mode with the active entry inside an
-  // open drawer: the rail tile is hidden). Return the first visible candidate.
   const activeEntry = (): HTMLElement | null => {
     if (!container) return null
     const candidates = container.querySelectorAll<HTMLElement>(
@@ -78,7 +54,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
 
   function entryVisible(entry: HTMLElement | null): entry is HTMLElement {
     if (!entry?.isConnected) return false
-    // Collapsible wrappers hide content via aria-hidden while keeping layout for the height animation.
     if (entry.closest("[aria-hidden='true']")) return false
     if (entry.offsetParent === null) return false
     const box = entry.getBoundingClientRect()
@@ -97,8 +72,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
       entrySizes.delete(observedEntry)
     }
     observedEntry = entry
-    // Seed the size so the initial observe notification (no change yet) is ignored
-    // instead of cancelling a running glide via placeInstant.
     entrySizes.set(entry, entrySizeKey(entry))
     sizes.observe(entry)
   }
@@ -107,7 +80,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
     if (!container) return
     const entry = activeEntry()
     if (!entryVisible(entry)) {
-      // Keep the last rect: no movement while hidden.
       setVisible(false)
       lastEntry = null
       return
@@ -126,12 +98,10 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
     lastEntry = entry
     observeEntry(entry)
     setVisible(true)
-    // First positioning never animates: glide only once a previous position exists.
     setAnimated(animate && ready() && !reducedMotion())
     setReady(true)
   }
 
-  /** Clip the indicator to the visible rect of the entry's inner scroll list, if any. */
   function clipToList(entry: HTMLElement, next: SidebarIndicatorRect, box: DOMRect) {
     let clipper: HTMLElement | undefined
     let parent = entry.parentElement
@@ -148,7 +118,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
       return
     }
     const list = clipper.getBoundingClientRect()
-    // List padding box expressed in container content coords (same frame as the rect).
     const left = list.left + clipper.clientLeft - box.left - container.clientLeft + container.scrollLeft
     const top = list.top + clipper.clientTop - box.top - container.clientTop + container.scrollTop
     const right = left + clipper.clientWidth
@@ -171,7 +140,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
     setClip(value)
   }
 
-  /** Reveal the entry inside its group list only; never scrolls the page or main content. */
   function scrollEntryIntoList(entry: HTMLElement) {
     const list = entry.closest("[data-scroll-list]")
     if (!(list instanceof HTMLElement)) return
@@ -188,7 +156,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
     place(false)
     if (typeof window === "undefined") return
     clearTimeout(enableTimer)
-    // ResizeObserver fires until the collapse/width animation settles; re-enable after.
     enableTimer = setTimeout(() => setAnimated(!reducedMotion() && ready()), 120)
   }
 
@@ -201,8 +168,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
       mutations = new MutationObserver(() => place(true))
       mutations.observe(container, {
         attributes: true,
-        // data-scroll-fallback: the fallback helper's mode switch repositions
-        // every entry, so the indicator re-places instead of floating stale.
         attributeFilter: ["aria-current", "data-active", "aria-hidden", "class", "data-scroll-fallback"],
         childList: true,
         subtree: true,
@@ -215,7 +180,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
             placeInstant()
             return
           }
-          // Entry records: ignore the initial observe notification (seeded size, no change).
           const key = entrySizeKey(record.target)
           if (entrySizes.get(record.target) === key) continue
           entrySizes.set(record.target, key)
@@ -227,8 +191,6 @@ export function appSidebarIndicatorCreate(): SidebarIndicator {
     }
     if (typeof window !== "undefined") {
       window.addEventListener("resize", placeInstant)
-      // Scroll events do not bubble: capture phase also catches nested group lists,
-      // so the indicator follows them instantly instead of gliding behind.
       container?.addEventListener("scroll", placeInstant, true)
     }
     place(false)

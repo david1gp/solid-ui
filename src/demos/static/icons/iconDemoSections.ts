@@ -63,7 +63,6 @@ import { SvgIconWhatsApp } from "#ui/static/icon/IconWhatsApp.jsx"
 import { SvgIconX } from "#ui/static/icon/IconX.jsx"
 import { SvgIconYouTube } from "#ui/static/icon/IconYouTube.jsx"
 
-/** Icon catalog shown on the icons demo page; every icon appears exactly once. */
 export const iconDemoSections: IconDemoSection[] = [
   {
     id: "ui-icons",

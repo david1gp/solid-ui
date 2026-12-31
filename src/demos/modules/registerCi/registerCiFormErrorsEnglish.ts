@@ -1,6 +1,5 @@
 import { registerCiInputValidityMessageEnglish } from "./registerCiInputValidityMessageEnglish.js"
 
-/** Collects English validation messages keyed by input name and focuses the first invalid input. */
 export function registerCiFormErrorsEnglish(form: HTMLFormElement): Record<string, string> {
   const errors: Record<string, string> = {}
   let first: HTMLInputElement | undefined

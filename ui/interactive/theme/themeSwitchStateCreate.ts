@@ -3,10 +3,8 @@ import { themeInit, themeSet, themeSignal } from "#ui/interactive/theme/themeSig
 import { themeVariant } from "#ui/interactive/theme/themeVariant.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
-/** Resolved light/dark state (System follows the OS) and a toggle that stores an explicit theme. */
 export function themeSwitchStateCreate() {
   const osDark = createSignalObject(false)
-  // SSR can't know the stored theme; render the thumb only once it is resolved to avoid a jump.
   const ready = createSignalObject(false)
   onSettled(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)")

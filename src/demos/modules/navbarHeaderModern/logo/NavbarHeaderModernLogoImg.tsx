@@ -12,7 +12,6 @@ export interface NavbarHeaderModernLogoImgProps extends MayHaveClass {
   height?: string | number
 }
 
-/** Lazy-loaded image with optional zoom and dark-mode invert. */
 export function NavbarHeaderModernLogoImg(p: NavbarHeaderModernLogoImgProps) {
   return (
     <img

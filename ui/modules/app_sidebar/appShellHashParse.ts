@@ -1,6 +1,5 @@
 import type { AppSidebarNavGroup } from "#ui/modules/app_sidebar/AppSidebarNavGroup.js"
 
-/** Resolve both area-qualified routes and the original single-segment routes. */
 export function appShellHashParse(
   hash: string,
   groups: AppSidebarNavGroup[],

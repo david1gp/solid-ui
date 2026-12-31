@@ -10,7 +10,6 @@ import { toastDismiss } from "#ui/interactive/toast/toastDismiss.js"
 import { toastIconCva } from "#ui/interactive/toast/toastIconCva.js"
 import { Icon } from "#ui/static/icon/Icon.jsx"
 
-/** Dismissible toast notification with icon and message. */
 export function Toast(p: ToastPropsInternal) {
   const texts = () => p.texts ?? { close: ttt("Close Toast") }
 

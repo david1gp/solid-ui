@@ -2,7 +2,6 @@ import { For } from "solid-js"
 import type { FooterSimpleColumn } from "./FooterSimpleColumn.js"
 import { footerSimpleLinkClass } from "./footerSimpleLinkClass.js"
 
-/** One titled column of footer links. */
 export function FooterSimpleLinkColumn(p: { column: FooterSimpleColumn }) {
   return (
     <nav aria-label={p.column.title} class={"flex flex-col gap-2"}>

@@ -12,14 +12,6 @@ import { appShellStateCreate } from "#ui/modules/app_sidebar/appShellStateCreate
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import type { SignalObject } from "#ui/utils/createSignalObject.js"
 
-/**
- * Application shell around AppSidebar: hash routing, persisted rail, mobile header, drawer and bottom tab bar. Example:
- * `<AppShell logo={<Logo />} brand="Atlas" groups={groups()} active={active()}
- *   onChange={setActive} bottomNav={["projects"]} settingsOpen={settingsOpen}
- *   sidebarProps={{ accentColor: "#2563eb" }} routing="hash" persistKey="sidebar">
- *   <Page />
- * </AppShell>`
- */
 export function AppShell(p: {
   settingsOpen?: SignalObject<boolean>
   persistKey?: string
@@ -140,7 +132,6 @@ export function AppShell(p: {
         class={p.areas && p.areas.length >= 2 ? "app-shell-mobile-tabs app-shell-area-tabs" : "app-shell-mobile-tabs"}
         aria-label={p.labels?.navigation ?? ttt("Navigation")}
       >
-        {/* Found by id, not listed by object: recomputed items keep the buttons, and with them the keyboard focus. */}
         <For each={p.bottomNav.slice(0, 4)}>
           {(id) => (
             <Show when={p.groups.flatMap((group) => group.items).find((item) => (item.id ?? item.label) === id)}>

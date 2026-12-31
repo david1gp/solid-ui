@@ -8,7 +8,6 @@ export interface ResourceListSearchProps extends ComponentProps<"input"> {
   optionDisplayText?: (option: string) => string
 }
 
-/** Text input with autocomplete suggestions from a datalist. */
 export function InputDatalist(p: ResourceListSearchProps) {
   const rest = omit(p, "id", "class", "type", "list")
   const fallbackId = createUniqueId()

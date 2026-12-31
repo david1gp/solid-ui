@@ -7,7 +7,6 @@ import "./registerCi/DemoRegisterCi.css"
 
 const providers = ["Google", "Apple", "Microsoft"] as const
 
-/** Dark split-screen sign-in / sign-up page with CMS artwork (independent from DemoRegisterLogin). */
 export function DemoRegisterCi() {
   const state = registerCiStateCreate()
   return (

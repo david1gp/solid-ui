@@ -1,7 +1,6 @@
 import { cn } from "cn"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
-// artwork: Simple Icons, CC0 (https://simpleicons.org/)
 export function SvgIconSepa(p: MayHaveClass) {
   return (
     <svg viewBox="0 8 24 8" fill="#005DA1" aria-hidden="true" class={cn("w-10 h-6", p.class)}>

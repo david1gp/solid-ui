@@ -1,7 +1,6 @@
 import type { JSX } from "@solidjs/web"
 import { CorvuDialog } from "#ui/interactive/dialog/CorvuDialog.jsx"
 
-/** Controlled right-hand drawer. Open it with an external button. */
 export function Drawer(p: {
   title: string
   description?: string

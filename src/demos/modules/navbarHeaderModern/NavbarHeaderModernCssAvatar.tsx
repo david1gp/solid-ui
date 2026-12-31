@@ -1,4 +1,3 @@
-/** Decorative, size-adaptive CSS avatar. Set its size through class. Always uses the light palette, independent of the color scheme. */
 export function NavbarHeaderModernCssAvatar(p: { class?: string }) {
   return (
     <span

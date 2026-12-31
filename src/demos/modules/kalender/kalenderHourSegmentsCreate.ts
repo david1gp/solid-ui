@@ -1,7 +1,6 @@
 import type { KalenderTask } from "./KalenderTask.js"
 import { kalenderTimeMinutes } from "./kalenderTimeMinutes.js"
 
-/** Build hour-sized rows, folding consecutive empty hours across all visible days. */
 export function kalenderHourSegmentsCreate(tasks: KalenderTask[], nowHour?: number) {
   const timed = tasks
     .filter((task) => !task.allDay)

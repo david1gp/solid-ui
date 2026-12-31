@@ -4,7 +4,6 @@ import { classesInputSurface } from "#ui/input/input/classesInputSurface.js"
 import { CorvuPopover } from "#ui/interactive/popover/CorvuPopover.jsx"
 import { cmsDatePickerStateCreate } from "./cmsDatePickerStateCreate.js"
 
-/** Calendar button with a German, Monday-first month grid; `value` and `onSelect` use ISO YYYY-MM-DD. */
 export function CmsDatePicker(props: { value: string; onSelect: (iso: string) => void; label?: string }) {
   const state = cmsDatePickerStateCreate(
     () => props.value,

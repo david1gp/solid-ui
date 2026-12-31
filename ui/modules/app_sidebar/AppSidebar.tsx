@@ -40,77 +40,52 @@ import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 import "./AppSidebar.css"
 
 export interface AppSidebarProps extends MayHaveClass {
-  /** true = icon-only rail. */
   collapsed: SignalObject<boolean>
   logo: JSXElement
   brand: JSXElement
   groups: AppSidebarNavGroup[]
-  /** Switchable app areas (e.g. customer/admin); shown as segments, a dropdown or a rail flyout from two areas on. */
   areas?: { id: string; label: string; icon: string }[]
   activeArea?: string
   onAreaChange?: (id: string) => void
-  /** Rendered inside the mobile drawer: the area switcher always uses segments. */
   mobile?: boolean
   userName?: string
   userInitials?: string
   userAvatar?: JSXElement
   userImageUrl?: string
   onUserClick?: () => void
-  /** Popover body opened by clicking the user footer, e.g. <AppSidebarUserMenu />. */
   userMenu?: JSXElement
-  /** CSS color of the active item's accent bar; defaults to blue. */
   accentColor?: string
-  /** Show a search field below the header that filters groups and entries; defaults to true. */
   searchable?: boolean
-  /** Placeholder of the search field; defaults to "Search". */
   searchPlaceholder?: string
-  /** Dashed "+ New category" row after the last group (a "+" tile in the icon rail). */
   addGroup?: { label?: string; onAdd: () => void }
-  /**
-   * Extra class for every menu, flyout and dropdown the sidebar portals out of itself. Use it to restyle
-   * them together with the sidebar, e.g. for a themed look scoped by a class around the AppShell.
-   */
   popoverClass?: string
 }
 
 const groupKey = (group: AppSidebarNavGroup) => group.id ?? group.label
 
-/** Surface of the sidebar's menus and flyouts. */
 const menuSurfaceClass =
   "app-sidebar-popover rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]"
 
-/** Popovers are portaled out of the aside: they need the accent variable and the themed class themselves. */
 const accentStyle = (accentColor: string | undefined) =>
   accentColor ? { "--app-sidebar-accent": accentColor } : undefined
 
-// The context is its own provider component; JSX needs a capitalized name for it.
 const PopoverStyling = appSidebarPopoverContext
 
-/** Class and accent style for a portaled popover, from the enclosing AppSidebar. */
 function popoverStyling() {
   const context = useContext(appSidebarPopoverContext)
   return { class: context.popoverClass, style: () => accentStyle(context.accentColor()) }
 }
 
-// Shared timing so width, fades and height collapses move as one.
 const motion = "duration-500 ease-in-out motion-reduce:transition-none"
 
-/**
- * App navigation sidebar with brand, grouped entries and user footer; collapses to an icon rail.
- * Everything stays mounted while toggling: the width animates, icons keep a fixed position
- * (centered in the 48px rail) and labels fade out / get clipped instead of popping.
- */
 export function AppSidebar(p: AppSidebarProps) {
   const isOpen = () => !p.collapsed.get()
   const menu = createFlyoutState()
   const indicator = appSidebarIndicatorCreate()
-  // Explicit list-scroll vs nav-scroll mode; the rail always scrolls as a whole.
   const scrollFallback = appSidebarScrollFallbackCreate({ enabled: isOpen })
   const [accountTrigger, setAccountTrigger] = createSignal<HTMLElement>()
-  // Drawer state keyed by group label, so it survives `groups` being re-created on every update.
   const [drawerState, setDrawerState] = createSignal<Record<string, boolean>>({})
   const [searchQuery, setSearchQuery] = createSignal("")
-  // The filter only applies while the field is visible, so the icon rail always shows everything.
   const activeQuery = () => (isOpen() && p.searchable !== false ? searchQuery().trim() : "")
   const isSearching = () => activeQuery() !== ""
   const groups = () => appSidebarFilterGroups(p.groups, activeQuery())
@@ -119,7 +94,6 @@ export function AppSidebar(p: AppSidebarProps) {
     p.collapsed.set(false)
     queueMicrotask(() => searchInput?.focus())
   }
-  // ⌘K / Ctrl+K jumps to the search field, expanding the rail if needed.
   onSettled(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (p.searchable === false || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return
@@ -129,22 +103,18 @@ export function AppSidebar(p: AppSidebarProps) {
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
   })
-  // Resolve once so the menu keeps its state (e.g. selections) across close/reopen.
   const userMenu = children(() => p.userMenu)
   const fade = () => classArr("transition-opacity", motion, isOpen() ? "opacity-100" : "opacity-0")
   return (
-    <PopoverStyling
-      // Accessors, not getters: the provider reads its value untracked.
-      value={{ popoverClass: () => p.popoverClass, accentColor: () => p.accentColor }}
-    >
+    <PopoverStyling value={{ popoverClass: () => p.popoverClass, accentColor: () => p.accentColor }}>
       <aside
         style={accentStyle(p.accentColor)}
         data-collapsed={isOpen() ? undefined : ""}
         class={classArr(
-          "app-sidebar flex flex-col shrink-0 h-full overflow-hidden", // layout
-          "bg-neutral-50 dark:bg-[#202124]", // background
-          "border-r border-neutral-200 dark:border-white/10", // border
-          "transition-[width]", // animation
+          "app-sidebar flex flex-col shrink-0 h-full overflow-hidden",
+          "bg-neutral-50 dark:bg-[#202124]",
+          "border-r border-neutral-200 dark:border-white/10",
+          "transition-[width]",
           motion,
           isOpen() ? "w-56" : "w-12",
           p.class,
@@ -166,9 +136,9 @@ export function AppSidebar(p: AppSidebarProps) {
             aria-label={isOpen() ? ttt("Close sidebar") : ttt("Open sidebar")}
             aria-expanded={isOpen() ? "true" : "false"}
             class={classArr(
-              "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer", // layout
-              "text-neutral-950 dark:text-neutral-50", // text, matches nav entries
-              "hover:bg-black/5 dark:hover:bg-white/10", // hover
+              "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer",
+              "text-neutral-950 dark:text-neutral-50",
+              "hover:bg-black/5 dark:hover:bg-white/10",
             )}
           >
             <SvgIconSidebar
@@ -222,7 +192,6 @@ export function AppSidebar(p: AppSidebarProps) {
           data-indicator-ready={indicator.ready() ? "" : undefined}
           class={classArr(
             "app-sidebar-entries relative flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2",
-            // A classic scrollbar would eat into the 48px icon rail and cover the icons; the rail still scrolls.
             !isOpen() && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           )}
         >
@@ -235,10 +204,7 @@ export function AppSidebar(p: AppSidebarProps) {
               const drawerOpen = () =>
                 isSearching() || (drawerState()[groupKey(group())] ?? group().defaultOpen ?? false)
               const setDrawerOpen = (open: boolean) => setDrawerState((s) => ({ ...s, [groupKey(group())]: open }))
-              // The rail mirrors the drawer: a closed drawer collapses to one group icon with a flyout.
               const itemsVisible = () => !group().collapsible || drawerOpen()
-              // Do not build entries and their popovers behind a drawer that has never opened.
-              // Keep them after the first reveal so the height transition can still play on close.
               const [itemsMounted, setItemsMounted] = createSignal(untrack(itemsVisible))
               createEffect(itemsVisible, (visible) => {
                 if (visible) setItemsMounted(true)
@@ -246,17 +212,12 @@ export function AppSidebar(p: AppSidebarProps) {
               const railGroupVisible = () => !isOpen() && !!group().collapsible && !drawerOpen()
               const labelClass =
                 "app-sidebar-group-label px-2 pb-1 text-xs font-semibold text-muted-foreground whitespace-nowrap"
-              // A scrollable group stretches in expanded mode: fixed header, scrolling item
-              // list, fixed add row. Collapsed drawers and the icon rail render as normal groups.
               const scrollableActive = () => isOpen() && !!group().scrollable
               const listFade = appSidebarScrollFadeCreate()
               return (
                 <Collapsible
                   open={isOpen() || group().items.length > 0 || !!group().addItem}
                   class={
-                    // The floor (as min-height) only applies to open groups that show items; the
-                    // fallback helper writes the measured value back. min-h-0: the group is a nav
-                    // flex item and must shrink to its share.
                     scrollableActive() && itemsVisible() && group().items.length > 0
                       ? "app-sidebar-scroll-group min-h-0 flex-1"
                       : "shrink-0"
@@ -271,8 +232,6 @@ export function AppSidebar(p: AppSidebarProps) {
                     }
                   >
                     <Show when={group().separator}>
-                      {/* Centered: 16px above (previous group's pb-4) and below (mb-3.5 + label spacing). No negative top margin:
-                          the group's collapsible clips at its top edge and would hide the line. */}
                       <hr
                         class={
                           "app-sidebar-separator shrink-0 mx-2 mb-3.5 border-t border-neutral-950/25 dark:border-neutral-50/30"
@@ -322,7 +281,6 @@ export function AppSidebar(p: AppSidebarProps) {
                               </div>
                             }
                           >
-                            {/* -ml-2 pl-2: the list clips horizontally; keep the active accent bar inside its box. */}
                             <div
                               ref={listFade.scrollerRef}
                               onScroll={listFade.handleScroll}
@@ -377,10 +335,10 @@ export function AppSidebar(p: AppSidebarProps) {
                     data-nav-add-group={""}
                     onClick={() => add().onAdd()}
                     class={classArr(
-                      "flex items-center gap-1.5 w-full h-8 px-2 rounded-md cursor-pointer text-left", // layout
-                      "text-xs font-semibold whitespace-nowrap", // text, matches group headers
-                      "border border-dashed border-neutral-950/20 text-muted-foreground dark:border-neutral-50/20", // look
-                      "hover:border-neutral-950/40 hover:text-neutral-950 hover:bg-black/5 dark:hover:border-neutral-50/40 dark:hover:text-neutral-50 dark:hover:bg-white/10", // hover
+                      "flex items-center gap-1.5 w-full h-8 px-2 rounded-md cursor-pointer text-left",
+                      "text-xs font-semibold whitespace-nowrap",
+                      "border border-dashed border-neutral-950/20 text-muted-foreground dark:border-neutral-50/20",
+                      "hover:border-neutral-950/40 hover:text-neutral-950 hover:bg-black/5 dark:hover:border-neutral-50/40 dark:hover:text-neutral-50 dark:hover:bg-white/10",
                       fade(),
                     )}
                   >
@@ -411,7 +369,6 @@ export function AppSidebar(p: AppSidebarProps) {
         </nav>
 
         <Show when={p.userName || p.userInitials || p.userAvatar || p.userImageUrl}>
-          {/* px-1 + button p-1 = 8px inset: centers the 32px avatar in the 48px rail, aligned with the toggle button */}
           <div class={"app-sidebar-footer border-t border-neutral-200 dark:border-white/10 px-1 py-1.5"}>
             <Show
               when={userMenu()}
@@ -450,8 +407,8 @@ export function AppSidebar(p: AppSidebarProps) {
                   <Popover.Content
                     style={accentStyle(p.accentColor)}
                     class={classArr(
-                      "app-sidebar-popover z-50 p-3 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg", // layout
-                      "bg-white dark:bg-[#202124]", // background
+                      "app-sidebar-popover z-50 p-3 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg",
+                      "bg-white dark:bg-[#202124]",
                       p.popoverClass,
                       menu.contentClass(),
                     )}
@@ -468,10 +425,6 @@ export function AppSidebar(p: AppSidebarProps) {
   )
 }
 
-/**
- * Group label: plain heading, or a drawer toggle when collapsible. Groups with handlers get an options menu
- * (hover "⋯", right-click) and inline renaming (F2); a freshly added group starts in rename mode.
- */
 function GroupHeader(p: {
   group: AppSidebarNavGroup
   labelClass: string
@@ -483,7 +436,6 @@ function GroupHeader(p: {
   const styling = popoverStyling()
   const canRename = createMemo(() => !!p.group.onRename)
   const hasMenu = createMemo(() => !!(p.group.onRename || p.group.onDelete || p.group.onInsertAfter || p.group.addItem))
-  // A group created with autoEdit is discarded again when its first naming is cancelled or left empty.
   let isNew = untrack(() => !!p.group.autoEdit && canRename())
   const [editing, setEditing] = createSignal(isNew)
   let toggle: HTMLButtonElement | undefined
@@ -581,8 +533,8 @@ function GroupHeader(p: {
               }
               class={classArr(
                 p.labelClass,
-                "flex items-center gap-1 w-full rounded-md text-left", // layout
-                p.group.collapsible && "cursor-pointer hover:text-neutral-950 dark:hover:text-neutral-50", // hover
+                "flex items-center gap-1 w-full rounded-md text-left",
+                p.group.collapsible && "cursor-pointer hover:text-neutral-950 dark:hover:text-neutral-50",
                 hasMenu() && "pr-7",
               )}
             >
@@ -607,10 +559,9 @@ function GroupHeader(p: {
                 aria-label={`${ttt("Options for")} ${p.group.label}`}
                 aria-haspopup={"menu"}
                 class={classArr(
-                  // Same 20px box as the label line (16px text + pb-1), so the dots sit on the text's center line.
-                  "absolute right-1 -top-0.5 size-5 flex items-center justify-center rounded-md cursor-pointer", // layout
-                  "text-muted-foreground hover:text-neutral-950 dark:hover:text-neutral-50 hover:bg-black/10 dark:hover:bg-white/15", // look
-                  "focus-visible:opacity-100 group-hover/header:opacity-100 group-has-[:focus-visible]/header:opacity-100 [@media(hover:none)]:opacity-100", // reveal
+                  "absolute right-1 -top-0.5 size-5 flex items-center justify-center rounded-md cursor-pointer",
+                  "text-muted-foreground hover:text-neutral-950 dark:hover:text-neutral-50 hover:bg-black/10 dark:hover:bg-white/15",
+                  "focus-visible:opacity-100 group-hover/header:opacity-100 group-has-[:focus-visible]/header:opacity-100 [@media(hover:none)]:opacity-100",
                   menu.open() ? "opacity-100" : "opacity-0",
                 )}
               >
@@ -699,15 +650,14 @@ function GroupHeader(p: {
               finish(event.currentTarget.value)
             } else if (event.key === "Escape") {
               event.preventDefault()
-              // Cancelling keeps the old name, except for a brand-new group, which is discarded.
               finish(isNew ? undefined : p.group.label)
             }
           }}
           onBlur={(event) => finish(event.currentTarget.value)}
           class={classArr(
-            "app-sidebar-rename w-full h-6 px-1 rounded-[0.25rem] bg-white dark:bg-black", // layout
-            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))]", // look
-            "text-xs font-semibold text-neutral-950 dark:text-neutral-50", // text, matches the label
+            "app-sidebar-rename w-full h-6 px-1 rounded-[0.25rem] bg-white dark:bg-black",
+            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))]",
+            "text-xs font-semibold text-neutral-950 dark:text-neutral-50",
           )}
         />
       </div>
@@ -734,28 +684,20 @@ type NavItemButtonProps = {
   onMove?: (direction: number) => void
   canMoveUp?: boolean
   canMoveDown?: boolean
-  /** Called when inline rename starts, e.g. to cancel a pending flyout close from the double-click's first click. */
   onEditStart?: () => void
 }
 
-/** Token of the entry whose options menu is open; shared so at most one menu is open. */
 const [openItemMenu, setOpenItemMenu] = createSignal<symbol>()
 
-/** One navigation entry: accent bar, icon and label; optionally renamable inline. */
 function NavItemButton(p: NavItemButtonProps) {
-  // Memo (owned by the component): conditional JSX props are compiled to memo getters, and reading
-  // them from event handlers would create unowned computations.
   const styling = popoverStyling()
   const canRename = createMemo(() => !!p.item.onRename && !p.title)
-  // Only the visible, labelled instance may auto-edit; hidden copies (collapsed rail) must not steal focus.
   const [editing, setEditing] = createSignal(untrack(() => !!p.item.autoEdit && canRename()))
   let button: HTMLButtonElement | undefined
   let trigger: HTMLButtonElement | undefined
   let menuContent: HTMLDivElement | undefined
-  // dragstart fires on the draggable wrapper, not on the trigger, so remember where the press began.
   let pressOnTrigger = false
   const menu = createFlyoutState()
-  // Memo for the same reason as canRename: read from the contextmenu handler.
   const hasMenu = createMemo(() => !p.title && (!!p.item.onRename || !!p.item.onDelete || !!p.draggable))
   const progress = () => {
     const value = p.item.progress
@@ -764,7 +706,6 @@ function NavItemButton(p: NavItemButtonProps) {
   const actionCount = () => (p.title ? 0 : (p.item.quickActions?.length ?? 0))
   const trailingWidth = () => (hasMenu() ? 32 : 0) + actionCount() * 28
   const focusFirstMenuItem = () =>
-    // The content mounts after the open state flips; wait a frame so the menu items exist.
     requestAnimationFrame(() =>
       menuContent?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus(),
     )
@@ -773,11 +714,9 @@ function NavItemButton(p: NavItemButtonProps) {
     if (open) setOpenItemMenu(menuToken)
     menu.setOpen(open)
   }
-  // Only one entry menu at a time: opening another one (e.g. via right-click) closes this one.
   createEffect(openItemMenu, (token) => {
     if (token !== menuToken && untrack(menu.open)) menu.setOpen(false)
   })
-  // Escape must close the menu even when focus did not move into it (e.g. after a right-click).
   createEffect(menu.open, (open) => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -803,7 +742,6 @@ function NavItemButton(p: NavItemButtonProps) {
     setEditing(false)
     const label = value?.trim()
     if (label && label !== p.item.label) p.item.onRename?.(label)
-    // Keep focus on the entry so focus-outside handlers (e.g. the flyout popover) don't dismiss.
     queueMicrotask(() => button?.focus())
   }
   return (
@@ -865,7 +803,6 @@ function NavItemButton(p: NavItemButtonProps) {
                 return
               }
               p.onKeyDown?.(event)
-              // Reordering moves the DOM node, which drops focus; keep it on the moved entry.
               if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown"))
                 queueMicrotask(() => button?.focus())
             }}
@@ -980,7 +917,6 @@ function NavItemButton(p: NavItemButtonProps) {
                 aria-label={`${ttt("Options for")} ${p.item.label}`}
                 aria-haspopup={"menu"}
                 class={classArr(
-                  // focus-visible, not focus: flyouts auto-focus their first entry on a mouse open, which must not reveal the dots.
                   "absolute right-1 top-1 size-6 flex items-center justify-center rounded-[0.25rem] cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
                   menu.open() ? "opacity-100" : "opacity-0",
                 )}
@@ -1086,8 +1022,8 @@ function NavItemButton(p: NavItemButtonProps) {
           }}
           onBlur={(event) => finish(event.currentTarget.value)}
           class={classArr(
-            "app-sidebar-rename min-w-0 flex-1 -mx-1 px-1 h-6 rounded-[0.25rem] bg-white dark:bg-black", // layout
-            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))] text-sm font-medium", // look
+            "app-sidebar-rename min-w-0 flex-1 -mx-1 px-1 h-6 rounded-[0.25rem] bg-white dark:bg-black",
+            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))] text-sm font-medium",
           )}
         />
       </div>
@@ -1095,7 +1031,6 @@ function NavItemButton(p: NavItemButtonProps) {
   )
 }
 
-/** Arrow/Home/End roving focus between the enabled menu items of a menu. */
 function menuArrowKeys(event: KeyboardEvent & { currentTarget: HTMLElement }) {
   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
   event.preventDefault()
@@ -1140,12 +1075,10 @@ function MenuItem(p: {
 
 const itemKey = (item: AppSidebarNavItem) => item.id ?? item.label
 
-/** Shared drawer/flyout entries; onReorder uses final destination indices. */
 function GroupItems(p: {
   group: AppSidebarNavGroup
   accentColor?: string
   showLabels: boolean
-  /** Hide the add row, e.g. when it stays fixed below a scrolling list. Defaults to true. */
   showAddItem?: boolean
   labelClass?: string
   onSelect?: () => void
@@ -1246,7 +1179,6 @@ function GroupItems(p: {
   )
 }
 
-/** Icon-rail stand-in for a closed drawer: one group icon that opens a flyout with its items. */
 function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string }) {
   const flyout = createFlyoutState()
   const [trigger, setTrigger] = createSignal<HTMLElement>()
@@ -1263,7 +1195,6 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
         if (event.target instanceof Element && event.target.closest("[data-sidebar-item-menu]")) event.preventDefault()
       }}
       placement={"right-start"}
-      // offset 0: the flyout docks onto the open tile, forming one shape.
       floatingOptions={{ offset: 0, flip: true, shift: { padding: 8 } }}
     >
       <Popover.Trigger
@@ -1273,14 +1204,12 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
         aria-label={p.group.label}
         data-nav-entry={""}
         data-active={hasActive() ? "" : undefined}
-        // Not while closing: the tile fades back in sync with the flyout's exit animation.
         data-flyout-open={flyout.open() && !flyout.closing() ? "" : undefined}
         class={classArr(
           appSidebarNavButtonClass,
-          "app-sidebar-rail-tile w-full px-[7px] border border-transparent", // 1px border reserved for the docked tab; keeps the 8px icon inset
+          "app-sidebar-rail-tile w-full px-[7px] border border-transparent",
           "transition-[background-color,border-color,border-radius] duration-200 motion-reduce:transition-none",
           hasActive() && "bg-black/5 dark:bg-white/15",
-          // Open: the tile becomes a tab of the flyout (same surface and border, open towards the flyout).
           "data-flyout-open:rounded-r-none data-flyout-open:border-neutral-200 data-flyout-open:border-r-transparent dark:data-flyout-open:border-white/10 dark:data-flyout-open:border-r-transparent",
           "data-flyout-open:bg-white data-flyout-open:hover:bg-white dark:data-flyout-open:bg-[#202124] dark:data-flyout-open:hover:bg-[#202124]",
         )}
@@ -1293,16 +1222,14 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
           ref={dock.attach}
           style={styling.style()}
           class={classArr(
-            "app-sidebar-flyout z-50 relative min-w-44 max-w-64", // layout
+            "app-sidebar-flyout z-50 relative min-w-44 max-w-64",
             menuSurfaceClass,
             styling.class(),
             flyout.contentClass(),
-            // Docked (see appFlyoutDockCreate): square the corner at the tile and grow out of it.
             "data-[dock~=top]:rounded-tl-none data-[dock~=top]:origin-top-left data-[dock~=bottom]:rounded-bl-none data-[dock~=bottom]:origin-bottom-left",
             "[&:not([data-dock])>[data-flyout-seam]]:hidden",
           )}
         >
-          {/* Covers the flyout's left border along the tile (30px = 32px tile minus its borders); outside the scroller so it is not clipped. */}
           <span
             aria-hidden="true"
             data-flyout-seam=""
@@ -1331,11 +1258,9 @@ function RailGroupButton(p: { group: AppSidebarNavGroup; accentColor?: string })
   )
 }
 
-/** Platform label of the search shortcut; read lazily so prerender never touches navigator. */
 const shortcutLabel = () =>
   typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"
 
-/** Sidebar search input with magnifier icon, shortcut hint and clear button; Escape clears the query. */
 function SearchField(p: {
   ref: (el: HTMLInputElement) => void
   value: string
@@ -1345,8 +1270,8 @@ function SearchField(p: {
   return (
     <div
       class={classArr(
-        "app-sidebar-search-field flex items-center gap-2 h-8 px-2 rounded-md", // layout
-        "bg-black/5 dark:bg-white/10 focus-within:ring-1 focus-within:ring-[var(--app-sidebar-accent,var(--color-blue-500))]", // look
+        "app-sidebar-search-field flex items-center gap-2 h-8 px-2 rounded-md",
+        "bg-black/5 dark:bg-white/10 focus-within:ring-1 focus-within:ring-[var(--app-sidebar-accent,var(--color-blue-500))]",
       )}
     >
       <Icon path={mdiMagnify} class={"size-4 shrink-0 text-muted-foreground"} />
@@ -1364,8 +1289,8 @@ function SearchField(p: {
         placeholder={p.placeholder}
         aria-label={p.placeholder}
         class={classArr(
-          "min-w-0 flex-1 bg-transparent outline-none text-sm", // layout
-          "placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden", // look
+          "min-w-0 flex-1 bg-transparent outline-none text-sm",
+          "placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
         )}
       />
       <Show
@@ -1373,8 +1298,8 @@ function SearchField(p: {
         fallback={
           <kbd
             class={classArr(
-              "app-sidebar-kbd shrink-0 px-1.5 rounded-[0.25rem] font-sans text-xs leading-4 font-semibold", // layout
-              "border border-neutral-200 bg-white text-neutral-500 dark:border-white/10 dark:bg-white/10 dark:text-neutral-400", // look
+              "app-sidebar-kbd shrink-0 px-1.5 rounded-[0.25rem] font-sans text-xs leading-4 font-semibold",
+              "border border-neutral-200 bg-white text-neutral-500 dark:border-white/10 dark:bg-white/10 dark:text-neutral-400",
             )}
           >
             {shortcutLabel()}
@@ -1397,12 +1322,11 @@ function SearchField(p: {
   )
 }
 
-/** Animates its child's height to/from 0 via the grid-rows 0fr/1fr trick. */
 function Collapsible(p: { open: boolean; class?: string; contentClass?: string; children: JSXElement }) {
   return (
     <div
       class={classArr(
-        "grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0", // layout
+        "grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0",
         "transition-[grid-template-rows,opacity]",
         motion,
         p.class,
@@ -1410,8 +1334,6 @@ function Collapsible(p: { open: boolean; class?: string; contentClass?: string; 
       aria-hidden={p.open ? "false" : "true"}
       inert={!p.open}
     >
-      {/* -mx-2 px-2: extend the clip box into the nav padding so the active accent bar is not cut off */}
-      {/* overflow-clip is no scroll container, so min-w-0 must be explicit or wide content (search field) stretches the column. */}
       <div class={classArr("app-sidebar-clip min-w-0 min-h-0 overflow-clip -mx-2 px-2", p.contentClass)}>
         {p.children}
       </div>
@@ -1425,7 +1347,6 @@ type UserButtonProps = Pick<
 > &
   ComponentProps<"button"> & { isOpen: boolean; fade: string }
 
-/** Footer button with avatar initials and name; also used as popover trigger. */
 function UserButton(p: UserButtonProps) {
   const rest = omit(
     p,
@@ -1448,9 +1369,9 @@ function UserButton(p: UserButtonProps) {
         if (typeof rest.onClick === "function") rest.onClick(e)
       }}
       class={classArr(
-        "app-sidebar-user flex items-center gap-2 w-full rounded-md p-1 cursor-pointer text-sm text-left", // layout
-        "font-medium text-neutral-950 dark:text-neutral-50", // text
-        "hover:bg-black/5 dark:hover:bg-white/10 data-expanded:bg-black/5 dark:data-expanded:bg-white/10", // hover
+        "app-sidebar-user flex items-center gap-2 w-full rounded-md p-1 cursor-pointer text-sm text-left",
+        "font-medium text-neutral-950 dark:text-neutral-50",
+        "hover:bg-black/5 dark:hover:bg-white/10 data-expanded:bg-black/5 dark:data-expanded:bg-white/10",
       )}
     >
       <AppSidebarAvatar userAvatar={p.userAvatar} userImageUrl={p.userImageUrl} userInitials={p.userInitials} />

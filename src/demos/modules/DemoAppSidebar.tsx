@@ -3,7 +3,6 @@ import { DemoAppSidebarShell } from "./DemoAppSidebarShell.jsx"
 import { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
 import "./DemoAppSidebar.css"
 
-/** Sidebar Simple: the app sidebar demo in the flat library look. */
 export function DemoAppSidebar() {
   const state = demoAppSidebarStateCreate({ accentColor: "#2563eb" })
   return (

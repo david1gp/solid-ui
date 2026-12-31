@@ -7,7 +7,6 @@ import { SidebarToggle } from "#ui/interactive/sidebar/SidebarToggle.jsx"
 
 const closed = { get: () => false, set: () => {} }
 
-/** Server renders every component with icons and a nested component and counts how often that one is created. */
 export function childrenReadOnceRender(): Record<string, number> {
   const counts: Record<string, number> = {}
   const nested = (name: string) => {

@@ -20,10 +20,8 @@ import { cmsEventTimeGermanParse } from "./cmsEventTimeGermanParse.js"
 
 const rowCreate = (id: number, entry: CmsEventScheduleEntry) => ({
   id,
-  /** Last valid values, used for preview and calendar. */
   date: createSignalObject(entry.date),
   time: createSignalObject(entry.time),
-  /** What the user typed (German format). */
   dateText: createSignalObject(cmsEventDateGermanFormat(entry.date)),
   timeText: createSignalObject(entry.time),
   title: createSignalObject(entry.title ?? ""),
@@ -164,7 +162,6 @@ export function cmsEventEditStateCreate(event: ReturnType<typeof cmsEvents.get>[
           priceReduced: item.priceReduced.get().trim() === "" ? undefined : Number(item.priceReduced.get()),
         })),
       ),
-    /** Valid appointments in chronological order, for the preview. */
     scheduleSorted: () =>
       cmsEventScheduleSorted(schedule.get().map((item) => ({ date: item.date.get(), time: item.time.get() }))),
     scheduleAdd: () => {

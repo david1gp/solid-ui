@@ -5,7 +5,6 @@ import { footerSimpleDemoColumns } from "#src/demos/modules/footerSimple/footerS
 import { footerSimpleDemoLegalLinks } from "#src/demos/modules/footerSimple/footerSimpleDemoLegalLinks.js"
 import { footerSimpleDemoSocialLinks } from "#src/demos/modules/footerSimple/footerSimpleDemoSocialLinks.js"
 
-/** Footer template demo; its components live in ./footerSimple and evolve independently of the other modules. */
 export function DemoFooterSimple() {
   return (
     <div class={"relative isolate flex min-h-dvh w-full flex-col bg-background text-foreground dark:bg-[#222326]"}>

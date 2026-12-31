@@ -2,17 +2,16 @@ import { cn } from "cn"
 import { isProdEnv } from "#ui/env/isProdEnv.js"
 import { Show } from "solid-js"
 
-/** Shows the active Tailwind breakpoint in development. Renders nothing in production. */
 export function TailwindIndicator() {
   return (
     <Show when={!isProdEnv()}>
       <div
         class={cn(
-          "fixed bottom-1 left-1 z-50", // position
-          "flex size-6 items-center justify-center", // size
-          "rounded-full p-3", // size
-          "font-mono font-bold text-sm", // font
-          "bg-zinc-100 dark:bg-zinc-900", // bg
+          "fixed bottom-1 left-1 z-50",
+          "flex size-6 items-center justify-center",
+          "rounded-full p-3",
+          "font-mono font-bold text-sm",
+          "bg-zinc-100 dark:bg-zinc-900",
           "select-none pointer-events-none print:hidden",
         )}
       >

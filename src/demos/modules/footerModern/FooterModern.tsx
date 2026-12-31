@@ -2,7 +2,6 @@ import { FooterModernBackdrop } from "./FooterModernBackdrop.jsx"
 import { FooterModernNewsletterPill } from "./FooterModernNewsletterPill.jsx"
 import { FooterModernPanel } from "./FooterModernPanel.jsx"
 
-/** Large footer: newsletter call-to-action over a CSS illustration, then a link panel on the footer ground. */
 export function FooterModern() {
   return (
     <footer class={"footer-modern relative isolate overflow-hidden text-foreground"}>
@@ -19,7 +18,6 @@ export function FooterModern() {
           <FooterModernNewsletterPill />
         </div>
       </div>
-      {/* Pulled up over the wave bands so the panel's frost has something to blur. */}
       <div class={"relative -mt-20 px-4 pb-4 sm:-mt-24 sm:px-8 sm:pb-8"}>
         <div class={"mx-auto w-full max-w-6xl"}>
           <FooterModernPanel />

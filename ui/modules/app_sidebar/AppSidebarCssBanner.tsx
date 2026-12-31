@@ -1,10 +1,5 @@
 import { classArr } from "#ui/utils/classArr.js"
 
-/**
- * Decorative CSS banner (profile header cover) in the colors of AppSidebarCssAvatar. Fills its parent.
- * With accentColor, the gradient is tinted from that CSS color.
- * Always uses the light palette, independent of the color scheme.
- */
 export function AppSidebarCssBanner(p: { class?: string; accentColor?: string }) {
   return (
     <span

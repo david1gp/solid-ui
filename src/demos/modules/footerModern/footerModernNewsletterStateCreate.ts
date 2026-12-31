@@ -3,7 +3,6 @@ import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-/** Newsletter form state: e-mail draft, German validation message and a demo-only subscribe toast. */
 export function footerModernNewsletterStateCreate() {
   const email = createSignalObject("")
   const error = createSignalObject<string | undefined>(undefined)

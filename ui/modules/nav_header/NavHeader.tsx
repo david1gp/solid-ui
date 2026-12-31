@@ -21,7 +21,6 @@ export interface NavHeaderProps extends MayHaveClass {
   items: NavHeaderNavItem[]
   accentColor?: string
   showThemeToggle?: boolean
-  /** Light/dark switch placed before the login buttons or profile; replaces the theme cycle button. */
   showThemeSwitch?: boolean
   loginLabel?: string
   onLogin?: () => void
@@ -38,7 +37,6 @@ export interface NavHeaderProps extends MayHaveClass {
   actions?: JSXElement
 }
 
-/** Responsive top navigation with a collapsible mobile menu. */
 export function NavHeader(p: NavHeaderProps) {
   const state = navHeaderStateCreate(() => p.userMenu)
   return (
@@ -137,7 +135,6 @@ export function NavHeader(p: NavHeaderProps) {
                   </span>
                 }
               >
-                {/* Locking body scroll makes it the header's sticky container instead of the viewport. */}
                 <Popover
                   preventScroll={false}
                   open={state.menu().open()}

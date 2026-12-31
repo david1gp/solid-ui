@@ -8,7 +8,6 @@ import type { kalenderTaskFormStateCreate } from "./kalenderTaskFormStateCreate.
 
 type Form = ReturnType<typeof kalenderTaskFormStateCreate>
 
-/** Search field with team suggestions; selected people appear as removable chips. */
 export function KalenderPeopleField(props: { form: Form }) {
   const id = createUniqueId()
   const listId = `${id}-list`

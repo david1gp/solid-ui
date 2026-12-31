@@ -59,20 +59,13 @@ const accentColors = [
   { label: "Lila", color: "#8b5cf6" },
 ]
 
-/** Font scale choices; `preview` is a fixed px size so the tile glyph does not scale itself. */
 const fontScales = [
   { label: "Klein", scale: 0.875, preview: 12 },
   { label: "Normal", scale: 1, preview: 15 },
   { label: "Groß", scale: 1.125, preview: 19 },
 ]
 
-/**
- * State of the app sidebar demos (Sidebar Simple and Sidebar Modern): navigation, areas, projects and
- * categories with undo, and the settings pages (profile, account & security, appearance). Both demos render
- * the same state; they only differ in their look.
- */
 export function demoAppSidebarStateCreate(p: { accentColor: string }) {
-  // Fullscreen demo has no nav ThemeButton, so load the stored theme here for the tiles' selection.
   onSettled(themeInit)
   const settingsOpen = createSignalObject(false)
   const accentColor = createSignalObject(p.accentColor)
@@ -90,7 +83,6 @@ export function demoAppSidebarStateCreate(p: { accentColor: string }) {
   const username = createSignalObject(initial.username)
   const phone = createSignalObject(initial.phone)
   const email = createSignalObject(initial.email)
-  // Settings forms edit drafts; nothing is applied until "Speichern".
   const firstNameDraft = createSignalObject(initial.firstName)
   const lastNameDraft = createSignalObject(initial.lastName)
   const phoneDraft = createSignalObject(initial.phone)
@@ -134,7 +126,6 @@ export function demoAppSidebarStateCreate(p: { accentColor: string }) {
     const nextUsername = usernameDraft.get().trim()
     username.set(nextUsername)
     usernameDraft.set(nextUsername)
-    // A new e-mail only takes effect once confirmed via the link sent to it.
     if (nextEmail !== email.get()) {
       pendingEmail.set(nextEmail)
       toastAdd({ title: `Bestätigungslink an ${nextEmail} gesendet`, duration: 4000 })
@@ -174,7 +165,6 @@ export function demoAppSidebarStateCreate(p: { accentColor: string }) {
   }
   const twoFactor = createSignalObject(false)
   const toggleTwoFactor = () => {
-    // Signal writes apply on the next flush; compute the new value instead of reading it back.
     const enabled = !twoFactor.get()
     twoFactor.set(enabled)
     toastAdd({ title: enabled ? "2FA aktiviert" : "2FA deaktiviert", duration: 3000 })
@@ -295,7 +285,6 @@ export function demoAppSidebarStateCreate(p: { accentColor: string }) {
     const index = afterId ? current.findIndex((c) => c.id === afterId) + 1 : current.length
     newCategoryId.set(category.id)
     categories.set([...current.slice(0, index), category, ...current.slice(index)])
-    // autoEdit is only read when mounting the header.
     queueMicrotask(() => newCategoryId.set(undefined))
   }
   const renameCategory = (id: string, label: string) =>
@@ -312,7 +301,6 @@ export function demoAppSidebarStateCreate(p: { accentColor: string }) {
     categories.set(currentCategories.filter((c) => c.id !== id))
     projects.set(currentProjects.filter((project) => project.categoryId !== id))
     if (wasActive) setActive(entries[0]!.label)
-    // A just-created, still unnamed category disappears silently; anything else can be restored.
     if (newCategoryId.get() === id || (removed.length === 0 && category.label === "Neue Kategorie")) return
     undoToast(`Kategorie „${category.label}“ gelöscht`, () => {
       const restoredCategories = [...categories.get()]

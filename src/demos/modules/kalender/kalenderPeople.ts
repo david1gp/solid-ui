@@ -1,4 +1,3 @@
-/** Team members offered as suggestions in the "Personen" field. */
 export const kalenderPeople = [
   { name: "Anna Schmidt", email: "anna@example.com" },
   { name: "David Weber", email: "david@example.com" },

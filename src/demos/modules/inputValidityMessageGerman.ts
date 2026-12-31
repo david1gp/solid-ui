@@ -1,4 +1,3 @@
-/** German validation message for a native form control, empty string when valid. */
 export function inputValidityMessageGerman(el: HTMLInputElement): string {
   const v = el.validity
   if (v.valid) return ""

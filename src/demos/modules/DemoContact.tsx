@@ -9,7 +9,6 @@ import { contactStateCreate } from "./contact/contactStateCreate.js"
 import { FieldError } from "./FieldError.jsx"
 import "./contact/DemoContact.css"
 
-/** Contact form template in the visual language of the register/login demo. */
 export function DemoContact() {
   const state = contactStateCreate()
   const describedBy = (...ids: (string | false | undefined)[]) => ids.filter(Boolean).join(" ") || undefined
@@ -154,7 +153,6 @@ export function DemoContact() {
                         </span>
                       </div>
                     </div>
-                    {/* Honeypot against spam bots: invisible for humans and assistive technology. */}
                     <div class="honeypot" aria-hidden="true">
                       <label for="contactWebsite">{state.texts().honeypot}</label>
                       <input id="contactWebsite" name="website" type="text" tabindex={-1} autocomplete="off" />

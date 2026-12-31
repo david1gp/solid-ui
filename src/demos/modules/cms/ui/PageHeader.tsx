@@ -1,6 +1,5 @@
 import type { JSX } from "@solidjs/web"
 
-/** Heading and optional actions for a CMS view. */
 export function PageHeader(p: { title: string; description?: string; actions?: JSX.Element }) {
   return (
     <header class="mb-6 flex flex-wrap items-start justify-between gap-4">

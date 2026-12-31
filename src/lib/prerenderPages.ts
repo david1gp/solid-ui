@@ -1,13 +1,3 @@
-// Derives the list of prerender / sitemap pages from the demo source tree.
-//
-// The demo routes are served by a single splat route (`src/routes/$.tsx`) that
-// resolves `/<category>` and `/<category>/<DemoName>` at runtime. Prerendering
-// needs every concrete path up-front, so we scan `src/demos/**` — the same
-// source of truth that `generateDemoList` uses — instead of importing the
-// (aliased, lazy) demo component graph into Vite's config loader.
-//
-// Imported by `vite.config.ts`, so: relative imports + node builtins only.
-
 import { readdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -15,7 +5,6 @@ import { fileURLToPath } from "node:url"
 const here = dirname(fileURLToPath(import.meta.url))
 const demosDir = join(here, "..", "demos")
 
-// Catalog keys that differ from their source filenames (see demoList.ts).
 const demoRouteNames: Record<string, string> = {
   "modules/DemoBottomMobileNavbar": "Bottom-Mobile-Navbar",
   "modules/DemoNavbarHeaderModern": "NavbarHeader-Modern",
@@ -50,7 +39,6 @@ function page(path: string, priority: number, changefreq: "weekly" | "monthly"):
   }
 }
 
-/** Every static path to prerender: `/`, each category, and each demo. */
 export function getPrerenderPages(): PrerenderPage[] {
   const pages: PrerenderPage[] = [page("/", 1, "weekly")]
 
@@ -67,10 +55,6 @@ export function getPrerenderPages(): PrerenderPage[] {
     }
   }
 
-  // Emits out/client/404.html. Cloudflare Pages then answers unknown paths with
-  // a real 404 instead of its SPA fallback (index.html with 200) — that fallback
-  // was served for missing /assets/*.js chunks and, via the immutable
-  // /assets/* cache header, got cached as "JS" for a year, breaking every demo.
   pages.push({ path: "/404", prerender: { enabled: true }, sitemap: { exclude: true } })
 
   return pages

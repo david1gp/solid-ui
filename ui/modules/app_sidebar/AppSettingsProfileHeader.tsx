@@ -11,7 +11,6 @@ export interface AppSettingsProfileHeaderProps {
   userInitials?: string
   userImageUrl?: string
   userAvatar?: JSXElement
-  /** Custom cover content, e.g. <AppSidebarCssBanner />; takes precedence over bannerImageUrl. */
   banner?: JSXElement
   bannerImageUrl?: string
   editProfileLabel?: string
@@ -22,16 +21,11 @@ export interface AppSettingsProfileHeaderProps {
 }
 
 const actionButton = classArr(
-  "inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg cursor-pointer text-sm font-medium whitespace-nowrap", // layout
-  "border border-neutral-200 bg-white hover:bg-neutral-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10", // look
+  "inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg cursor-pointer text-sm font-medium whitespace-nowrap",
+  "border border-neutral-200 bg-white hover:bg-neutral-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10",
   "transition-colors",
 )
 
-/**
- * Profile card for the top of a settings page: cover banner, large avatar overlapping it, name, email
- * and optional actions. Container-query responsive: centered when narrow (e.g. in AppSettingsSidebar),
- * left-aligned with actions on the right when wide.
- */
 export function AppSettingsProfileHeader(p: AppSettingsProfileHeaderProps) {
   const [failedBannerUrl, setFailedBannerUrl] = createSignal<string>()
   const hasActions = () => p.editProfileLabel || p.logoutLabel
@@ -65,8 +59,8 @@ export function AppSettingsProfileHeader(p: AppSettingsProfileHeaderProps) {
       </div>
       <div
         class={classArr(
-          "flex flex-col items-center gap-3 px-4 pb-4 text-center", // narrow: centered stack
-          "@md:flex-row @md:items-start @md:gap-4 @md:text-left", // wide: row
+          "flex flex-col items-center gap-3 px-4 pb-4 text-center",
+          "@md:flex-row @md:items-start @md:gap-4 @md:text-left",
         )}
       >
         <AppSidebarAvatar
@@ -74,7 +68,7 @@ export function AppSettingsProfileHeader(p: AppSettingsProfileHeaderProps) {
           userImageUrl={p.userImageUrl}
           userInitials={p.userInitials}
           class={classArr(
-            "size-18 -mt-9 @md:size-20 @md:-mt-10 text-xl", // size + overlap with banner
+            "size-18 -mt-9 @md:size-20 @md:-mt-10 text-xl",
             "app-settings-avatar-ring ring-4 ring-neutral-50 dark:ring-[#292A2D] bg-neutral-100 dark:bg-neutral-700",
           )}
         />

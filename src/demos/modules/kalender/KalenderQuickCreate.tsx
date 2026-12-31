@@ -12,7 +12,6 @@ type Cell = ReturnType<State["days"]>[number]
 
 const fieldClass = `${classesInputSurface} w-full min-w-0 rounded-[0.25rem] border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
 
-/** A day cell and its anchored quick-create form. */
 export function KalenderQuickCreate(props: { cell: Cell; state: State; children: JSX.Element; header?: boolean }) {
   const { anchor, anchorSet, form } = kalenderQuickCreateStateCreate(props.state)
   return (

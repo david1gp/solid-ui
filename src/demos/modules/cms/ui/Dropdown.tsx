@@ -1,7 +1,6 @@
 import type { JSX } from "@solidjs/web"
 import { CorvuPopover } from "#ui/interactive/popover/CorvuPopover.jsx"
 
-/** Anchored menu container. Consumers provide buttons or links as children. */
 export function Dropdown(p: {
   trigger: JSX.Element
   children: JSX.Element

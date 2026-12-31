@@ -16,10 +16,8 @@ import { LayoutWrapperDemo } from "#ui/static/layout/LayoutWrapperDemo.jsx"
 import { classArr } from "#ui/utils/classArr.js"
 import { objectKeys } from "#utils/obj/objectKeys.js"
 
-// Demos live at the site root (prefix ""), e.g. /input, /input/DemoInputS.
 const prefix = ""
 
-/** Full-viewport demos rendered without the demo nav; they get a floating home button instead. */
 const fullscreenDemos = new Set([
   "DemoAppSidebar",
   "DemoSidebarModern",
@@ -36,10 +34,8 @@ const fullscreenDemos = new Set([
   "Footer-Modern",
 ])
 
-/** Component demos shown over the calm (subtle) dot grid backdrop. */
 const dotBackdropDemos = new Set(["DemoIcons", "DemoCard"])
 
-/** Display labels overriding the name derived from the demo key (prefix "Demo" stripped). */
 const demoDisplayNames: Record<string, string> = {
   DemoAppSidebar: "Sidebar-Simple",
   DemoKalender: "Kalender",
@@ -52,10 +48,8 @@ const demoDisplayNames: Record<string, string> = {
   ContactModern: "Contact-Modern",
 }
 
-/** Frosted panel keeping link text readable above the abstract backdrop shapes. */
 const panelClass = "px-6 py-4 rounded-2xl bg-background/70 backdrop-blur-xl dark:bg-[#222326]/70"
 
-/** L0 — overview grid of every category and its components. */
 export function DemosOverview() {
   const state = demosOverviewStateCreate(demoList, demoDisplayNames)
   const categories = objectKeys(demoList)
@@ -64,16 +58,10 @@ export function DemosOverview() {
     <LayoutWrapperDemo title={"demos"}>
       <DotGridBackdrop fixed variant={"showcase"} />
       <SiteNavHeader />
-      <div
-        class={classArr(
-          "flex flex-col items-center justify-center", // layout
-          "bg-transparent", // background
-          "p-4", // spacing
-        )}
-      >
+      <div class={classArr("flex flex-col items-center justify-center", "bg-transparent", "p-4")}>
         <div
           class={classArr(
-            "w-full max-w-5xl rounded-2xl border border-border/50 bg-background/60 px-6 py-4 shadow-xl backdrop-blur-xl dark:bg-[#222326]/60", // layout and surface
+            "w-full max-w-5xl rounded-2xl border border-border/50 bg-background/60 px-6 py-4 shadow-xl backdrop-blur-xl dark:bg-[#222326]/60",
           )}
         >
           <TabsTop
@@ -191,7 +179,6 @@ export function DemosOverview() {
   )
 }
 
-/** L1 — a single category, listing its component demos. */
 export function DemosCategory(props: { category: string }) {
   const links = createMemo(() => {
     const category = props.category
@@ -202,13 +189,7 @@ export function DemosCategory(props: { category: string }) {
     <LayoutWrapperDemo title={props.category}>
       <DotGridBackdrop fixed variant={"showcase"} />
       <SiteNavHeader />
-      <div
-        class={classArr(
-          "flex flex-col items-center justify-center", // layout
-          "bg-transparent", // background
-          "p-4", // spacing
-        )}
-      >
+      <div class={classArr("flex flex-col items-center justify-center", "bg-transparent", "p-4")}>
         <div class={panelClass}>
           <h2 class={"text-xl font-semibold"}>{capitalizeFirst(props.category)}</h2>
           <Show
@@ -255,14 +236,11 @@ function DemoModuleGroups(props: { names: string[] }) {
   )
 }
 
-/** L2 — a single component demo. */
 export function DemoComponent(props: { category: string; compName: string }) {
   const Demo = dynamic<Component>(() => {
     const tree: Record<string, Component> | undefined = demoList[props.category as keyof typeof demoList]
     return tree?.[props.compName]
   })
-  // Keep client-only dependencies, including Corvu's DOM templates, out of
-  // prerender while preserving the catalog chrome and metadata.
   const [mounted, setMounted] = createSignal(false)
   onSettled(() => {
     setMounted(true)
@@ -286,7 +264,6 @@ export function DemoComponent(props: { category: string; compName: string }) {
   )
 }
 
-/** Icon-only home link pinned to the bottom-right of the viewport. */
 function HomeButtonFloating() {
   const state = floatingThemeStateCreate()
   return (
@@ -297,7 +274,6 @@ function HomeButtonFloating() {
   )
 }
 
-/** Shown instead of an empty page when a demo chunk fails to load or render. */
 function DemoLoadError(props: { error: unknown }) {
   const message = () => (props.error instanceof Error ? props.error.message : String(props.error))
   return (
@@ -315,7 +291,6 @@ function DemoLoadError(props: { error: unknown }) {
   )
 }
 
-/** 404 — unknown demo path. */
 export function DemosNotFound() {
   return (
     <LayoutWrapperDemo>
@@ -326,7 +301,6 @@ export function DemosNotFound() {
   )
 }
 
-/** Returns true when `category`/`compName` resolve to a real demo component. */
 export function demoExists(category: string, compName?: string): boolean {
   const tree = demoList[category as keyof typeof demoList]
   if (!tree) return false

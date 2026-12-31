@@ -150,7 +150,6 @@ export function CmsMediaLibrary() {
             </Show>
           </section>
         </div>
-        {/* Keep the wrapper rendered: display:none would prevent its open/close transition. */}
         <div
           class={`${cmsTileTransitionClass} grid min-w-0 overflow-hidden max-lg:grid-rows-[1fr] max-lg:aria-hidden:-mt-4 max-lg:aria-hidden:grid-rows-[0fr] lg:sticky lg:top-8 lg:flex-[0_0_clamp(20rem,32cqw,26rem)] lg:self-start lg:aria-hidden:-ml-4 lg:aria-hidden:flex-[0_0_0%]`}
           onTransitionEnd={(event) => {

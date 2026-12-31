@@ -1,31 +1,19 @@
 import { type Accessor, createSignal, onCleanup } from "solid-js"
 import { classArr } from "#ui/utils/classArr.js"
 
-/** Keep in sync with the duration-200 class in `flyoutState.contentClass`. */
 const closeMs = 200
 
 export interface NavbarHeaderModernFlyoutState {
-  /** Popover open state; stays true while the close animation runs. */
   open: Accessor<boolean>
   setOpen: (open: boolean) => void
-  /** Animation classes for Popover.Content: scale+fade in on mount, out before unmount. */
   contentClass: () => string
-  /**
-   * Pass as Popover.Trigger onClick: a click during the close animation re-opens instead of
-   * toggling (open() is still true then, so the default toggle would close again).
-   */
   onTriggerClick: (e: MouseEvent) => void
 }
 
-/**
- * Open state for a sidebar flyout with enter/exit animation that needs no global keyframes:
- * enter uses `@starting-style`, exit delays the real close until the transition finished.
- */
 export function navbarHeaderModernFlyoutStateCreate(): NavbarHeaderModernFlyoutState {
   const [open, setOpenRaw] = createSignal(false)
   const [closing, setClosing] = createSignal(false)
   let timer: ReturnType<typeof setTimeout> | undefined
-  // Imperative state for the transition; a same-tick close cannot read the batched signal yet.
   let isOpen = false
   onCleanup(() => clearTimeout(timer))
 
@@ -53,11 +41,10 @@ export function navbarHeaderModernFlyoutStateCreate(): NavbarHeaderModernFlyoutS
 
   const contentClass = () =>
     classArr(
-      "transition-[opacity,scale] duration-200 ease-out motion-reduce:transition-none", // animation
-      "data-[placement^=right]:origin-left data-[placement^=top]:origin-bottom", // grow out of the trigger
-      "starting:opacity-0 starting:scale-95", // enter
-      // pointer-events-none! beats corvu's inline pointer-events:auto
-      closing() ? "opacity-0 scale-95 pointer-events-none!" : "opacity-100 scale-100", // exit
+      "transition-[opacity,scale] duration-200 ease-out motion-reduce:transition-none",
+      "data-[placement^=right]:origin-left data-[placement^=top]:origin-bottom",
+      "starting:opacity-0 starting:scale-95",
+      closing() ? "opacity-0 scale-95 pointer-events-none!" : "opacity-100 scale-100",
     )
 
   function onTriggerClick(e: MouseEvent) {

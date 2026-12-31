@@ -17,7 +17,6 @@ export interface CheckBooleanSingleProps
   optionClass?: string
 }
 
-/** Single toggle button bound to a boolean signal. */
 export function CheckBooleanSingle(p: CheckBooleanSingleProps) {
   const label = () => p.valueText(p.valueSignal.get())
   const isSelected = () => p.valueSignal.get()
@@ -26,12 +25,12 @@ export function CheckBooleanSingle(p: CheckBooleanSingleProps) {
     <div
       id={p.id}
       class={cn(
-        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]", // surface
+        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]",
         "px-2 py-2",
         "ring-offset-background",
         "rounded-md",
         "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
-        "flex flex-col justify-center", // layout
+        "flex flex-col justify-center",
         p.class,
       )}
     >

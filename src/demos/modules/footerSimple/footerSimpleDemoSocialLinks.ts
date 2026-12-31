@@ -4,7 +4,6 @@ import { mdiLinkedin } from "@adaptive-ds/mdi/mdiLinkedin.js"
 import { mdiYoutube } from "@adaptive-ds/mdi/mdiYoutube.js"
 import type { FooterSimpleSocialLink } from "./FooterSimpleSocialLink.js"
 
-/** Placeholder social links for the Footer-Simple demo. */
 export const footerSimpleDemoSocialLinks: FooterSimpleSocialLink[] = [
   { label: "GitHub", href: "https://github.com/david1gp/solid-ui", icon: mdiGithub },
   { label: "LinkedIn", href: "https://www.linkedin.com", icon: mdiLinkedin },

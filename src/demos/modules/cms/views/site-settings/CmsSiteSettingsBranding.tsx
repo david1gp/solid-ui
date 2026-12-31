@@ -5,7 +5,6 @@ import { siteSettingsBrandingStateCreate } from "./siteSettingsBrandingStateCrea
 import { siteSettingsBrandStyle } from "./siteSettingsBrandStyle.js"
 import { siteSettingsThemePresets } from "./siteSettingsThemePresets.js"
 
-/** Branding editor backed by the shared site-settings draft. Save/discard is owned by the settings page. */
 export function CmsSiteSettingsBranding() {
   const state = siteSettingsBrandingStateCreate()
   return (

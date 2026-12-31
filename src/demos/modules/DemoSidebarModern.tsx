@@ -3,16 +3,13 @@ import { DemoAppSidebarShell } from "./DemoAppSidebarShell.jsx"
 import { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
 import "./DemoSidebarModern.css"
 
-/** Sidebar Modern: the same app sidebar demo with the glass theme from DemoSidebarModern.css. */
 export function DemoSidebarModern() {
-  // The modern look is designed around violet ("Lila"); all accent colors stay selectable.
   const state = demoAppSidebarStateCreate({ accentColor: "#8b5cf6" })
   return (
     <DemoAppSidebarShell
       state={state}
       class={"modern-shell demo-sidebar-modern-page"}
       persistKey={"demo-sidebar-modern-collapsed"}
-      // Menus and flyouts are portaled out of the shell; this class gives them the glass look too.
       popoverClass={"modern-popover"}
       logo={
         <span class="flex items-center justify-center size-6 rounded-md text-white text-sm font-bold bg-[var(--app-sidebar-accent)] shadow-[0_0_12px_-2px_var(--app-sidebar-accent)]">

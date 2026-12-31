@@ -1,7 +1,6 @@
 import { onSettled } from "solid-js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
-/** Mobile drawer keyboard handling and focus restoration. */
 export function appShellDrawerCreate() {
   const open = createSignalObject(false)
   const mobile = createSignalObject(false)

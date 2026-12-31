@@ -1,31 +1,18 @@
-/** Dot spacing in CSS px; must match `--dot-grid-gap` in DotGridBackdrop.css (static fallback). */
 const gap = 24
-/** Spring pulling a dot back to its grid position. */
 const spring = 0.022
-/** Velocity kept per frame (lower = more damping). */
 const friction = 0.8
-/** Dot radius in CSS px. */
 const dotRadius = 1.6
 
 export interface DotFieldOptions {
-  /** Pointer influence radius in CSS px. */
   radius: number
-  /** Outward push per frame at the pointer, falling off linearly to 0 at `radius`. */
   pushStrength: number
-  /** Glow blur radius around each dot in CSS px. */
   glowBlur: number
 }
 
-/**
- * Draws the orange dot grid over the whole `canvas` box (fixed viewport or a container) and pushes dots away from
- * the mouse; they spring back.
- * The frame loop runs only while dots move (a resting mouse keeps its dent without redrawing). Returns a cleanup function.
- */
 export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOptions): () => void {
   const ctx = canvas.getContext("2d")
   if (!ctx) return () => {}
   const { radius, pushStrength, glowBlur } = options
-  /** Half size of the pre-rendered dot sprite (dot + glow) in CSS px. */
   const spriteHalf = dotRadius + glowBlur * 1.5
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -36,7 +23,6 @@ export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOption
   let velocities = new Float32Array(0)
   let color = ""
   let dpr = 1
-  /** Pre-rendered glowing dot; drawImage per dot is far cheaper than shadowBlur on every frame. */
   const sprite = document.createElement("canvas")
   const pointer = { x: 0, y: 0, active: false }
   let frame = 0
@@ -64,7 +50,6 @@ export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOption
     draw()
   }
 
-  /** Reads the dot color (CSS `color`, may follow a page accent); returns whether it changed. */
   function readColor(): boolean {
     const next = getComputedStyle(canvas).color
     if (next === color) return false
@@ -85,12 +70,10 @@ export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOption
     sctx.beginPath()
     sctx.arc(spriteHalf, spriteHalf, dotRadius, 0, Math.PI * 2)
     sctx.fill()
-    // Second pass without shadow keeps the core crisp on top of the halo.
     sctx.shadowColor = "transparent"
     sctx.fill()
   }
 
-  /** Advances the simulation one frame; returns whether any dot is still moving. */
   function step(): boolean {
     let moving = false
     const r2 = radius * radius
@@ -131,7 +114,6 @@ export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOption
   function loop() {
     frame = 0
     const moving = step()
-    // Settled without a pointer: snap the sub-pixel remainder home.
     if (!moving && !pointer.active) positions.set(homes)
     draw()
     if (moving) frame = requestAnimationFrame(loop)
@@ -147,7 +129,6 @@ export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOption
     const rect = canvas.getBoundingClientRect()
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
-    // Far outside the canvas (e.g. a container backdrop elsewhere on the page): nothing to push.
     if (x < -radius || y < -radius || x > rect.width + radius || y > rect.height + radius) {
       if (pointer.active) onPointerLeave()
       return
@@ -169,8 +150,6 @@ export function dotFieldMount(canvas: HTMLCanvasElement, options: DotFieldOption
     resizeTimer = window.setTimeout(resize, 150)
   })
 
-  // Theme switch (`.dark` on <html>) or a page accent change (inline `--app-sidebar-accent` etc.) can change the
-  // dot color; repaint only when the resolved color actually differs.
   const themeObserver = new MutationObserver(() => {
     if (!readColor()) return
     spriteRender()

@@ -1,5 +1,4 @@
 export const classesBgWhite = "bg-white dark:bg-background"
-// export const classesBgGray = "bg-gray-50 dark:bg-neutral-700"
 export const classesBgGray = "bg-gray-100 dark:bg-neutral-900"
 export const classesBgAmber = "bg-amber-50 dark:bg-amber-900"
 export const classesBgYellow = "bg-yellow-50 dark:bg-yellow-900"

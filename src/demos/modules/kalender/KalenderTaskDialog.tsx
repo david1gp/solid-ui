@@ -14,7 +14,6 @@ type State = ReturnType<typeof kalenderStateCreate>
 
 const fieldClass = `${classesInputSurface} w-full rounded-[0.25rem] border px-2.5 py-2 text-sm text-neutral-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:text-neutral-100`
 
-/** Create and edit dialog for one appointment. */
 export function KalenderTaskDialog(props: { state: State }) {
   const form = props.state.form
   return (

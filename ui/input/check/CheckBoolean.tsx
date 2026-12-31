@@ -17,7 +17,6 @@ export interface CheckBooleanProps
   optionClass?: string
 }
 
-/** Two-button boolean selector showing both options side by side. */
 export function CheckBoolean(p: CheckBooleanProps) {
   const currentValue = () => p.valueSignal.get()
 
@@ -25,12 +24,12 @@ export function CheckBoolean(p: CheckBooleanProps) {
     <div
       id={p.id}
       class={cn(
-        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]", // surface
+        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]",
         "px-2 py-2",
         "ring-offset-background",
         "rounded-md",
         "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
-        "flex flex-col justify-center gap-1", // layout
+        "flex flex-col justify-center gap-1",
         p.class,
       )}
     >

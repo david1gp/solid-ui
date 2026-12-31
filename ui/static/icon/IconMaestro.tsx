@@ -1,7 +1,6 @@
 import { cn } from "cn"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
-// artwork: svg-credit-card-payment-icons, Apache-2.0 (https://github.com/aaronfagan/svg-credit-card-payment-icons)
 export function SvgIconMaestro(p: MayHaveClass) {
   return (
     <svg viewBox="0 0 780 500" aria-hidden="true" class={cn("w-10 h-6", p.class)}>

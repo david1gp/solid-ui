@@ -4,24 +4,12 @@ import { parallaxTravelDefault } from "#ui/media/parallaxTravelDefault.js"
 import { scrollProgressStart } from "#ui/media/scrollProgressStart.js"
 
 export type ParallaxDriftOptions = {
-  /** Attribute holding the depth of an element inside the section. Default `data-depth`. */
   readonly attribute?: string
-  /** Vertical travel of depth 1 as a share of the viewport height. Default `parallaxTravelDefault` (0.1). */
   readonly travel?: number
-  /** Catch-up seconds behind the scroll (0 = direct). Default 0. */
   readonly lag?: number
-  /**
-   * CSS selector of the scene that drives the drift: the closest ancestor of the root (or the root itself) matching it
-   * is the section whose crossing of the viewport counts, and every depth element inside it drifts. Default: the root.
-   */
   readonly scope?: string
 }
 
-/**
- * Drifts every `[attribute]` element inside `root` against the scroll while `root` crosses the viewport
- * (progress `top bottom` → `bottom top`), by `translate3d` only (no layout, no shift). Returns the stop function,
- * which also puts the elements back to rest.
- */
 export function parallaxDriftStart(root: HTMLElement, options: ParallaxDriftOptions = {}): () => void {
   const attribute = options.attribute ?? "data-depth"
   const travel = options.travel ?? parallaxTravelDefault
@@ -60,7 +48,6 @@ export function parallaxDriftStart(root: HTMLElement, options: ParallaxDriftOpti
   }
 
   const stopProgress = scrollProgressStart(root, onProgress)
-  // layers that appear later (keyed lists) start at the current drift position
   const observer = new MutationObserver(() => apply(current ?? target))
   observer.observe(root, { childList: true, subtree: true })
 

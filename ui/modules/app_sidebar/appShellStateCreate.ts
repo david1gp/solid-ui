@@ -23,7 +23,6 @@ export function appShellStateCreate(p: {
   const slug = (value: string) => value.toLowerCase().replaceAll(" ", "-")
   let ready = false
   let pendingHash: string | undefined
-  // A route-less URL (e.g. Back to the initial page) shows the initial selection again.
   const initial = untrack(() => ({ active: p.active, area: p.activeArea }))
   const emptyHash = (hash: string) => hash === "" || hash === "#" || hash === "#/"
   const sync = () => {
@@ -78,7 +77,6 @@ export function appShellStateCreate(p: {
     }
   })
   createEffect(
-    // Snapshot the groups here so reactive `items` getters are read (and tracked) in the compute, not the effect.
     () => [p.active, p.activeArea, p.groups.map((group) => ({ ...group, items: [...group.items] })), p.areas] as const,
     ([active, area, groups, areas]) => {
       if (!ready || p.routing !== "hash" || typeof window === "undefined") return
@@ -88,7 +86,6 @@ export function appShellStateCreate(p: {
         if (route?.item && route.item !== active) p.onChange(route.item)
         return
       }
-      // Back/forward must not be overwritten while the restored props propagate.
       if (emptyHash(window.location.hash) && active === initial.active && area === initial.area) return
       const route = appShellHashParse(window.location.hash, groups, areas)
       if (route?.item === active && (!route.area || route.area === area)) return

@@ -20,7 +20,6 @@ export function cmsDatePickerStateCreate(value: () => string, select: (iso: stri
     openSet: (next: boolean) => {
       if (next) {
         month.set(monthOf(value()))
-        // The popover is portaled outside the CMS root, so carry the accent color over.
         if (trigger) accent.set(getComputedStyle(trigger).getPropertyValue("--dashboard-accent").trim())
       }
       open.set(next)

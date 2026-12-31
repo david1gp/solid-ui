@@ -82,7 +82,6 @@ export function demoRegisterLoginStateCreate(options?: {
     if (options?.onResetSuccess) options.onResetSuccess()
     else closeReset()
   }
-  /** Removes the error of the edited field once the user changes it. */
   const clearError = (set: typeof setErrors) => (event: Event) => {
     const name = (event.target as HTMLInputElement | null)?.name
     if (!name) return

@@ -36,12 +36,7 @@ const hundredValueSignal = createSignalObject("")
 
 export function DemoSelectSingle() {
   return (
-    <PageWrapper
-      innerClass={classArr(
-        "max-w-2xl", // sizing
-        "space-y-8", // spacing
-      )}
-    >
+    <PageWrapper innerClass={classArr("max-w-2xl", "space-y-8")}>
       <h1 class={classArr("text-3xl font-bold")}>SelectSingle Demo</h1>
       <SelectExample title="Basic">
         <SelectSingle valueSignal={basicValueSignal} getOptions={() => basicEntries} buttonProps={{}} />
@@ -59,10 +54,7 @@ export function DemoSelectSingle() {
         <SelectSingle
           valueSignal={groupedValueSignal}
           getOptions={() => groupedEntries}
-          innerClass={classArr(
-            "grid grid-cols-1", // layout
-            "gap-y-1", // spacing
-          )}
+          innerClass={classArr("grid grid-cols-1", "gap-y-1")}
           buttonProps={{}}
         />
       </SelectExample>
@@ -71,11 +63,7 @@ export function DemoSelectSingle() {
           valueSignal={hundredValueSignal}
           getOptions={() => entries100}
           valueText={demoGetTextValue}
-          innerClass={classArr(
-            classesGridCols3xl, // responsive grid
-            "max-h-80 overflow-y-auto", // bounded scrolling
-            "gap-x-2 gap-y-1", // spacing
-          )}
+          innerClass={classArr(classesGridCols3xl, "max-h-80 overflow-y-auto", "gap-x-2 gap-y-1")}
           buttonProps={{}}
         />
       </SelectExample>
@@ -91,14 +79,7 @@ interface SelectExampleProps {
 function SelectExample(p: SelectExampleProps) {
   return (
     <section>
-      <h2
-        class={classArr(
-          "text-lg font-semibold", // typography
-          "mb-2", // spacing
-        )}
-      >
-        {p.title}
-      </h2>
+      <h2 class={classArr("text-lg font-semibold", "mb-2")}>{p.title}</h2>
       {p.children}
     </section>
   )
@@ -106,12 +87,7 @@ function SelectExample(p: SelectExampleProps) {
 
 function renderDensityItem(value: string): JSX.Element {
   return (
-    <span
-      class={classArr(
-        "flex flex-col items-start", // layout
-        "leading-tight", // typography
-      )}
-    >
+    <span class={classArr("flex flex-col items-start", "leading-tight")}>
       <span class={classArr("font-medium")}>{densityValueText(value)}</span>
       <span class={classArr("text-xs text-muted-foreground")}>{densityDescription(value)}</span>
     </span>

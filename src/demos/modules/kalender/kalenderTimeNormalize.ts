@@ -1,4 +1,3 @@
-/** Normalize a typed 24-hour time, accepting only quarter-hour values. */
 export function kalenderTimeNormalize(value: string): string | undefined {
   const input = value.trim()
   let hours: string

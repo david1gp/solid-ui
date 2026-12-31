@@ -46,7 +46,6 @@ export function siteSettingsBackgroundScrim(brand: SiteSettings["brand"], appMod
     )
   } else colors = [parse(background.color)]
   const average = colors.reduce((sum, color) => sum + luminance(color), 0) / colors.length
-  // "dots" sits on the theme background like "plain": no own color, no scrim.
   const themed = background.kind === "plain" || background.kind === "dots"
   const isDark = appMode === "dark" || background.kind === "image" || (!themed && average < 0.16)
   const cap = background.kind === "image" ? 0.6 : 0.4

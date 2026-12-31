@@ -29,8 +29,6 @@ import { CmsSystemStatusView } from "../views/system-status/CmsSystemStatusView.
 import { CmsTrashView } from "../views/trash/CmsTrashView.js"
 import { CmsUsersView } from "../views/users/CmsUsersView.js"
 
-// Registry contract: each view receives optional `id`, navigates with cmsNavigate(view, id?),
-// reads cmsLocale.get(), and owns its local { de, en } texts. Layout is app, auth or fullscreen.
 export const cmsViewRegistry = {
   dashboard: {
     group: "overview",

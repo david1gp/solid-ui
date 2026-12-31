@@ -1,4 +1,3 @@
-/** Tailwind v4 default font sizes in rem; `text-*` utilities read these through CSS variables. */
 const textSizes = {
   xs: 0.75,
   sm: 0.875,
@@ -10,10 +9,6 @@ const textSizes = {
   "4xl": 2.25,
 }
 
-/**
- * Inline style that scales all Tailwind `text-*` sizes inside the element by `scale`.
- * Only font sizes change (line heights are ratios); spacing and icons keep their size.
- */
 export function appFontScaleStyle(scale: number): Record<string, string> {
   const style: Record<string, string> = { "font-size": `${scale}rem` }
   for (const [name, rem] of Object.entries(textSizes)) style[`--text-${name}`] = `${rem * scale}rem`

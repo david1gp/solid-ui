@@ -1,6 +1,5 @@
 import { Match, Switch } from "solid-js"
 
-/** Small decorative flag, independent of platform emoji support. */
 export function AppSidebarFlag(p: { language: "de" | "en"; class?: string }) {
   return (
     <svg

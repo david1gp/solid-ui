@@ -57,7 +57,6 @@ test("shell restores and follows hash navigation for supplied item ids", () => {
     listeners.get("hashchange")?.()
     flush()
     expect(active.get()).toBe("reports")
-    // Back to the route-less start URL shows the initial selection without pushing a new hash.
     location.hash = ""
     listeners.get("hashchange")?.()
     flush()

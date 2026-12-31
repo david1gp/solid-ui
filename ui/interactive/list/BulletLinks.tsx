@@ -14,9 +14,7 @@ export interface BulletLinksProps {
   internal?: boolean
 }
 
-/** Renders a list of links with blue bullet points. */
 export function BulletLinks(p: BulletLinksProps) {
-  // keyed={false}: rows are primitive strings and the display text is taken by position (`display[i]`).
   return (
     <For each={p.urls} keyed={false}>
       {(url, i) => {

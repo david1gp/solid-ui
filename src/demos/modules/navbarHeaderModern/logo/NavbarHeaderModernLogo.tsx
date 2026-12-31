@@ -9,7 +9,6 @@ import { NavbarHeaderModernLogoImg } from "#src/demos/modules/navbarHeaderModern
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface NavbarHeaderModernLogoProps extends MayHaveClass {
-  /** Typed internal route to navigate to; defaults to `"/"`. */
   to?: ComponentProps<typeof NavbarHeaderModernLinkButtonInternal>["to"]
   logoUrl?: string
   imageClass?: string
@@ -18,7 +17,6 @@ export interface NavbarHeaderModernLogoProps extends MayHaveClass {
   variant?: NavbarHeaderModernButtonVariant
 }
 
-/** Clickable logo image link with accompanying text. */
 export function NavbarHeaderModernLogo(p: NavbarHeaderModernLogoProps) {
   return (
     <NavbarHeaderModernLinkButtonInternal

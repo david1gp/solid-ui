@@ -3,7 +3,6 @@ import { registerCiFormErrorsEnglish } from "./registerCiFormErrorsEnglish.js"
 import { registerCiFormErrorsGerman } from "./registerCiFormErrorsGerman.js"
 import { registerCiTexts } from "./registerCiTexts.js"
 
-/** State for the Register-CI demo: locale, login/register mode, validation and reset dialog. */
 export function registerCiStateCreate() {
   const [locale, setLocale] = createSignal<"de" | "en">("de")
   const texts = () => registerCiTexts[locale()]
@@ -70,7 +69,6 @@ export function registerCiStateCreate() {
     if (Object.keys(next).length) return
     closeReset()
   }
-  /** Removes the error of the edited field once the user changes it. */
   const clearError = (set: typeof setErrors) => (event: Event) => {
     const name = (event.target as HTMLInputElement | null)?.name
     if (!name) return

@@ -22,7 +22,6 @@ interface SidebarToggleClasses {
   iconMobileClose?: string
 }
 
-/** Button toggling sidebar open state, with hotkey. */
 export function SidebarToggle(p: SidebarToggleProps) {
   const isOpen = () => (p.isMobile.get() ? p.openMobile.get() : p.openDesktop.get())
 
@@ -46,7 +45,6 @@ export function SidebarToggle(p: SidebarToggleProps) {
     return () => window.removeEventListener("keydown", handleGlobalKeyDown)
   })
 
-  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
   const resolved = children(() => p.children)
   return (
     <ButtonIcon

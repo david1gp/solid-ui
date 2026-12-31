@@ -12,10 +12,8 @@ import { kalenderTimeMinutes } from "./kalenderTimeMinutes.js"
 const defaultDuration = 60
 const suggestionLimit = 6
 
-/** Form state for the "Neuer Termin" / "Termin bearbeiten" dialog. */
 export function kalenderTaskFormStateCreate() {
   const title = createSignalObject("")
-  /** Local date as `YYYY-MM-DD`. */
   const date = createSignalObject("")
   const colorKey = createSignalObject("Automatisch")
   const allDay = createSignalObject(false)
@@ -36,7 +34,6 @@ export function kalenderTaskFormStateCreate() {
       )
       .slice(0, suggestionLimit)
   }
-  /** Team member name for an exact name/e-mail match, the e-mail for external people, else undefined. */
   const memberFind = (query: string) =>
     kalenderPeople.find((person) => person.name.toLowerCase() === query || person.email.toLowerCase() === query)
   const personResolve = (value: string) => {
@@ -108,7 +105,6 @@ export function kalenderTaskFormStateCreate() {
       error.set("")
     },
     start: start.get,
-    /** Moving the start keeps the current duration. */
     startChange: (value: string) => {
       const next = kalenderTimeMinutes(value)
       const duration = kalenderTimeMinutes(end.get()) - kalenderTimeMinutes(lastValidStart)
@@ -119,7 +115,6 @@ export function kalenderTaskFormStateCreate() {
       end.set(kalenderTimeFromMinutes(next + (duration > 0 ? duration : defaultDuration)))
     },
     end: end.get,
-    /** "1 Std. 30 Min." for a valid range, else empty. */
     durationLabel: () => {
       const minutes = kalenderTimeMinutes(end.get()) - kalenderTimeMinutes(start.get())
       if (!(minutes > 0)) return ""
@@ -163,15 +158,12 @@ export function kalenderTaskFormStateCreate() {
     personAdd,
     suggestions,
     activeSuggestion: activeSuggestion.get,
-    /** Shows suggestions only while typing, so the list does not cover the form. */
     suggestionsOpen: () => personQuery.get().trim().length > 0 && suggestions().length > 0,
-    /** Offers the typed e-mail as an external person when no team member matches. */
     externalEmail: () => {
       const query = personQuery.get().trim().toLowerCase()
       return kalenderEmailIs(query) && !memberFind(query) && !people.get().includes(query) ? query : undefined
     },
     error: error.get,
-    /** Empty form for a new appointment on `dateKey` starting at `startTime`. */
     reset: (dateKey: string, startTime: string) => {
       const minutes = kalenderTimeMinutes(startTime)
       fill(dateKey, {
@@ -183,7 +175,6 @@ export function kalenderTaskFormStateCreate() {
       })
     },
     load: (dateKey: string, task: KalenderTask) => fill(dateKey, task),
-    /** Returns the validated input, or undefined after setting a German error message. */
     validate: () => {
       const trimmed = title.get().trim()
       if (!trimmed) {

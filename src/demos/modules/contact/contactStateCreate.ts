@@ -2,7 +2,6 @@ import { createSignal, onCleanup } from "solid-js"
 import { contactFormErrors } from "./contactFormErrors.js"
 import { contactTexts } from "./contactTexts.js"
 
-/** State of the contact form demo: locale, validation, simulated sending and the success view. */
 export function contactStateCreate() {
   const [locale, setLocale] = createSignal<"de" | "en">("de")
   const texts = () => contactTexts[locale()]
@@ -33,7 +32,6 @@ export function contactStateCreate() {
     const data = new FormData(form)
     const name = String(data.get("name") ?? "").trim()
     const email = String(data.get("email") ?? "").trim()
-    // Honeypot filled in: most likely a bot, pretend success without sending anything.
     if (String(data.get("website") ?? "") !== "") {
       setSent({ name, email })
       return
@@ -42,7 +40,6 @@ export function contactStateCreate() {
     setErrors(next)
     if (Object.keys(next).length) return
     setLoading(true)
-    // Simulated request; replace with the real API call of your app.
     submitTimer = setTimeout(() => {
       setLoading(false)
       setSent({ name, email })
@@ -57,7 +54,6 @@ export function contactStateCreate() {
     focusTimer = setTimeout(() => form?.querySelector<HTMLInputElement>("#contactName")?.focus(), 50)
   }
 
-  /** Removes the error of the edited field once the user changes it. */
   const clearError = (event: Event) => {
     const name = (event.target as HTMLInputElement | null)?.name
     if (!name) return

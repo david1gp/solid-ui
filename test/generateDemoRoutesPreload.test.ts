@@ -1,7 +1,5 @@
 import { expect, mock, test } from "bun:test"
 
-// The routes are only built here, never rendered. bun compiles .tsx to the dev JSX runtime, which @solidjs/web
-// lacks, and the link components pull in the router, which does not load without a DOM.
 void mock.module("@solidjs/web/jsx-dev-runtime", () => ({ jsxDEV: () => null, Fragment: () => null }))
 void mock.module("#ui/demo_pages/LinkBlock.jsx", () => ({ LinkBlock: () => null }))
 void mock.module("#ui/interactive/link/LinkButton.jsx", () => ({ LinkButtonExternal: () => null }))

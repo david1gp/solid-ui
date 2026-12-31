@@ -1,6 +1,5 @@
 import type { Element as JSXElement } from "solid-js"
 
-/** "How to" tab on the home page: how to hand a template or a single element over to an AI session. */
 export function HomeHowTo() {
   return (
     <div class={"max-w-3xl space-y-6 py-6"}>
@@ -93,7 +92,6 @@ function Kbd(p: { children: JSXElement }) {
   )
 }
 
-/** Mirrors the Chrome DevTools "Select an element" icon: a frame with a mouse pointer in its corner. */
 function SelectElementIcon() {
   return (
     <svg viewBox="0 0 24 24" class={"size-4"} fill="none" aria-hidden="true">

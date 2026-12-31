@@ -21,7 +21,6 @@ export function DemoLinks() {
   )
 }
 
-/** Internal links — typed `to`, client-side nav + preload (needs a RouterProvider). */
 function InternalLinkButtonDemo() {
   return (
     <div>

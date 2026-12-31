@@ -4,7 +4,6 @@ import { mdiWhiteBalanceSunny } from "@adaptive-ds/mdi/mdiWhiteBalanceSunny.js"
 import { Show } from "solid-js"
 import "./FloatingGlowButton.css"
 
-/** Small dark app-icon style button with a gradient-filled icon and a soft colored glow at the bottom. */
 export function FloatingGlowButton(props: {
   kind: "home" | "theme"
   label: string

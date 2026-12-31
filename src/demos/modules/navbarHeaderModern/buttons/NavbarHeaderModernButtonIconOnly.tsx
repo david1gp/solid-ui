@@ -25,7 +25,6 @@ export interface NavbarHeaderModernButtonIconOnlyProps
   iconRight?: boolean
 }
 
-/** Rounded icon-only button; pass a single icon and no children. */
 export const NavbarHeaderModernButtonIconOnly: Component<NavbarHeaderModernButtonIconOnlyProps> = (p) => {
   const rest = omit(
     p,

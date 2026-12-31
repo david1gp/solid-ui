@@ -9,54 +9,13 @@ import type { MayHaveSubtitle } from "#ui/utils/MayHaveSubtitle.js"
 
 export interface ErrorPageProps extends HasTitle, MayHaveSubtitle, MayHaveIcon, MayHaveClass, MayHaveChildren {}
 
-/** Centered error page with icon, title, and subtitle. */
 export function ErrorPage(p: ErrorPageProps) {
   return (
-    <div
-      class={cn(
-        "flex flex-row items-center justify-center", // layout
-        "my-25",
-        // "min-h-[80dvh]", // sizing
-        p.class,
-      )}
-    >
-      <div
-        class={cn(
-          "max-w-md w-full", // sizing
-          "bg-white dark:bg-neutral-800", // bg
-          "rounded-lg shadow-md", // styling
-          "p-8 text-center", // spacing + typography
-        )}
-      >
-        <Icon
-          path={p.icon ?? mdiAlertBoxOutline}
-          class={cn(
-            "w-16 h-16 mx-auto", // sizing + layout
-            "fill-red-500", // color
-            p.iconClass,
-          )}
-        />
-        <h1
-          class={cn(
-            "text-2xl font-bold", // typography
-            "text-gray-800 dark:text-white", // color
-            "mt-4", // spacing
-            p.titleClass,
-          )}
-        >
-          {p.title}
-        </h1>
-        {p.subtitle && (
-          <p
-            class={cn(
-              "text-gray-600 dark:text-neutral-300", // color
-              "mt-2", // spacing
-              p.subtitleClass,
-            )}
-          >
-            {p.subtitle}
-          </p>
-        )}
+    <div class={cn("flex flex-row items-center justify-center", "my-25", p.class)}>
+      <div class={cn("max-w-md w-full", "bg-white dark:bg-neutral-800", "rounded-lg shadow-md", "p-8 text-center")}>
+        <Icon path={p.icon ?? mdiAlertBoxOutline} class={cn("w-16 h-16 mx-auto", "fill-red-500", p.iconClass)} />
+        <h1 class={cn("text-2xl font-bold", "text-gray-800 dark:text-white", "mt-4", p.titleClass)}>{p.title}</h1>
+        {p.subtitle && <p class={cn("text-gray-600 dark:text-neutral-300", "mt-2", p.subtitleClass)}>{p.subtitle}</p>}
         {p.children}
       </div>
     </div>

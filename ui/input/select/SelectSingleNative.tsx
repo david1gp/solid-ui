@@ -28,7 +28,6 @@ export interface SelectSingleNativeProps
   texts?: SelectSingleNativeTexts
 }
 
-/** Native dropdown selecting a single signal-bound value. */
 export function SelectSingleNative(p: SelectSingleNativeProps) {
   const texts = () => p.texts ?? selectSingleNativeTextDefault
 
@@ -38,11 +37,11 @@ export function SelectSingleNative(p: SelectSingleNativeProps) {
         id={p.id}
         class={classArr(
           "block w-full appearance-none py-2.5 pl-2.5 pr-10",
-          "text-gray-900 dark:text-white", // text
-          "placeholder:text-muted-foreground", // text placeholder
-          classesInputSurface, // surface
-          "rounded-lg border", // border
-          "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500", // focus
+          "text-gray-900 dark:text-white",
+          "placeholder:text-muted-foreground",
+          classesInputSurface,
+          "rounded-lg border",
+          "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500",
           p.disabled && classesDisabledDirectly,
           p.class,
         )}

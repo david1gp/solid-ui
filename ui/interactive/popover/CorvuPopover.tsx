@@ -19,7 +19,6 @@ export interface CorvuPopoverProps
     MayHaveInnerClass,
     MayHaveChildren,
     Pick<TriggerProps, "ref" | "type"> {
-  /** side and alignment of the content relative to the trigger (default: below, centered) */
   placement?: ComponentProps<typeof Popover>["placement"]
   icon?: string
   iconRight?: string
@@ -31,7 +30,6 @@ export interface CorvuPopoverProps
   onOpenChange?: (open: boolean) => void
 }
 
-/** Popover anchored to a labeled trigger button. */
 export function CorvuPopover(p: CorvuPopoverProps) {
   const [trigger, setTrigger] = createSignal<HTMLElement>()
   const rest = omit(

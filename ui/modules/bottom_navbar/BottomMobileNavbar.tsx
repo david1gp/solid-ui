@@ -17,7 +17,6 @@ const items = [
   { label: "Profile", icon: "", activeIcon: "" },
 ] as const
 
-/** Five icon-only destinations, positioned at the bottom of a relative container. */
 export function BottomMobileNavbar(props: {
   active: (typeof items)[number]["label"]
   onSelect: (item: (typeof items)[number]["label"]) => void

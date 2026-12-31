@@ -36,7 +36,6 @@ export interface CorvuDialogIconProps
   texts?: CorcuDialogTexts
 }
 
-/** Modal dialog opened by an icon-only trigger. */
 export const CorvuDialogIcon: Component<CorvuDialogIconProps> = (p) => {
   const [trigger, setTrigger] = createSignal<HTMLElement>()
   const rest = omit(

@@ -2,7 +2,6 @@ import type { CmsViewKey } from "./CmsViewKey.js"
 import { cmsNavigation } from "./cmsNavigation.js"
 import { cmsViewRegistry } from "./cmsViewRegistry.js"
 
-/** Call on mount; the returned function removes the popstate listener. */
 export function cmsNavigationSync() {
   if (typeof window === "undefined") return () => {}
   const readUrl = () => {

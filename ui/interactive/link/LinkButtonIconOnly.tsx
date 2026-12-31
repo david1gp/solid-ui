@@ -7,7 +7,6 @@ import type { ButtonAnchorProps } from "#ui/interactive/link/LinkButtonProps.jsx
 import { Icon } from "#ui/static/icon/Icon.jsx"
 import { isLoading } from "#ui/utils/MayHaveIsLoading.js"
 
-/** Shared styled icon-only button-anchor; base for both link variants. */
 function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
   const rest = omit(
     p,
@@ -22,7 +21,6 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
     "target",
     "rel",
   )
-  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
   const resolved = children(() => p.children)
   return (
     <a
@@ -32,7 +30,7 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
           isLoading({ isLoading: p.isLoading }),
           false,
           classesButtonClickAnimation,
-          "break-all", // line breaks for long links
+          "break-all",
           typeof p.class === "string" ? p.class : undefined,
         ),
         typeof p.class === "string" ? undefined : p.class,
@@ -48,10 +46,8 @@ function ButtonIconOnlyAnchor(p: ButtonAnchorProps) {
   )
 }
 
-/** Internal icon-only button link — typed `to`, client-side nav + preload. Needs a RouterProvider. */
 export const LinkButtonIconOnlyInternal = createLink(ButtonIconOnlyAnchor)
 
-/** External icon-only button link — plain `<a>` for external/runtime URLs. */
 export function LinkButtonIconOnlyExternal(p: ButtonAnchorProps & { href: string }) {
   return <ButtonIconOnlyAnchor {...p} />
 }

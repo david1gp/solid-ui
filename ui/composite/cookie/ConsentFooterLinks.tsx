@@ -9,11 +9,9 @@ export interface ConsentFooterLinksProps {
   note: string
 }
 
-// Muted slate theme to keep the footer subtle — overrides LinkTextExternal's default blue.
 const footerLinkClass =
   "font-medium underline underline-offset-4 break-normal text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100"
 
-/** Privacy and imprint links shown in the consent footer. */
 export function ConsentFooterLinks(p: ConsentFooterLinksProps) {
   return (
     <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-500 dark:text-neutral-400">

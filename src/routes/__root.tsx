@@ -32,17 +32,12 @@ export const Route = createRootRoute({
   notFoundComponent: DemosNotFound,
 })
 
-// Prerender/prefetch same-origin documents the user is likely to visit next.
 const speculationRules = JSON.stringify({
   prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
 })
 
-// Set the theme class before first paint to avoid a flash of the wrong theme.
 const themeBootScript = `(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||((t==='os'||!t)&&d)){document.documentElement.classList.add('dark')}}catch(e){}})();`
 
-// After a redeploy, an open tab still references old hashed chunks. Cloudflare Pages answers those
-// with index.html (200, text/html), so lazy demo imports fail and the demo stays blank.
-// Vite emits `vite:preloadError` then; reload once (guarded per minute) to pick up the new build.
 const chunkReloadScript = `window.addEventListener('vite:preloadError',function(e){try{var k='chunk-reload',l=+sessionStorage.getItem(k)||0;if(Date.now()-l<60000)return;sessionStorage.setItem(k,String(Date.now()));e.preventDefault();location.reload()}catch(_){}});`
 
 function RootDocument(props: { children: Element }) {

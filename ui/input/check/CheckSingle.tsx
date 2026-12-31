@@ -16,32 +16,28 @@ import type { MayHaveInnerClass } from "#ui/utils/MayHaveInnerClass.js"
 
 export interface CheckSingleProps<T extends string>
   extends MayHaveId, MayHaveButtonVariant, MayHaveClass, MayHaveInnerClass, MayHaveDisabled {
-  // state
   valueSignal: SignalObject<T>
   getOptions: () => T[]
   valueText?: (value: T) => string
   valueTextClass?: string
   valueTextSubtitle?: (value: T) => string | undefined
   valueTextSubtitleClass?: string
-  // behavior
   disallowDeselection?: boolean
-  // styling
   optionClass?: string
 }
 
-/** Radio-style group selecting a single value from options. */
 export function CheckSingle<T extends string = string>(p: CheckSingleProps<T>) {
   const others = omit(p, "class")
   return (
     <div
       id={p.id}
       class={cn(
-        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]", // surface
+        "group border border-input bg-[var(--input-bg,#fff)] dark:bg-[var(--input-bg,#2e2f33)]",
         "px-2 py-2",
         "ring-offset-background",
         "rounded-md",
         "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
-        "flex flex-col justify-center gap-1", // layout
+        "flex flex-col justify-center gap-1",
         p.class,
       )}
     >
@@ -126,7 +122,6 @@ function CheckOption<T extends string>(p: CheckOptionProps<T>) {
       role="option"
       aria-selected={isSelected() ? "true" : "false"}
       icon={isSelected() ? mdiCheckboxMarkedCircle : mdiCheckboxBlankCircleOutline}
-      // iconRight={isSelected() ? mdiCheckboxMarkedCircle : mdiCheckboxBlankCircleOutline}
       onClick={() => toggleOption(p, p.disallowDeselection)}
       variant={p.variant ?? buttonVariant.filled}
       class={cn("justify-start text-left", p.optionClass)}

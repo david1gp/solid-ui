@@ -7,7 +7,6 @@ export interface CmsMiniChartProps {
   class?: string
 }
 
-/** Lightweight responsive sparkline. Non-finite values are omitted. */
 export function CmsMiniChart(p: CmsMiniChartProps) {
   const values = () => p.values.filter(Number.isFinite)
   const min = () => Math.min(0, ...values())

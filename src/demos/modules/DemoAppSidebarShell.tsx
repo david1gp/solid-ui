@@ -10,11 +10,6 @@ import { DemoAppSidebarContent } from "./DemoAppSidebarContent.jsx"
 import type { demoAppSidebarStateCreate } from "./demoAppSidebarStateCreate.js"
 import "./DemoAppSidebarTokens.css"
 
-/**
- * Full app sidebar demo on AppShell: sidebar, settings overlay, settings nav and page content.
- * Sidebar Simple and Sidebar Modern share it and only pass their look (classes, logo, backdrop).
- * Spacing and radii come from the design tokens in DemoAppSidebarTokens.css (`.app-sidebar-tokens`).
- */
 export function DemoAppSidebarShell(p: {
   state: ReturnType<typeof demoAppSidebarStateCreate>
   class: string
@@ -22,7 +17,6 @@ export function DemoAppSidebarShell(p: {
   logo: JSXElement
   brand: JSXElement
   backdrop: JSXElement
-  /** Class for the menus and flyouts the sidebar portals out of the shell. */
   popoverClass?: string
   cardClass: string
   saveBarClass?: string
@@ -56,7 +50,6 @@ export function DemoAppSidebarShell(p: {
       sidebarProps={{
         addGroup: state.adminArea() ? undefined : { label: "Neue Kategorie", onAdd: () => state.addCategory() },
         accentColor: state.accentColor(),
-        // Portaled menus and flyouts need the tokens too.
         popoverClass: p.popoverClass ? `app-sidebar-tokens ${p.popoverClass}` : "app-sidebar-tokens",
         userName: state.fullName(),
         userInitials: state.initials(),

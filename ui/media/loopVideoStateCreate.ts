@@ -2,7 +2,6 @@ import { onSettled } from "solid-js"
 import { mediaMotionOkGet } from "#ui/media/mediaMotionOkGet.js"
 import { createSignalObject } from "#ui/utils/createSignalObject.js"
 
-/** Viewport-driven background video: loads on first view, plays only while visible and the tab is shown. */
 export function loopVideoStateCreate(src: () => string) {
   const loaded = createSignalObject(false)
   const playing = createSignalObject(false)

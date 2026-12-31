@@ -6,14 +6,12 @@ import { Img } from "#ui/static/img/Img.jsx"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface LogoImageOnlyProps extends MayHaveClass {
-  /** Typed internal route to navigate to; defaults to `"/"`. */
   to?: ComponentProps<typeof LinkButtonIconOnlyInternal>["to"]
   logoUrl?: string
   imageClass?: string
   variant?: ButtonVariant
 }
 
-/** Clickable logo image link without text. */
 export function LogoImageOnly(p: LogoImageOnlyProps) {
   return (
     <LinkButtonIconOnlyInternal

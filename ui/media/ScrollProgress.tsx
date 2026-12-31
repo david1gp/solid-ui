@@ -7,7 +7,6 @@ export type ScrollProgressProps = ScrollProgressOptions & {
   readonly children: (progress: Accessor<number>) => JSXElement
 }
 
-/** Wrapper that hands its own scroll progress (0..1) to a render function; see `scrollProgressCreate` for the primitive. */
 export function ScrollProgress(p: ScrollProgressProps) {
   const state = scrollProgressStateCreate(() => ({ from: p.from, to: p.to, margin: p.margin }))
   return (

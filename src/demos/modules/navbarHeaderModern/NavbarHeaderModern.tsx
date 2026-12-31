@@ -23,7 +23,6 @@ export interface NavbarHeaderModernProps extends MayHaveClass {
   items: NavbarHeaderModernNavItem[]
   accentColor?: string
   showThemeToggle?: boolean
-  /** Light/dark switch placed before the login buttons or profile; replaces the theme cycle button. */
   showThemeSwitch?: boolean
   loginLabel?: string
   onLogin?: () => void
@@ -40,14 +39,13 @@ export interface NavbarHeaderModernProps extends MayHaveClass {
   actions?: JSXElement
 }
 
-/** Responsive top navigation with a collapsible mobile menu. */
 export function NavbarHeaderModern(p: NavbarHeaderModernProps) {
   const state = navbarHeaderModernStateCreate(() => p.userMenu)
   return (
     <header
       class={classArr(
-        "sticky top-0 z-40 w-full border-b text-foreground", // layout
-        navbarHeaderModernGlassSurfaceClass, // frosted glass
+        "sticky top-0 z-40 w-full border-b text-foreground",
+        navbarHeaderModernGlassSurfaceClass,
         p.class,
       )}
       style={p.accentColor ? { "--navbar-header-modern-accent": p.accentColor } : undefined}
@@ -148,7 +146,6 @@ export function NavbarHeaderModern(p: NavbarHeaderModernProps) {
                   </span>
                 }
               >
-                {/* Locking body scroll makes it the header's sticky container instead of the viewport. */}
                 <Popover
                   preventScroll={false}
                   open={state.menu().open()}

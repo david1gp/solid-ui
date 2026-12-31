@@ -1,6 +1,5 @@
 import "./FooterModernBackdrop.css"
 
-/** CSS-only illustration (striped sun over layered waves, theme-token colors). Parent needs `relative isolate`. */
 export function FooterModernBackdrop() {
   return (
     <div aria-hidden={"true"} class={"footer-modern-backdrop"}>

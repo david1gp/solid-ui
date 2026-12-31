@@ -25,7 +25,6 @@ export interface CorvuDialogProps
   title: string
   description?: string
   titleClass?: string
-  /** Extra classes of the header row with the title and the close button. */
   headerClass?: string
   descriptionClass?: string
   texts?: CorcuDialogTexts
@@ -34,12 +33,9 @@ export interface CorvuDialogProps
   onOpenChange?: (open: boolean) => void
 }
 
-/** Modal dialog with titled header and trigger button. */
 export function CorvuDialog(p: CorvuDialogProps) {
   const texts = () => p.texts ?? corvuDialogTextDefault
   const [trigger, setTrigger] = createSignal<HTMLElement>()
-  // A controlled mobile drawer may use a hidden trigger; let the trap restore
-  // the real opener in that case rather than trying to focus the hidden button.
   const finalFocusEl = () => {
     const element = trigger()
     return element?.getClientRects().length ? element : undefined

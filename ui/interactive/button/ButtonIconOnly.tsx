@@ -22,7 +22,6 @@ export interface ButtonIconOnlyProps
   iconRight?: boolean
 }
 
-/** Rounded icon-only button; pass a single icon and no children. */
 export const ButtonIconOnly: Component<ButtonIconOnlyProps> = (p) => {
   const rest = omit(
     p,
@@ -37,7 +36,6 @@ export const ButtonIconOnly: Component<ButtonIconOnlyProps> = (p) => {
     "disabled",
     "children",
   )
-  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
   const resolved = children(() => p.children)
   return (
     <button

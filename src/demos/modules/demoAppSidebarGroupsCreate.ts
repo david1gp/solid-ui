@@ -6,7 +6,6 @@ import type { SignalObject } from "#ui/utils/createSignalObject.js"
 export type DemoAppSidebarProject = { id: string; label: string; categoryId: string }
 export type DemoAppSidebarCategory = { id: string; label: string }
 
-/** Selection updates the affected rows without rebuilding the navigation groups. */
 export function demoAppSidebarGroupsCreate(p: {
   entries: readonly { icon: string; label: string }[]
   settingsIcon: string
@@ -39,7 +38,6 @@ export function demoAppSidebarGroupsCreate(p: {
     p.settingsOpen.set(false)
   }
   const isSelected = (id: string) => !p.settingsOpen.get() && p.active() === id
-  // Built from projects only, so selection changes and category renames keep the item objects.
   const itemsByCategory = createMemo(() => {
     const map = new Map<string, AppSidebarNavItem[]>()
     for (const { id, label, categoryId } of p.projects.get()) {
@@ -63,7 +61,6 @@ export function demoAppSidebarGroupsCreate(p: {
     }
     return map
   })
-  // Indices from the sidebar refer to the category's items; map them onto the flat project list.
   const reorder = (categoryId: string, from: number, to: number) => {
     const all = p.projects.get()
     const inCategory = all.filter((project) => project.categoryId === categoryId)
@@ -81,7 +78,6 @@ export function demoAppSidebarGroupsCreate(p: {
     p.newProjectId.set(project.id)
     p.projects.set([...p.projects.get(), project])
     select(project.id)
-    // autoEdit is only read when mounting a row; reopening the drawer must not restart it.
     queueMicrotask(() => p.newProjectId.set(undefined))
   }
 
@@ -127,7 +123,6 @@ export function demoAppSidebarGroupsCreate(p: {
       collapsible: true,
       scrollable: true,
       scrollListClass: "rounded-md bg-black/[0.06] dark:bg-black/30",
-      // New categories start open so the first entry can be added right away.
       defaultOpen: category.id !== "projects",
       get autoEdit() {
         return p.newCategoryId.get() === category.id

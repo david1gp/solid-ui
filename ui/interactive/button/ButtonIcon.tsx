@@ -9,19 +9,15 @@ import { classesButtonClickAnimation } from "#ui/interactive/button/classesButto
 import { Icon } from "#ui/static/icon/Icon.jsx"
 
 export interface ButtonIconProps extends ComponentProps<"button">, ButtonCvaProps {
-  // icon
   icon?: string
   iconRight?: string
   iconClass?: string
-  // loading
   isLoading?: boolean
-  // validating
   validationMessage?: string
   validationVariant?: ButtonVariant
   validationIcon?: string
 }
 
-/** Button with icon, loading, and validation states. */
 export const ButtonIcon: Component<ButtonIconProps> = (p) => {
   const rest = omit(
     p,
@@ -38,7 +34,6 @@ export const ButtonIcon: Component<ButtonIconProps> = (p) => {
     "onClick",
     "children",
   )
-  // Every read of p.children creates the elements again, which breaks hydration: resolve them once.
   const resolved = children(() => p.children)
   const onClick2 = (e: any) => {
     if (p.disabled) return

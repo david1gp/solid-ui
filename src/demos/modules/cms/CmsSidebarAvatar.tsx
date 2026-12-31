@@ -1,11 +1,9 @@
 import { createSignal, type Element as JSXElement, Show } from "solid-js"
 
-/** Shared avatar: custom content takes precedence over a URL, then initials. */
 export function CmsSidebarAvatar(p: {
   userAvatar?: JSXElement
   userImageUrl?: string
   userInitials?: string
-  /** Replaces the default size and text size (size-8 text-xs). */
   class?: string
 }) {
   const [failedUrl, setFailedUrl] = createSignal<string>()

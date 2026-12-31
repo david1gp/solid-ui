@@ -101,7 +101,6 @@ function MultipleToggleDemo() {
   ]
 
   const handleToggleChange = (toggleId: string, pressed: boolean) => {
-    // Ensure only one alignment is selected at a time
     toggles.forEach((toggle) => {
       if (toggle.id !== toggleId) {
         toggle.pressed.set(false)

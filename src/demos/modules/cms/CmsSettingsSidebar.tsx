@@ -9,19 +9,11 @@ import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 export interface CmsSettingsSidebarProps extends MayHaveClass {
   open: SignalObject<boolean>
   title: JSXElement
-  /** Panel body, e.g. <CmsSettingsPanel />. */
   children: JSXElement
 }
 
-// Same timing as CmsSidebar so both sidebars move as one.
 const motion = "duration-500 ease-in-out motion-reduce:transition-none"
 
-/**
- * Secondary sidebar that overlays the page right next to CmsSidebar, e.g. for settings; the page does not shift.
- * Render it inside a `relative` wrapper around CmsSidebar: it is positioned at `left-full` of that wrapper.
- * A backdrop over the page closes it on click. Stays mounted: the width animates between 0 and w-80
- * and the content keeps a fixed width so it slides instead of reflowing.
- */
 export function CmsSettingsSidebar(p: CmsSettingsSidebarProps) {
   const isOpen = () => p.open.get()
   return (
@@ -32,8 +24,8 @@ export function CmsSettingsSidebar(p: CmsSettingsSidebarProps) {
         data-closed={!isOpen() ? "" : undefined}
         onClick={() => p.open.set(false)}
         class={classArr(
-          "absolute top-0 left-full z-30 h-full w-screen bg-black/10 dark:bg-black/30", // layout + look
-          "transition-opacity opacity-100 data-closed:opacity-0 data-closed:pointer-events-none", // animation
+          "absolute top-0 left-full z-30 h-full w-screen bg-black/10 dark:bg-black/30",
+          "transition-opacity opacity-100 data-closed:opacity-0 data-closed:pointer-events-none",
           motion,
         )}
       />
@@ -42,9 +34,9 @@ export function CmsSettingsSidebar(p: CmsSettingsSidebarProps) {
         inert={!isOpen()}
         onKeyDown={(e) => e.key === "Escape" && p.open.set(false)}
         class={classArr(
-          "absolute top-0 left-full z-40 h-full overflow-hidden", // layout
-          "bg-neutral-50 dark:bg-[#202124]", // background
-          "transition-[width,opacity] w-80 aria-hidden:w-0 opacity-100 aria-hidden:opacity-0", // animation
+          "absolute top-0 left-full z-40 h-full overflow-hidden",
+          "bg-neutral-50 dark:bg-[#202124]",
+          "transition-[width,opacity] w-80 aria-hidden:w-0 opacity-100 aria-hidden:opacity-0",
           "aria-[hidden=false]:border-r aria-[hidden=false]:border-neutral-200 dark:aria-[hidden=false]:border-white/10 aria-[hidden=false]:shadow-xl",
           motion,
           p.class,
@@ -61,8 +53,8 @@ export function CmsSettingsSidebar(p: CmsSettingsSidebarProps) {
               title={ttt("Close")}
               aria-label={ttt("Close")}
               class={classArr(
-                "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer", // layout
-                "text-neutral-950 dark:text-neutral-50 hover:bg-black/5 dark:hover:bg-white/10", // hover
+                "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer",
+                "text-neutral-950 dark:text-neutral-50 hover:bg-black/5 dark:hover:bg-white/10",
               )}
             >
               <Icon path={mdiClose} class={"size-5"} />

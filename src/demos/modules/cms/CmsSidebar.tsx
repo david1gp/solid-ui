@@ -31,7 +31,6 @@ import type { SignalObject } from "#ui/utils/createSignalObject.js"
 import type { MayHaveClass } from "#ui/utils/MayHaveClass.js"
 
 export interface CmsSidebarProps extends MayHaveClass {
-  /** true = icon-only rail. */
   collapsed: SignalObject<boolean>
   logo: JSXElement
   brand: JSXElement
@@ -41,32 +40,20 @@ export interface CmsSidebarProps extends MayHaveClass {
   userAvatar?: JSXElement
   userImageUrl?: string
   onUserClick?: () => void
-  /** Popover body opened by clicking the user footer, e.g. <CmsSidebarUserMenu />. */
   userMenu?: JSXElement
-  /** CSS color of the active item's accent bar; defaults to blue. */
   accentColor?: string
-  /** Show a search field below the header that filters groups and entries; defaults to true. */
   searchable?: boolean
-  /** Placeholder of the search field; defaults to "Search". */
   searchPlaceholder?: string
 }
 
-// Shared timing so width, fades and height collapses move as one.
 const motion = "duration-500 ease-in-out motion-reduce:transition-none"
 
-/**
- * App navigation sidebar with brand, grouped entries and user footer; collapses to an icon rail.
- * Everything stays mounted while toggling: the width animates, icons keep a fixed position
- * (centered in the 48px rail) and labels fade out / get clipped instead of popping.
- */
 export function CmsSidebar(p: CmsSidebarProps) {
   const isOpen = () => !p.collapsed.get()
   const menu = cmsFlyoutStateCreate()
   const [accountTrigger, setAccountTrigger] = createSignal<HTMLElement>()
-  // Drawer state keyed by group label, so it survives `groups` being re-created on every update.
   const [drawerState, setDrawerState] = createSignal<Record<string, boolean>>({})
   const [searchQuery, setSearchQuery] = createSignal("")
-  // The filter only applies while the field is visible, so the icon rail always shows everything.
   const activeQuery = () => (isOpen() && p.searchable !== false ? searchQuery().trim() : "")
   const isSearching = () => activeQuery() !== ""
   const groups = () => cmsSidebarFilterGroups(p.groups, activeQuery())
@@ -75,17 +62,16 @@ export function CmsSidebar(p: CmsSidebarProps) {
     p.collapsed.set(false)
     queueMicrotask(() => searchInput?.focus())
   }
-  // Resolve once so the menu keeps its state (e.g. selections) across close/reopen.
   const userMenu = children(() => p.userMenu)
   const fade = () => classArr("transition-opacity", motion, isOpen() ? "opacity-100" : "opacity-0")
   return (
     <aside
       style={p.accentColor ? { "--app-sidebar-accent": p.accentColor } : undefined}
       class={classArr(
-        "cms-surface flex flex-col shrink-0 h-full overflow-hidden", // layout
-        "bg-neutral-50 dark:bg-[#202124]", // background
-        "border-r border-neutral-200 dark:border-white/10", // border
-        "transition-[width]", // animation
+        "cms-surface flex flex-col shrink-0 h-full overflow-hidden",
+        "bg-neutral-50 dark:bg-[#202124]",
+        "border-r border-neutral-200 dark:border-white/10",
+        "transition-[width]",
         motion,
         isOpen() ? "w-56" : "w-12",
         p.class,
@@ -107,8 +93,8 @@ export function CmsSidebar(p: CmsSidebarProps) {
           aria-label={isOpen() ? ttt("Close sidebar") : ttt("Open sidebar")}
           aria-expanded={isOpen() ? "true" : "false"}
           class={classArr(
-            "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer", // layout
-            "hover:bg-black/5 dark:hover:bg-white/10", // hover
+            "flex items-center justify-center shrink-0 size-8 rounded-md cursor-pointer",
+            "hover:bg-black/5 dark:hover:bg-white/10",
           )}
         >
           <SvgIconSidebar
@@ -148,7 +134,6 @@ export function CmsSidebar(p: CmsSidebarProps) {
         tabindex={-1}
         class={classArr(
           "flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2",
-          // A classic scrollbar would eat into the 48px icon rail and cover the icons; the rail still scrolls.
           !isOpen() && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
       >
@@ -159,10 +144,7 @@ export function CmsSidebar(p: CmsSidebarProps) {
           {(group) => {
             const drawerOpen = () => isSearching() || (drawerState()[group().label] ?? group().defaultOpen ?? false)
             const setDrawerOpen = (open: boolean) => setDrawerState((s) => ({ ...s, [group().label]: open }))
-            // The rail mirrors the drawer: a closed drawer collapses to one group icon with a flyout.
             const itemsVisible = () => !group().collapsible || drawerOpen()
-            // Do not build entries and their popovers behind a drawer that has never opened.
-            // Keep them after the first reveal so the height transition can still play on close.
             const [itemsMounted, setItemsMounted] = createSignal(untrack(itemsVisible))
             createEffect(itemsVisible, (visible) => {
               if (visible) setItemsMounted(true)
@@ -184,15 +166,14 @@ export function CmsSidebar(p: CmsSidebarProps) {
                           aria-expanded={drawerOpen() ? "true" : "false"}
                           class={classArr(
                             labelClass,
-                            "flex items-center gap-1 w-full rounded-md cursor-pointer text-left", // layout
-                            "hover:text-neutral-950 dark:hover:text-neutral-50", // hover
+                            "flex items-center gap-1 w-full rounded-md cursor-pointer text-left",
+                            "hover:text-neutral-950 dark:hover:text-neutral-50",
                           )}
                         >
                           <span class={"truncate"}>{group().label}</span>
                           <Icon
                             path={mdiChevronDown}
                             class={classArr(
-                              // Uppercase label has no descenders, so its visual center sits slightly above the line box center.
                               "size-4 shrink-0 -translate-y-[0.5px] transition-transform duration-200 motion-reduce:transition-none",
                               !drawerOpen() && "-rotate-90",
                             )}
@@ -226,7 +207,6 @@ export function CmsSidebar(p: CmsSidebarProps) {
       </nav>
 
       <Show when={p.userName || p.userInitials || p.userAvatar || p.userImageUrl}>
-        {/* px-1 + button p-1 = 8px inset: centers the 32px avatar in the 48px rail, aligned with the toggle button */}
         <div class={"border-t border-neutral-200 dark:border-white/10 px-1 py-1.5"}>
           <Show
             when={userMenu()}
@@ -267,8 +247,8 @@ export function CmsSidebar(p: CmsSidebarProps) {
                     if ((event.target as HTMLElement).closest("[data-close-user-menu]")) menu.setOpen(false)
                   }}
                   class={classArr(
-                    "z-50 p-3 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg", // layout
-                    "bg-white dark:bg-[#202124]", // background
+                    "z-50 p-3 rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg",
+                    "bg-white dark:bg-[#202124]",
                     menu.contentClass(),
                   )}
                 >
@@ -302,30 +282,21 @@ type NavItemButtonProps = {
   onMove?: (direction: number) => void
   canMoveUp?: boolean
   canMoveDown?: boolean
-  /** Called when inline rename starts, e.g. to cancel a pending flyout close from the double-click's first click. */
   onEditStart?: () => void
 }
 
-/** Token of the entry whose options menu is open; shared so at most one menu is open. */
 const [openItemMenu, setOpenItemMenu] = createSignal<symbol>()
 
-/** One navigation entry: accent bar, icon and label; optionally renamable inline. */
 function NavItemButton(p: NavItemButtonProps) {
-  // Memo (owned by the component): conditional JSX props are compiled to memo getters, and reading
-  // them from event handlers would create unowned computations.
   const canRename = createMemo(() => !!p.item.onRename && !p.title)
-  // Only the visible, labelled instance may auto-edit; hidden copies (collapsed rail) must not steal focus.
   const [editing, setEditing] = createSignal(untrack(() => !!p.item.autoEdit && canRename()))
   let button: HTMLButtonElement | undefined
   let trigger: HTMLButtonElement | undefined
   let menuContent: HTMLDivElement | undefined
-  // dragstart fires on the draggable wrapper, not on the trigger, so remember where the press began.
   let pressOnTrigger = false
   const menu = cmsFlyoutStateCreate()
-  // Memo for the same reason as canRename: read from the contextmenu handler.
   const hasMenu = createMemo(() => !p.title && (!!p.item.onRename || !!p.item.onDelete || !!p.draggable))
   const focusFirstMenuItem = () =>
-    // The content mounts after the open state flips; wait a frame so the menu items exist.
     requestAnimationFrame(() =>
       menuContent?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus(),
     )
@@ -334,11 +305,9 @@ function NavItemButton(p: NavItemButtonProps) {
     if (open) setOpenItemMenu(menuToken)
     menu.setOpen(open)
   }
-  // Only one entry menu at a time: opening another one (e.g. via right-click) closes this one.
   createEffect(openItemMenu, (token) => {
     if (token !== menuToken && untrack(menu.open)) menu.setOpen(false)
   })
-  // Escape must close the menu even when focus did not move into it (e.g. after a right-click).
   createEffect(menu.open, (open) => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -364,7 +333,6 @@ function NavItemButton(p: NavItemButtonProps) {
     setEditing(false)
     const label = value?.trim()
     if (label && label !== p.item.label) p.item.onRename?.(label)
-    // Keep focus on the entry so focus-outside handlers (e.g. the flyout popover) don't dismiss.
     queueMicrotask(() => button?.focus())
   }
   return (
@@ -421,7 +389,6 @@ function NavItemButton(p: NavItemButtonProps) {
                 return
               }
               p.onKeyDown?.(event)
-              // Reordering moves the DOM node, which drops focus; keep it on the moved entry.
               if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown"))
                 queueMicrotask(() => button?.focus())
             }}
@@ -470,7 +437,6 @@ function NavItemButton(p: NavItemButtonProps) {
                 aria-label={`${ttt("Options for")} ${p.item.label}`}
                 aria-haspopup={"menu"}
                 class={classArr(
-                  // focus-visible, not focus: flyouts auto-focus their first entry on a mouse open, which must not reveal the dots.
                   "absolute right-1 top-1 size-6 flex items-center justify-center rounded-[0.25rem] cursor-pointer hover:bg-black/10 dark:hover:bg-white/15 focus-visible:opacity-100 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:opacity-100",
                   p.item.isActive || menu.open() ? "opacity-100" : "opacity-0",
                 )}
@@ -587,8 +553,8 @@ function NavItemButton(p: NavItemButtonProps) {
           }}
           onBlur={(event) => finish(event.currentTarget.value)}
           class={classArr(
-            "min-w-0 flex-1 -mx-1 px-1 h-6 rounded-[0.25rem] bg-white dark:bg-black", // layout
-            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))] text-sm font-medium", // look
+            "min-w-0 flex-1 -mx-1 px-1 h-6 rounded-[0.25rem] bg-white dark:bg-black",
+            "outline-none ring-1 ring-[var(--app-sidebar-accent,var(--color-blue-500))] text-sm font-medium",
           )}
         />
       </div>
@@ -622,7 +588,6 @@ function MenuItem(p: {
 
 const itemKey = (item: CmsSidebarNavItem) => item.id ?? item.label
 
-/** Shared drawer/flyout entries; onReorder uses final destination indices. */
 function GroupItems(p: {
   group: CmsSidebarNavGroup
   accentColor?: string
@@ -726,7 +691,6 @@ function GroupItems(p: {
   )
 }
 
-/** Icon-rail stand-in for a closed drawer: one group icon that opens a flyout with its items. */
 function RailGroupButton(p: { group: CmsSidebarNavGroup; accentColor?: string }) {
   const flyout = cmsFlyoutStateCreate()
   const [trigger, setTrigger] = createSignal<HTMLElement>()
@@ -760,8 +724,8 @@ function RailGroupButton(p: { group: CmsSidebarNavGroup; accentColor?: string })
       <Popover.Portal>
         <Popover.Content
           class={classArr(
-            "z-50 flex flex-col gap-0.5 min-w-44 max-w-64 max-h-[70vh] overflow-y-auto px-2.5 py-1.5", // layout
-            "rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]", // look
+            "z-50 flex flex-col gap-0.5 min-w-44 max-w-64 max-h-[70vh] overflow-y-auto px-2.5 py-1.5",
+            "rounded-xl border border-neutral-200 dark:border-white/10 shadow-lg bg-white dark:bg-[#202124]",
             flyout.contentClass(),
           )}
         >
@@ -782,7 +746,6 @@ function RailGroupButton(p: { group: CmsSidebarNavGroup; accentColor?: string })
   )
 }
 
-/** Sidebar search input with magnifier icon and clear button; Escape clears the query. */
 function SearchField(p: {
   ref: (el: HTMLInputElement) => void
   value: string
@@ -792,8 +755,8 @@ function SearchField(p: {
   return (
     <div
       class={classArr(
-        "flex items-center gap-2 h-8 px-2 rounded-md", // layout
-        "bg-black/5 dark:bg-white/10 focus-within:ring-1 focus-within:ring-[var(--app-sidebar-accent,var(--color-blue-500))]", // look
+        "flex items-center gap-2 h-8 px-2 rounded-md",
+        "bg-black/5 dark:bg-white/10 focus-within:ring-1 focus-within:ring-[var(--app-sidebar-accent,var(--color-blue-500))]",
       )}
     >
       <Icon path={mdiMagnify} class={"size-4 shrink-0 text-muted-foreground"} />
@@ -811,8 +774,8 @@ function SearchField(p: {
         placeholder={p.placeholder}
         aria-label={p.placeholder}
         class={classArr(
-          "min-w-0 flex-1 bg-transparent outline-none text-sm", // layout
-          "placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden", // look
+          "min-w-0 flex-1 bg-transparent outline-none text-sm",
+          "placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
         )}
       />
       <Show when={p.value}>
@@ -832,19 +795,17 @@ function SearchField(p: {
   )
 }
 
-/** Animates its child's height to/from 0 via the grid-rows 0fr/1fr trick. */
 function Collapsible(p: { open: boolean; children: JSXElement }) {
   return (
     <div
       class={classArr(
-        "grid grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0", // layout
+        "grid grid-rows-[1fr] opacity-100 aria-hidden:grid-rows-[0fr] aria-hidden:opacity-0",
         "transition-[grid-template-rows,opacity]",
         motion,
       )}
       aria-hidden={p.open ? "false" : "true"}
       inert={!p.open}
     >
-      {/* -mx-2 px-2: extend the clip box into the nav padding so the active accent bar is not cut off */}
       <div class={"min-h-0 overflow-hidden -mx-2 px-2"}>{p.children}</div>
     </div>
   )
@@ -856,7 +817,6 @@ type UserButtonProps = Pick<
 > &
   ComponentProps<"button"> & { isOpen: boolean; fade: string }
 
-/** Footer button with avatar initials and name; also used as popover trigger. */
 function UserButton(p: UserButtonProps) {
   const rest = omit(
     p,
@@ -879,9 +839,9 @@ function UserButton(p: UserButtonProps) {
         if (typeof rest.onClick === "function") rest.onClick(e)
       }}
       class={classArr(
-        "flex items-center gap-2 w-full rounded-md p-1 cursor-pointer text-sm text-left", // layout
-        "font-medium text-neutral-950 dark:text-neutral-50", // text
-        "hover:bg-black/5 dark:hover:bg-white/10 data-expanded:bg-black/5 dark:data-expanded:bg-white/10", // hover
+        "flex items-center gap-2 w-full rounded-md p-1 cursor-pointer text-sm text-left",
+        "font-medium text-neutral-950 dark:text-neutral-50",
+        "hover:bg-black/5 dark:hover:bg-white/10 data-expanded:bg-black/5 dark:data-expanded:bg-white/10",
       )}
     >
       <CmsSidebarAvatar userAvatar={p.userAvatar} userImageUrl={p.userImageUrl} userInitials={p.userInitials} />

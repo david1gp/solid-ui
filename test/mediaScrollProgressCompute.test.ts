@@ -15,7 +15,6 @@ describe("scrollProgressCompute", () => {
   })
 
   test("is 0.5 when the element is centred on the same line of the crossing (ScrollTrigger top bottom → bottom top)", () => {
-    // distance = 800 + 400 = 1200, half = 600 → top = 800 - 600 = 200
     expect(scrollProgressCompute({ top: 200, height: 400, viewportHeight })).toBeCloseTo(0.5, 10)
   })
 

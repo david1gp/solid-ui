@@ -17,7 +17,7 @@ export const themeSignal = createSignalObject<ThemeVariant>(themeVariant.os)
 let themeListenersRegistered = false
 
 export function themeInit() {
-  if (isServer) return // Skip during SSR
+  if (isServer) return
   const theme = getThemeFromStorageOrBrowserPref()
   themeApply(theme)
   if (themeListenersRegistered) return
@@ -26,7 +26,6 @@ export function themeInit() {
   themeRegisterOsListener()
 }
 
-/** Re-apply the OS preference when it changes while the "os" (System) theme is active. */
 function themeRegisterOsListener() {
   const media = window.matchMedia("(prefers-color-scheme: dark)")
   media.addEventListener("change", () => {

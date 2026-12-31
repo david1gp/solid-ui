@@ -4,7 +4,6 @@ import { cmsLocale } from "#src/demos/modules/cms/i18n/cmsLocale.js"
 import { Button } from "#ui/interactive/button/Button.jsx"
 import { buttonVariant } from "#ui/interactive/button/buttonCva.js"
 
-/** Small notice pinned to the bottom of the viewport telling visitors that some features are placeholders. */
 export function DemoNoticePopup() {
   const state = demoNoticeStateCreate()
   return (

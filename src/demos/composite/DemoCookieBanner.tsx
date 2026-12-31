@@ -13,7 +13,6 @@ export function DemoCookieBanner() {
   const reset = () => {
     localStorage.removeItem(defaultConsentConfig.storageKey)
     refresh()
-    // Reload so the banner re-evaluates its initial visibility.
     location.reload()
   }
 
@@ -42,7 +41,6 @@ export function DemoCookieBanner() {
         {JSON.stringify(stored(), null, 2) ?? "no consent stored yet"}
       </pre>
 
-      {/* In a real app, mount <CookieBanner /> once at the app root. */}
       <CookieBanner gaId="G-XXXXXXXXXX" adsId="AW-XXXXXXXXXX" privacyHref="#datenschutz" imprintHref="#impressum" />
     </div>
   )
